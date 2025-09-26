@@ -32,6 +32,7 @@ public class GunHandler : MonoBehaviour
         reloadAction.action.performed += OnReload;
         reloadAction.action.Enable();
 
+        Events.PlayerEvents.GetMagazineSize = () => gunStats.magazineSize;
     }
 
     private void OnDisable()
@@ -46,10 +47,13 @@ public class GunHandler : MonoBehaviour
 
         reloadAction.action.performed -= OnReload;
         reloadAction.action.Disable();
+
+        Events.PlayerEvents.GetMagazineSize = null;
     }
 
     private void Start()
     {
+        Events.PlayerEvents.UpdateBullets?.Invoke(gunStats.magazineSize);
         mainCamera = Camera.main;
         reloadAction.action.Enable();
         fireAction.action.Enable();
@@ -131,6 +135,7 @@ public class GunHandler : MonoBehaviour
         }
 
         shotsInMagazine--;
+        Events.PlayerEvents.UpdateBullets?.Invoke(shotsInMagazine);
     }
 
     private IEnumerator ShotCooldown()
@@ -147,6 +152,7 @@ public class GunHandler : MonoBehaviour
         yield return new WaitForSeconds(gunStats.reloadTime);
         shotsInMagazine = gunStats.magazineSize;
         reloading = false;
+        Events.PlayerEvents.UpdateBullets?.Invoke(gunStats.magazineSize);
     }
 
 }

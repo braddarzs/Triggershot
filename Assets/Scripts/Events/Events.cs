@@ -5,7 +5,8 @@ public class Events : MonoBehaviour
     public static class PlayerEvents
     {
         public static Action PlayerDeath;
-
+        public static Action<int> UpdateBullets;
+        public static Func<int> GetMagazineSize;
     }
 
     public static class WaveEvents
