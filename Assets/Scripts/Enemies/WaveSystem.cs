@@ -51,10 +51,11 @@ public class WaveSystem : MonoBehaviour
 
     private IEnumerator Wave(List<GameObject> enemiesToSpawn)
     {
-        foreach(GameObject enemyPrefab in enemiesToSpawn)
+        foreach (GameObject enemyPrefab in enemiesToSpawn)
         {
             Transform randomSpawnPoint = spawnPoints[Random.Range(0, spawnPoints.Length)].transform;
             GameObject enemy = Instantiate(enemyPrefab);
+
             enemy.transform.position = randomSpawnPoint.position;
             yield return new WaitForSeconds(timeBetweenSpawns);
         }
@@ -69,20 +70,37 @@ public class WaveSystem : MonoBehaviour
     private List<GameObject> GenerateEnemies()
     {
         int waveSize = Mathf.RoundToInt(wavesData.initialSize * Mathf.Pow(wavesData.waveSizeScaling, wave));
-        int waveWeight = Mathf.RoundToInt(wavesData.initialWeight * Mathf.Pow(wavesData.waveWeightScaling, wave));
         List<GameObject> enemiesToSpawn = new List<GameObject>();
 
+        List<SO_EnemyData> availableEnemies = new List<SO_EnemyData>();
         foreach (SO_EnemyData enemyData in wavesData.enemies)
         {
-            if (waveSize <= 0) break;
-            while(waveWeight >= enemyData.weight)
+            if (enemyData.waveUnlocked <= wave)
+                availableEnemies.Add(enemyData);
+        }
+
+        float totalChance = 0f;
+        foreach (var enemy in availableEnemies)
+            totalChance += enemy.spawnChance;
+
+        print(totalChance);
+        for (int i = 0; i < waveSize; i++)
+        {
+            float roll = Random.Range(0f, totalChance);
+            float cumulative = 0f;
+
+            foreach (var enemy in availableEnemies)
             {
-                waveWeight -= enemyData.weight;
-                waveSize--;
-                enemiesToSpawn.Add(enemyData.prefab);
+                cumulative += enemy.spawnChance;
+                if (roll <= cumulative)
+                {
+                    enemiesToSpawn.Add(enemy.prefab);
+                    Debug.Log($"Roll: {roll}, Picked: {enemy.name}");
+                    break;
+                }
             }
         }
-        print(enemiesToSpawn.Count);
+
         return enemiesToSpawn;
     }
     

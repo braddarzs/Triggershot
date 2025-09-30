@@ -7,17 +7,25 @@ public class GunHandler : MonoBehaviour
     public SO_GunStats gunStats;
     public InputActionReference fireAction;
     public InputActionReference reloadAction;
+    public InputActionReference AimAction;
     public GameObject gun;
     public GameObject bulletOrigin;
     public GameObject bulletPrefab;
     [SerializeField] Camera mainCamera;
 
     private bool shotCooldown = false;
-    private bool reloading = false;
     private int shotsInMagazine = 0;
 
     private Coroutine autoFireRoutine;
 
+    private enum GunState
+    {
+        Aiming,
+        Idle,
+        Reloading
+    }
+
+    private GunState state = GunState.Idle;
 
     private void OnEnable()
     {
@@ -32,7 +40,11 @@ public class GunHandler : MonoBehaviour
         reloadAction.action.performed += OnReload;
         reloadAction.action.Enable();
 
-        Events.PlayerEvents.GetMagazineSize = () => gunStats.magazineSize;
+        AimAction.action.started += (InputAction.CallbackContext ctx) => Aim(ctx,true);
+        AimAction.action.canceled += (InputAction.CallbackContext ctx) => Aim(ctx, false);
+
+        Events.PlayerEvents.GetMagazineSize += () => gunStats.magazineSize;
+
     }
 
     private void OnDisable()
@@ -48,36 +60,57 @@ public class GunHandler : MonoBehaviour
         reloadAction.action.performed -= OnReload;
         reloadAction.action.Disable();
 
-        Events.PlayerEvents.GetMagazineSize = null;
+        AimAction.action.started -= (InputAction.CallbackContext ctx) => Aim(ctx, true);
+        AimAction.action.canceled -= (InputAction.CallbackContext ctx) => Aim(ctx, false);
+
+        Events.PlayerEvents.GetMagazineSize -= () => gunStats.magazineSize;
     }
 
     private void Start()
     {
-        Events.PlayerEvents.UpdateBullets?.Invoke(gunStats.magazineSize);
         mainCamera = Camera.main;
         reloadAction.action.Enable();
         fireAction.action.Enable();
         shotsInMagazine = gunStats.magazineSize;
+        Events.PlayerEvents.UpdateBullets?.Invoke(shotsInMagazine);
     }
 
     private void OnFire(InputAction.CallbackContext ctx)
     {
-        if(shotsInMagazine <= 0 && !shotCooldown && !reloading)
+        if(shotsInMagazine <= 0 && !shotCooldown && state != GunState.Reloading)
         {
             AudioSource.PlayClipAtPoint(gunStats.blankSound, gameObject.transform.position);
             StartCoroutine(ShotCooldown());
         }
         
-        if (!shotCooldown && shotsInMagazine > 0 && !reloading)
+        if (!shotCooldown && shotsInMagazine > 0 && state != GunState.Reloading)
             Shoot();
     }
 
     private void OnReload(InputAction.CallbackContext ctx)
     {
-        if (shotsInMagazine >= gunStats.magazineSize || reloading) return;
+        if (shotsInMagazine >= gunStats.magazineSize || state != GunState.Idle) return;
         
         StartCoroutine(Reload());
     }
+
+    private void Aim(InputAction.CallbackContext ctx,bool aimState)
+    {
+        if (state != GunState.Idle && aimState == true) return;
+
+        if(aimState == false)
+        {
+            Camera.main.fieldOfView = 90;
+            state = GunState.Idle;
+            return;
+        }
+        else
+        {
+            state = GunState.Aiming;
+            Camera.main.fieldOfView = 60;
+        }
+    }
+    
 
     private void StartAutoFire(InputAction.CallbackContext ctx)
     {
@@ -94,11 +127,11 @@ public class GunHandler : MonoBehaviour
     {
         while (true)
         {
-            if (!shotCooldown && shotsInMagazine > 0 && !reloading)
+            if (!shotCooldown && shotsInMagazine > 0 && state != GunState.Reloading)
             {
                 Shoot();
             }
-            else if (!shotCooldown && shotsInMagazine <= 0 && !reloading)
+            else if (!shotCooldown && shotsInMagazine <= 0 && state != GunState.Reloading)
             {
                 AudioSource.PlayClipAtPoint(gunStats.blankSound, gameObject.transform.position);
             }
@@ -147,12 +180,13 @@ public class GunHandler : MonoBehaviour
 
     private IEnumerator Reload()
     {
-        reloading = true;
+        state = GunState.Reloading;
         AudioSource.PlayClipAtPoint(gunStats.reloadSound, gameObject.transform.position);
         yield return new WaitForSeconds(gunStats.reloadTime);
         shotsInMagazine = gunStats.magazineSize;
-        reloading = false;
-        Events.PlayerEvents.UpdateBullets?.Invoke(gunStats.magazineSize);
+        Events.PlayerEvents.UpdateBullets?.Invoke(shotsInMagazine);
+        state = GunState.Idle;
+
     }
 
 }

@@ -4,6 +4,6 @@ using UnityEngine;
 public class SO_EnemyData : ScriptableObject
 {
     public GameObject prefab;
-    public int weight;
+    public float spawnChance;
     public int waveUnlocked;
 }
