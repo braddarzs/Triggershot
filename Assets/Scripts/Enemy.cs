@@ -1,14 +1,24 @@
-using Pathfinding;
+
 using UnityEngine;
+using UnityEngine.AI;
+using static UnityEngine.GraphicsBuffer;
 
 public class Enemy : MonoBehaviour
 {
-    public AIDestinationSetter destinationSetter;
-
+    Transform target;
+    NavMeshAgent agent;
     private void Start()
     {
-        destinationSetter.target = GameObject.FindGameObjectWithTag("Player").transform;
+        target = GameObject.FindGameObjectWithTag("Player").transform;
+        agent = GetComponent<NavMeshAgent>();
+
     }
 
-
+    void Update()
+    {
+        if (target != null)
+        {
+            agent.SetDestination(target.position);
+        }
+    }
 }
