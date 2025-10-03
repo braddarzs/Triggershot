@@ -3,6 +3,9 @@ using UnityEngine;
 public class EnemyDeath : MonoBehaviour
 {
     [SerializeField] HealthComponent healthComponent;
+    [SerializeField] GameObject intelPrefab;
+    [SerializeField] float intelChance;
+    [SerializeField] int intelReward;
 
     private void OnEnable()
     {
@@ -16,6 +19,14 @@ public class EnemyDeath : MonoBehaviour
 
     private void HandleDeath()
     {
+        float roll = Random.Range(0f, 1f);
+        if(roll  <= intelChance)
+        {
+            GameObject intel = Instantiate(intelPrefab);
+            intel.GetComponent<Intel>().intelAmount = intelReward;
+            intel.transform.position = gameObject.transform.position;
+        }
+
         Destroy(gameObject);
         Events.EnemyEvents.EnemyDeath?.Invoke();
     }

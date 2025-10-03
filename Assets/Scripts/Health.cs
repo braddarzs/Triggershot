@@ -12,6 +12,7 @@ public class HealthComponent : MonoBehaviour
     public event Action OnDeath;
 
     [SerializeField] bool destroyOnDeath;
+
     public virtual void ChangeHealth(int heathChange)
     {
         if (health <= 0) return;
@@ -20,6 +21,7 @@ public class HealthComponent : MonoBehaviour
         Debug.Log($"Old health of {gameObject.name} was {health} and new health is {newHealth}");
         health = Mathf.Clamp(newHealth, 0, maxHealth);
 
+        Events.GameEvents.EntityHeathUpdate?.Invoke(gameObject, health);
 
         CheckHealth();
     }

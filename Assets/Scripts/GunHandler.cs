@@ -158,6 +158,8 @@ public class GunHandler : MonoBehaviour
         Rigidbody rb = bullet.GetComponent<Rigidbody>();
         rb.linearVelocity = shootDirection * gunStats.projectileSpeed;
         AudioSource.PlayClipAtPoint(gunStats.shotSound, bulletOrigin.transform.position);
+
+        print(hit.transform.name);
         if (hit.transform)
         {
             HealthComponent health = hit.transform.GetComponent<HealthComponent>();

@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class WaveSystem : MonoBehaviour
 {
@@ -54,9 +55,16 @@ public class WaveSystem : MonoBehaviour
         foreach (GameObject enemyPrefab in enemiesToSpawn)
         {
             Transform randomSpawnPoint = spawnPoints[Random.Range(0, spawnPoints.Length)].transform;
-            GameObject enemy = Instantiate(enemyPrefab);
 
-            enemy.transform.position = randomSpawnPoint.position;
+            Vector3 spawnPos = randomSpawnPoint.position;
+
+            NavMeshHit hit;
+            if (NavMesh.SamplePosition(spawnPos, out hit, 2.0f, NavMesh.AllAreas))
+            {
+                spawnPos = hit.position;
+            }
+
+            GameObject enemy = Instantiate(enemyPrefab, spawnPos, Quaternion.identity);
             yield return new WaitForSeconds(timeBetweenSpawns);
         }
 

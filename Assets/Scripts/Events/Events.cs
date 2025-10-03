@@ -6,6 +6,7 @@ public class Events : MonoBehaviour
     {
         public static Action GamePaused;
         public static Action GameResumed;
+        public static Action<GameObject,int> EntityHeathUpdate;
     }
 
     public static class PlayerEvents
@@ -13,6 +14,7 @@ public class Events : MonoBehaviour
         public static Action PlayerDeath;
         public static Action<int> UpdateBullets;
         public static Func<int> GetMagazineSize;
+        public static Action<int> IncrementIntel;
         
     }
 

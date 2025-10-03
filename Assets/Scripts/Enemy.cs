@@ -18,7 +18,11 @@ public class Enemy : MonoBehaviour
     {
         if (target != null)
         {
-            agent.SetDestination(target.position);
+            NavMeshHit hit;
+            if (NavMesh.SamplePosition(target.position, out hit, 2.0f, NavMesh.AllAreas))
+            {
+                agent.SetDestination(hit.position);
+            }
         }
     }
 }
