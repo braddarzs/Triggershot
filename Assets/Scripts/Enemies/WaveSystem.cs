@@ -52,6 +52,7 @@ public class WaveSystem : MonoBehaviour
 
     private IEnumerator Wave(List<GameObject> enemiesToSpawn)
     {
+        float waveStrength = Mathf.Pow(wavesData.waveStrengthScaling, wave);
         foreach (GameObject enemyPrefab in enemiesToSpawn)
         {
             Transform randomSpawnPoint = spawnPoints[Random.Range(0, spawnPoints.Length)].transform;
@@ -65,6 +66,14 @@ public class WaveSystem : MonoBehaviour
             }
 
             GameObject enemy = Instantiate(enemyPrefab, spawnPos, Quaternion.identity);
+
+            HealthComponent enemyHealth = enemy.GetComponent<HealthComponent>();
+            if(enemyHealth != null)
+            {
+                enemyHealth.ChangeMaxHealth(Mathf.RoundToInt((enemyHealth.MaxHealth * waveStrength) - enemyHealth.MaxHealth));
+                enemyHealth.ChangeHealth(Mathf.RoundToInt((enemyHealth.Health * waveStrength) - enemyHealth.Health));
+
+            }
             yield return new WaitForSeconds(timeBetweenSpawns);
         }
 

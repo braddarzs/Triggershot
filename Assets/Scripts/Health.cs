@@ -13,6 +13,11 @@ public class HealthComponent : MonoBehaviour
 
     [SerializeField] bool destroyOnDeath;
 
+    public virtual void ChangeMaxHealth(int maxHealthChange)
+    {
+        maxHealth = Mathf.Clamp(maxHealth + maxHealthChange, 0, 10000);
+    }
+
     public virtual void ChangeHealth(int heathChange)
     {
         if (health <= 0) return;
