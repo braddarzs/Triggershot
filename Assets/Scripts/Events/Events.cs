@@ -23,6 +23,12 @@ public class Events : MonoBehaviour
         public static Action<int> WaveEnded;
     }
 
+    public static class UpgradeEvents
+    {
+        public static Action TriggerSuitcase;
+        public static Action TriggerUpgrade;
+    }
+
     public static class EnemyEvents
     {
         public static Action EnemyDeath;
