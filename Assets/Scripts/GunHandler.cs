@@ -108,7 +108,7 @@ public class GunHandler : MonoBehaviour
     {
         if (shotsInMagazine <= 0 && !isShotCooldown && state != GunState.Reloading)
         {
-            AudioSource.PlayClipAtPoint(gunStats.blankSound, gameObject.transform.position);
+            Events.SoundEvents.PlaySound?.Invoke(gunStats.blankSound, gameObject, true, 1f, 1f, 1f);
             StartCoroutine(ShotCooldown());
         }
 
@@ -161,7 +161,7 @@ public class GunHandler : MonoBehaviour
             }
             else if (!isShotCooldown && shotsInMagazine <= 0 && state != GunState.Reloading)
             {
-                AudioSource.PlayClipAtPoint(gunStats.blankSound, gameObject.transform.position);
+                Events.SoundEvents.PlaySound?.Invoke(gunStats.blankSound, gameObject, true, 1f, 1f, 1f);
             }
             yield return new WaitForSeconds(0.01f);
         }
@@ -186,7 +186,7 @@ public class GunHandler : MonoBehaviour
         Vector3 shootDirection = (ray.GetPoint(1000f) - bulletOrigin.transform.position).normalized;
         Rigidbody rb = bullet.GetComponent<Rigidbody>();
         rb.linearVelocity = shootDirection * projectileSpeed;
-        AudioSource.PlayClipAtPoint(gunStats.shotSound, bulletOrigin.transform.position);
+        Events.SoundEvents.PlaySound?.Invoke(gunStats.shotSound, gameObject, true, 1f, 1f, 1f);
 
         print(hit.transform.name);
         if (hit.transform)
@@ -211,7 +211,7 @@ public class GunHandler : MonoBehaviour
     {
         if (state == GunState.Holstered) yield break;
         state = GunState.Reloading;
-        AudioSource.PlayClipAtPoint(gunStats.reloadSound, gameObject.transform.position);
+        Events.SoundEvents.PlaySound?.Invoke(gunStats.reloadSound, gameObject, true, 1f, 1f, 1f);
         yield return new WaitForSeconds(reloadTime);
         shotsInMagazine = magazineSize;
         Events.PlayerEvents.UpdateBullets?.Invoke(shotsInMagazine);

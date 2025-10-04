@@ -9,6 +9,11 @@ public class Events : MonoBehaviour
         public static Action<GameObject,int> EntityHeathUpdate;
     }
 
+    public static class SoundEvents
+    {
+        public static Action<AudioClip,GameObject,bool,float,float,float> PlaySound;
+    }
+
     public static class PlayerEvents
     {
         public static Action PlayerDeath;

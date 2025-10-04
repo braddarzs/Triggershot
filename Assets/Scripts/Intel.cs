@@ -6,6 +6,11 @@ public class Intel : MonoBehaviour
     public int intelAmount;
     [SerializeField] AudioClip CollectSound;
 
+    private void Start()
+    {
+        Destroy(gameObject, 10f);
+    }
+
     private void OnTriggerEnter(Collider other)
     {
         print(other.transform.tag);

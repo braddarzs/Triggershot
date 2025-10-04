@@ -1,4 +1,5 @@
 
+using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
 using static UnityEngine.GraphicsBuffer;
@@ -7,11 +8,15 @@ public class Enemy : MonoBehaviour
 {
     Transform target;
     NavMeshAgent agent;
+    [SerializeField] AudioClip groanClip;
+    [SerializeField] AudioClip spawnClip;
+
     private void Start()
     {
         target = GameObject.FindGameObjectWithTag("Player").transform;
         agent = GetComponent<NavMeshAgent>();
-
+        Events.SoundEvents.PlaySound?.Invoke(spawnClip, gameObject, true,1f, 1f, 1.2f);
+        StartCoroutine(RandomGroans());
     }
 
     void Update()
@@ -25,4 +30,14 @@ public class Enemy : MonoBehaviour
             }
         }
     }
+
+    private IEnumerator RandomGroans()
+    {
+        while (true)
+        {
+            yield return new WaitForSeconds(Random.Range(5, 20));
+            Events.SoundEvents.PlaySound?.Invoke(groanClip, gameObject, true, 1f, 1f, 1.2f);
+        }
+    }
+
 }

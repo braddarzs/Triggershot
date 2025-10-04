@@ -6,7 +6,7 @@ public class EnemyDeath : MonoBehaviour
     [SerializeField] GameObject intelPrefab;
     [SerializeField] float intelChance;
     [SerializeField] int intelReward;
-
+    [SerializeField] AudioClip deathClip;
     private void OnEnable()
     {
         healthComponent.OnDeath += HandleDeath;
@@ -26,8 +26,8 @@ public class EnemyDeath : MonoBehaviour
             intel.GetComponent<Intel>().intelAmount = intelReward;
             intel.transform.position = gameObject.transform.position;
         }
-
-        Destroy(gameObject);
+        Events.SoundEvents.PlaySound?.Invoke(deathClip, gameObject, false, 1f, 1f, 1.2f);
         Events.EnemyEvents.EnemyDeath?.Invoke();
+        Destroy(gameObject);
     }
 }
