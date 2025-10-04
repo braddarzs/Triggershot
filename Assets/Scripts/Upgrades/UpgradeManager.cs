@@ -10,28 +10,33 @@ public class UpgradeManager : MonoBehaviour
     [SerializeField] GameObject healthPrefab;
     [SerializeField] SO_UpgradesData upgradesData;
 
+    private GameObject currentUpgradesPanel = null;
     private void OnEnable()
     {
         Events.UpgradeEvents.TriggerSuitcase += SpawnBriefcase;
         Events.UpgradeEvents.TriggerUpgrade += SpawnUpgrades;
+        Events.UpgradeEvents.UpgradeChosen += UpgradeChosen;
     }
 
     private void OnDisable()
     {
         Events.UpgradeEvents.TriggerSuitcase -= SpawnBriefcase;
         Events.UpgradeEvents.TriggerUpgrade -= SpawnUpgrades;
+        Events.UpgradeEvents.UpgradeChosen -= UpgradeChosen;
     }
 
     private void SpawnBriefcase()
     {
-        GameObject briefcase = Instantiate(briefcasePrefab);
+        GameObject briefcase = GameObject.FindGameObjectWithTag("Briefcase");
+        if (briefcase != null) return;
+        briefcase = Instantiate(briefcasePrefab);
         briefcase.transform.position = briefcaseSpawnpoint.position;
     }
 
     private void SpawnUpgrades()
     {
         GameObject upgradesPanel = Instantiate(upgradesPanelPrefab, playerUI.transform);
-
+        currentUpgradesPanel = upgradesPanel;
         int childCount = upgradesPanel.transform.childCount;
         Transform[] upgradePositions = new Transform[childCount];
 
@@ -53,6 +58,14 @@ public class UpgradeManager : MonoBehaviour
             UpgradePanel upgradePanelScript = upgradeItem.GetComponent<UpgradePanel>();
             upgradePanelScript.SetupPanel(upgrades[y]);
         }
+
+        Time.timeScale = 0f;
+        AudioListener.pause = true;
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        Events.GameEvents.GamePaused?.Invoke();
     }
 
 
@@ -92,5 +105,23 @@ public class UpgradeManager : MonoBehaviour
             upgradeData[i] = upgrade;
         }
         return upgradeData;
+    }
+
+    private void UpgradeChosen(SO_UpgradeData upgrade)
+    {
+
+        upgrade.ApplyUpgrade();
+
+        Destroy(currentUpgradesPanel);
+        currentUpgradesPanel = null;
+
+        Time.timeScale = 1f;
+        AudioListener.pause = false;
+
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+
+        Events.GameEvents.GameResumed?.Invoke();
+
     }
 }

@@ -18,7 +18,6 @@ public class PauseMenu : Menu
 
     public override void OnOpen()
     {
-        print("here");
         Time.timeScale = 0f;
         AudioListener.pause = true;
 
@@ -30,7 +29,6 @@ public class PauseMenu : Menu
 
     public override void OnClose()
     {
-        print("here2");
         Time.timeScale = 1f;
         AudioListener.pause = false;
 

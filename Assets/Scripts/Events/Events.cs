@@ -27,6 +27,7 @@ public class Events : MonoBehaviour
     {
         public static Action TriggerSuitcase;
         public static Action TriggerUpgrade;
+        public static Action<SO_UpgradeData> UpgradeChosen;
     }
 
     public static class EnemyEvents

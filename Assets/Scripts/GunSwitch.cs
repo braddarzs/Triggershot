@@ -3,15 +3,14 @@ using UnityEngine.InputSystem;
 
 public class GunSwitch : MonoBehaviour
 {
-
-    [SerializeField] Transform weaponAnchor;
     private int currentWeapon = 1;
+    [SerializeField] Transform gunHolster;
+    [SerializeField] Transform gunAnchor;
+    [SerializeField] GameObject primaryWeapon;
+    [SerializeField] GameObject secondaryWeapon;
     public GameObject currentWeaponObject;
     public InputActionReference MainWeaponAction;
     public InputActionReference SecondaryWeaponAction;
-
-    public GameObject mainWeapon;
-    public GameObject secondaryWeapon;
 
     private void OnEnable()
     {
@@ -29,7 +28,7 @@ public class GunSwitch : MonoBehaviour
         if(currentWeapon == 2)
         {
             currentWeapon = 1;
-            EquipWeapon(mainWeapon);
+            EquipWeapon(primaryWeapon);
         }
     }
 
@@ -44,11 +43,12 @@ public class GunSwitch : MonoBehaviour
 
     private void EquipWeapon(GameObject weapon)
     {
-        GameObject gun = Instantiate(weapon);
-        gun.transform.SetParent(weaponAnchor.transform);
-        gun.transform.localPosition = Vector3.zero;
-        gun.transform.localRotation = Quaternion.identity;
-        Destroy(currentWeaponObject);
-        currentWeaponObject = gun;
+        currentWeaponObject.transform.parent = gunHolster;
+        currentWeaponObject.transform.position = gunHolster.position;
+        currentWeaponObject.GetComponent<GunHandler>().state = GunHandler.GunState.Holstered;
+        currentWeaponObject = weapon;
+        weapon.transform.parent = gunAnchor;
+        weapon.transform.position = gunAnchor.position;
+        weapon.GetComponent<GunHandler>().state = GunHandler.GunState.Idle;
     }
 }
