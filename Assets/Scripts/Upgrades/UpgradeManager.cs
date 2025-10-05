@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class UpgradeManager : MonoBehaviour
@@ -11,6 +12,7 @@ public class UpgradeManager : MonoBehaviour
     [SerializeField] SO_UpgradesData upgradesData;
 
     private GameObject currentUpgradesPanel = null;
+
     private void OnEnable()
     {
         Events.UpgradeEvents.TriggerSuitcase += SpawnBriefcase;
@@ -56,6 +58,7 @@ public class UpgradeManager : MonoBehaviour
             upgradeItem.transform.position = upgradePositions[y].position;
 
             UpgradePanel upgradePanelScript = upgradeItem.GetComponent<UpgradePanel>();
+
             upgradePanelScript.SetupPanel(upgrades[y]);
         }
 
@@ -74,38 +77,65 @@ public class UpgradeManager : MonoBehaviour
         SO_UpgradeData[] upgradeData = new SO_UpgradeData[3];
         int rarityTotalWeight = 0;
 
-        foreach(RarityChance rarityChance in upgradesData.rarityChances)
-        {
+        foreach (RarityChance rarityChance in upgradesData.rarityChances)
             rarityTotalWeight += rarityChance.chance;
-        }
+
+        HashSet<UpgradeGroup> usedGroups = new HashSet<UpgradeGroup>();
 
         for (int i = 0; i < 3; i++)
         {
             int roll = Random.Range(1, rarityTotalWeight);
-            int cumulitive = 0;
+            int cumulative = 0;
             Rarity rarityRolled = Rarity.Common;
+
             foreach (RarityChance rarityChance in upgradesData.rarityChances)
             {
-                cumulitive += rarityChance.chance;
-                if(roll < cumulitive)
+                cumulative += rarityChance.chance;
+                if (roll < cumulative)
                 {
                     rarityRolled = rarityChance.rarity;
                     break;
                 }
             }
+
             UpgradeTable table = null;
             foreach (UpgradeTable upgradeTable in upgradesData.upgradeTables)
             {
-                if(upgradeTable.rarity == rarityRolled)
+                if (upgradeTable.rarity == rarityRolled)
                 {
-                    table = upgradeTable; break;
+                    table = upgradeTable;
+                    break;
                 }
             }
-            SO_UpgradeData upgrade = table.Upgrades[Random.Range(0, table.Upgrades.Length - 1)];
-            upgradeData[i] = upgrade;
+
+            List<int> availableIndexes = new List<int>();
+            for (int j = 0; j < table.Upgrades.Length; j++)
+                availableIndexes.Add(j);
+
+            SO_UpgradeData chosenUpgrade = null;
+
+            while (availableIndexes.Count > 0)
+            {
+                int randomIndex = Random.Range(0, availableIndexes.Count);
+                int upgradeIndex = availableIndexes[randomIndex];
+                availableIndexes.RemoveAt(randomIndex);
+
+                SO_UpgradeData candidate = table.Upgrades[upgradeIndex];
+                if (!usedGroups.Contains(candidate.upgradeGroup))
+                {
+                    chosenUpgrade = candidate;
+                    usedGroups.Add(candidate.upgradeGroup);
+                    break;
+                }
+            }
+
+            if (chosenUpgrade != null)
+                upgradeData[i] = chosenUpgrade;
         }
+
         return upgradeData;
     }
+
 
     private void UpgradeChosen(SO_UpgradeData upgrade)
     {

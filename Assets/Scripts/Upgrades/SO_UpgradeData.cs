@@ -5,8 +5,9 @@ public abstract class SO_UpgradeData : ScriptableObject
 {
     public string upgradeName;
     public string upgradeDescription;
-    public Color upgradeColour;
     public Sprite upgradeImage;
+    public Rarity upgradeRarity;
+    public UpgradeGroup upgradeGroup;
 
     public abstract void ApplyUpgrade();
 }

@@ -6,3 +6,11 @@ public enum Rarity
     Legendary
 }
 
+public enum UpgradeGroup
+{
+    PrimaryDamage,
+    SecondaryDamage,
+    Speed,
+    Health
+}
+

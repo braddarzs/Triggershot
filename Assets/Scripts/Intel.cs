@@ -8,7 +8,7 @@ public class Intel : MonoBehaviour
 
     private void Start()
     {
-        Destroy(gameObject, 10f);
+        Destroy(gameObject, 30f);
     }
 
     private void OnTriggerEnter(Collider other)
