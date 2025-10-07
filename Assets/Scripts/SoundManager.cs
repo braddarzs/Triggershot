@@ -3,15 +3,22 @@ using UnityEngine;
 public class SoundManager : MonoBehaviour
 {
     [SerializeField] GameObject soundPlayerPrefab;
-
+    [SerializeField] AudioSource audioSource;
     private void OnEnable()
     {
         Events.SoundEvents.PlaySound += PlaySound;
+        Events.SoundEvents.AdjustMusic += AdjustMusic;
     }
 
     private void OnDisable()
     {
         Events.SoundEvents.PlaySound -= PlaySound;
+        Events.SoundEvents.AdjustMusic -= AdjustMusic;
+    }
+
+    private void Start()
+    {
+        PlayMusic();
     }
 
     private void PlaySound(AudioClip audioClip,GameObject parent,bool attach,float volume,float minPitch,float maxPitch)
@@ -27,5 +34,16 @@ public class SoundManager : MonoBehaviour
         audioSource.Play();
 
         Destroy(soundPlayer,audioClip.length);
+    }
+
+    private void PlayMusic()
+    {
+        audioSource.Play();
+    }
+
+    private void AdjustMusic(float volume,float pitch)
+    {
+        audioSource.volume = volume;
+        audioSource.pitch = pitch;
     }
 }

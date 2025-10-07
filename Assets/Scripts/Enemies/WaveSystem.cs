@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.AI;
+using static UnityEngine.Rendering.DebugUI;
 
 public class WaveSystem : MonoBehaviour
 {
@@ -10,6 +11,8 @@ public class WaveSystem : MonoBehaviour
     [SerializeField] float timeBetweenSpawns = 0.5f;
     private GameObject[] spawnPoints;
     private int wave = 0;
+    private GameObject player;
+    [SerializeField] int minimumSpawnDistance;
     private bool enemiesAlive = false;
 
     private void OnEnable()
@@ -24,6 +27,7 @@ public class WaveSystem : MonoBehaviour
 
     private void Start()
     {
+        player = GameObject.FindGameObjectWithTag("Player");
         spawnPoints = GameObject.FindGameObjectsWithTag("SpawnPoint");
         StartCoroutine(NextWave());
     }
@@ -55,9 +59,26 @@ public class WaveSystem : MonoBehaviour
         float waveStrength = Mathf.Pow(wavesData.waveStrengthScaling, wave);
         foreach (GameObject enemyPrefab in enemiesToSpawn)
         {
-            Transform randomSpawnPoint = spawnPoints[Random.Range(0, spawnPoints.Length)].transform;
+            Transform spawnFound = null;
 
-            Vector3 spawnPos = randomSpawnPoint.position;
+            List<int> availableIndexes = new List<int>();
+            for (int j = 0; j < spawnPoints.Length; j++)
+                availableIndexes.Add(j);
+
+            while (availableIndexes.Count > 0)
+            {
+                int randomIndex = Random.Range(0, availableIndexes.Count);
+                Transform randomSpawnPoint = spawnPoints[randomIndex].transform;
+                float distance = Vector3.Distance(player.transform.position, randomSpawnPoint.position);
+                if (distance > minimumSpawnDistance)
+                {
+                    spawnFound = randomSpawnPoint;
+                    break;
+                }
+                availableIndexes.RemoveAt(randomIndex);
+            }
+
+            Vector3 spawnPos = spawnFound.position;
 
             NavMeshHit hit;
             if (NavMesh.SamplePosition(spawnPos, out hit, 2.0f, NavMesh.AllAreas))

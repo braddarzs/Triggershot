@@ -26,7 +26,7 @@ public class HealthComponent : MonoBehaviour
         //Debug.Log($"Old health of {gameObject.name} was {health} and new health is {newHealth}");
         health = Mathf.Clamp(newHealth, 0, maxHealth);
 
-        Events.GameEvents.EntityHeathUpdate?.Invoke(gameObject, health);
+        Events.GameEvents.EntityHeathUpdate?.Invoke(gameObject, health,maxHealth);
 
         CheckHealth();
     }

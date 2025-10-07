@@ -19,23 +19,23 @@ public class PauseMenu : Menu
     public override void OnOpen()
     {
         Time.timeScale = 0f;
-        AudioListener.pause = true;
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
         Events.GameEvents.GamePaused?.Invoke();
+        Events.SoundEvents.AdjustMusic?.Invoke(0.25f, 0.85f);
     }
 
     public override void OnClose()
     {
         Time.timeScale = 1f;
-        AudioListener.pause = false;
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
 
         Events.GameEvents.GameResumed?.Invoke();
+        Events.SoundEvents.AdjustMusic?.Invoke(0.25f, 1f);
     }
 
     public void Resume()

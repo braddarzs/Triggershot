@@ -6,12 +6,13 @@ public class Events : MonoBehaviour
     {
         public static Action GamePaused;
         public static Action GameResumed;
-        public static Action<GameObject,int> EntityHeathUpdate;
+        public static Action<GameObject,int,int> EntityHeathUpdate;
     }
 
     public static class SoundEvents
     {
         public static Action<AudioClip,GameObject,bool,float,float,float> PlaySound;
+        public static Action<float,float> AdjustMusic;
     }
 
     public static class PlayerEvents
