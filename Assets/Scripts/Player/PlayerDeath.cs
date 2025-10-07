@@ -4,6 +4,7 @@ using UnityEngine.SceneManagement;
 public class PlayerDeath : MonoBehaviour
 {
     [SerializeField] HealthComponent healthComponent;
+    [SerializeField] GameObject gameOverScreenPrefab;
 
     private void OnEnable()
     {
@@ -20,7 +21,6 @@ public class PlayerDeath : MonoBehaviour
 
     private void ResetScene()
     {
-        print("Ded");
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        GameObject upgradesPanel = Instantiate(gameOverScreenPrefab, GameObject.FindGameObjectWithTag("UI").transform);
     }
 }
