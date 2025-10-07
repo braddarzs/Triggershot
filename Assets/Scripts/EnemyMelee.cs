@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class EnemyMelee : MeleeAttack
 {
-
+    [SerializeField] Animator animator;
 
     public override void Start()
     {
@@ -11,8 +11,9 @@ public class EnemyMelee : MeleeAttack
 
     private void Update()
     {
-        if(attackRange.inRange && onCooldown == false)
+        if (attackRange.inRange && onCooldown == false)
         {
+            animator.SetTrigger("Attack");
             base.Attack();
         }
     }

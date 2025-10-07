@@ -8,6 +8,7 @@ public class Enemy : MonoBehaviour
 {
     Transform target;
     NavMeshAgent agent;
+    [SerializeField] Animator animator;
     [SerializeField] AudioClip groanClip;
     [SerializeField] AudioClip spawnClip;
 
@@ -29,6 +30,9 @@ public class Enemy : MonoBehaviour
                 agent.SetDestination(hit.position);
             }
         }
+
+        float speed = agent.velocity.magnitude;
+        animator.SetFloat("Speed", speed);
     }
 
     private IEnumerator RandomGroans()
