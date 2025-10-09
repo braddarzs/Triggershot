@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
-
+using DG.Tweening;
+using UnityEngine.UI;
 public class UpgradeManager : MonoBehaviour
 {
     [SerializeField] Transform briefcaseSpawnpoint;
@@ -10,6 +11,9 @@ public class UpgradeManager : MonoBehaviour
     [SerializeField] GameObject upgradePrefab;
     [SerializeField] GameObject healthPrefab;
     [SerializeField] SO_UpgradesData upgradesData;
+
+    [SerializeField] Image blinkImage;
+    [SerializeField] AudioClip breatheClip;
 
     private GameObject currentUpgradesPanel = null;
 
@@ -26,6 +30,10 @@ public class UpgradeManager : MonoBehaviour
         Events.UpgradeEvents.TriggerUpgrade -= SpawnUpgrades;
         Events.UpgradeEvents.UpgradeChosen -= UpgradeChosen;
     }
+    private void Start()
+    {
+        DOTween.defaultTimeScaleIndependent = true;
+    }
 
     private void SpawnBriefcase()
     {
@@ -39,30 +47,35 @@ public class UpgradeManager : MonoBehaviour
     {
         GameObject upgradesPanel = Instantiate(upgradesPanelPrefab, playerUI.transform);
         currentUpgradesPanel = upgradesPanel;
-        int childCount = upgradesPanel.transform.childCount;
-        Transform[] upgradePositions = new Transform[childCount];
 
-        for (int i = 0; i < childCount; i++)
-        {
-            upgradePositions[i] = upgradesPanel.transform.GetChild(i);
-        }
+        CanvasGroup cg = upgradesPanel.GetComponent<CanvasGroup>();
+        if (cg == null) cg = upgradesPanel.AddComponent<CanvasGroup>();
+        cg.alpha = 0f;
+        upgradesPanel.transform.localScale = Vector3.one * 0.8f;
+
+        Time.timeScale = 0f;
 
         SO_UpgradeData[] upgrades = GenerateUpgrades();
 
-        for (int y = 0; y < upgradePositions.Length; y++)
+        Sequence seq = DOTween.Sequence().SetUpdate(true);
+
+        seq.Append(cg.DOFade(1f, 0.3f));
+        seq.Join(upgradesPanel.transform.DOScale(1f, 0.3f).SetEase(Ease.OutBack));
+
+        for (int i = 0; i < upgrades.Length; i++)
         {
-            GameObject upgradeItem = Instantiate(upgradePrefab);
+            SO_UpgradeData data = upgrades[i];
 
-            upgradeItem.transform.SetParent(upgradesPanel.transform, false);
+            GameObject upgradeItem = Instantiate(upgradePrefab, upgradesPanel.transform);
+            upgradeItem.transform.localScale = Vector3.zero;
 
-            upgradeItem.transform.position = upgradePositions[y].position;
+            UpgradePanel panelScript = upgradeItem.GetComponent<UpgradePanel>();
+            panelScript.SetupPanel(data);
 
-            UpgradePanel upgradePanelScript = upgradeItem.GetComponent<UpgradePanel>();
-
-            upgradePanelScript.SetupPanel(upgrades[y]);
+            seq.Append(upgradeItem.transform.DOScale(1f, 0.2f).SetEase(Ease.OutBack));
         }
 
-        Time.timeScale = 0f;
+        seq.Play();
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
@@ -145,6 +158,15 @@ public class UpgradeManager : MonoBehaviour
         Destroy(currentUpgradesPanel);
         currentUpgradesPanel = null;
 
+        blinkImage.gameObject.SetActive(true);
+        Color imageColour = blinkImage.color;
+        imageColour.a = 1f;
+        blinkImage.color = imageColour;
+
+        Sequence seq = DOTween.Sequence();
+        seq.Append(blinkImage.DOFade(0f, 2f).SetEase(Ease.InOutQuad))
+           .OnComplete(() => blinkImage.gameObject.SetActive(false));
+
         Time.timeScale = 1f;
 
         Cursor.lockState = CursorLockMode.Locked;
@@ -152,6 +174,9 @@ public class UpgradeManager : MonoBehaviour
 
         Events.GameEvents.GameResumed?.Invoke();
         Events.SoundEvents.AdjustMusic?.Invoke(0.25f, 1f);
+
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        Events.SoundEvents.PlaySound?.Invoke(breatheClip,player,player.transform.position,true,1f,1f,1f);
 
     }
 }

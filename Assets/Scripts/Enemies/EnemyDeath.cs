@@ -26,7 +26,7 @@ public class EnemyDeath : MonoBehaviour
             intel.GetComponent<Intel>().intelAmount = intelReward;
             intel.transform.position = gameObject.transform.position;
         }
-        Events.SoundEvents.PlaySound?.Invoke(deathClip, gameObject, false, 1f, 1f, 1.2f);
+        Events.SoundEvents.PlaySound?.Invoke(deathClip, gameObject,gameObject.transform.position, false, 1f, 1f, 1.2f);
         Events.EnemyEvents.EnemyDeath?.Invoke();
         Destroy(gameObject);
     }

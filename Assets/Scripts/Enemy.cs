@@ -16,7 +16,7 @@ public class Enemy : MonoBehaviour
     {
         target = GameObject.FindGameObjectWithTag("Player").transform;
         agent = GetComponent<NavMeshAgent>();
-        Events.SoundEvents.PlaySound?.Invoke(spawnClip, gameObject, true,1f, 1f, 1.2f);
+        Events.SoundEvents.PlaySound?.Invoke(spawnClip, gameObject,gameObject.transform.position, true,1f, 1f, 1.2f);
         StartCoroutine(RandomGroans());
     }
 
@@ -40,7 +40,7 @@ public class Enemy : MonoBehaviour
         while (true)
         {
             yield return new WaitForSeconds(Random.Range(5, 20));
-            Events.SoundEvents.PlaySound?.Invoke(groanClip, gameObject, true, 1f, 1f, 1.2f);
+            Events.SoundEvents.PlaySound?.Invoke(groanClip, gameObject,gameObject.transform.position, true, 1f, 1f, 1.2f);
         }
     }
 

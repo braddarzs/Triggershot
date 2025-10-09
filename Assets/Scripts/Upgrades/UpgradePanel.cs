@@ -40,13 +40,13 @@ public class UpgradePanel : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
     public void OnPointerEnter(PointerEventData eventData)
     {
         Debug.Log("Mouse entered!");
-        gameObject.transform.localScale = gameObject.transform.localScale * 1.1f;
+        gameObject.transform.localScale = new Vector3(1.1f,1.1f,1.1f);
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
         Debug.Log("Mouse exited!");
-        gameObject.transform.localScale = gameObject.transform.localScale / 1.1f;
+        gameObject.transform.localScale = gameObject.transform.localScale = Vector3.one;
     }
 
     public void UpgradeSelected()

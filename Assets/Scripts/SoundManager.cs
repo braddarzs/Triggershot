@@ -21,7 +21,7 @@ public class SoundManager : MonoBehaviour
         PlayMusic();
     }
 
-    private void PlaySound(AudioClip audioClip,GameObject parent,bool attach,float volume,float minPitch,float maxPitch)
+    private void PlaySound(AudioClip audioClip,GameObject parent,Vector3 pos, bool attach,float volume,float minPitch,float maxPitch)
     {
         GameObject soundPlayer = Instantiate(soundPlayerPrefab);
         AudioSource audioSource = soundPlayer.GetComponent<AudioSource>();
@@ -29,7 +29,7 @@ public class SoundManager : MonoBehaviour
         audioSource.pitch = Random.Range(minPitch, maxPitch);
         if(attach) soundPlayer.transform.parent = parent.transform;
 
-        soundPlayer.transform.position = parent.transform.position;
+        soundPlayer.transform.position = pos;
         audioSource.clip = audioClip;
         audioSource.Play();
 

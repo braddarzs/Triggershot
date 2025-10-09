@@ -6,8 +6,6 @@ public class SO_DamageUpgrade : SO_UpgradeData
 {
     public string gunTag;
     public float damageScaleIncrease;
-    [SerializeField] GameObject globalVolumePrefab;
-    [SerializeField] VolumeProfile visuals;
     public override void ApplyUpgrade()
     {
         GameObject gun = GameObject.FindGameObjectWithTag(gunTag);
@@ -15,10 +13,6 @@ public class SO_DamageUpgrade : SO_UpgradeData
 
         gunHandler.damage = Mathf.RoundToInt(gunHandler.damage * damageScaleIncrease);
 
-        GameObject globalVolume = Instantiate(globalVolumePrefab);
-        Volume volume = globalVolume.GetComponent<Volume>();
-        volume.profile = visuals;
-
-        Debug.Log("New damage is: " + gunHandler.damage);
+        Events.GameEvents.AddVolume?.Invoke(visuals, priority);
     }
 }

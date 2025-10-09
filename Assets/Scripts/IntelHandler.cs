@@ -26,7 +26,7 @@ public class IntelHandler : MonoBehaviour
     {
         if(intel >= upgradeIntelRequirement)
         {
-            Events.UpgradeEvents.TriggerSuitcase?.Invoke();
+            Events.UpgradeEvents.TriggerUpgrade?.Invoke();
             intel -= upgradeIntelRequirement;
         }
     }
