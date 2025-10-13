@@ -195,12 +195,12 @@ public class GunHandler : MonoBehaviour
             if (health)
             {
                 Events.ParticleEvents.SpawnParticle?.Invoke(bloodParticles, hit.transform.gameObject, targetPoint, true, 2f);
-                Events.SoundEvents.PlaySound.Invoke(hitBulletSound, hit.transform.gameObject,targetPoint, true, 1f, 0.8f, 1f);
+                Events.SoundEvents.PlaySound?.Invoke(hitBulletSound, hit.transform.gameObject,targetPoint, true, 1f, 0.8f, 1f);
                 health.ChangeHealth(-damage);
             }
             else
             {
-                Events.SoundEvents.PlaySound.Invoke(missBulletSound, hit.transform.gameObject,targetPoint, true, 1f, 0.8f, 1f);
+                Events.SoundEvents.PlaySound?.Invoke(missBulletSound, hit.transform.gameObject,targetPoint, true, 1f, 0.8f, 1f);
             }
             shotsInMagazine--;
             Events.PlayerEvents.UpdateBullets?.Invoke(shotsInMagazine,magazineSize);
