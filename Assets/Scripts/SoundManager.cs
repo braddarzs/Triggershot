@@ -4,6 +4,8 @@ public class SoundManager : MonoBehaviour
 {
     [SerializeField] GameObject soundPlayerPrefab;
     [SerializeField] AudioSource audioSource;
+    public float musicVolume;
+    public float sfxVolume;
     private void OnEnable()
     {
         Events.SoundEvents.PlaySound += PlaySound;
@@ -25,7 +27,7 @@ public class SoundManager : MonoBehaviour
     {
         GameObject soundPlayer = Instantiate(soundPlayerPrefab);
         AudioSource audioSource = soundPlayer.GetComponent<AudioSource>();
-        audioSource.volume = volume;
+        audioSource.volume = volume * sfxVolume;
         audioSource.pitch = Random.Range(minPitch, maxPitch);
         if(attach) soundPlayer.transform.parent = parent.transform;
 
@@ -41,9 +43,13 @@ public class SoundManager : MonoBehaviour
         audioSource.Play();
     }
 
-    private void AdjustMusic(float volume,float pitch)
+    public void AdjustMusic(float volume,float? pitch)
     {
-        audioSource.volume = volume;
-        audioSource.pitch = pitch;
+        audioSource.volume = volume * musicVolume;
+
+        if (pitch.HasValue)
+        {
+            audioSource.pitch = pitch.Value;
+        }
     }
 }

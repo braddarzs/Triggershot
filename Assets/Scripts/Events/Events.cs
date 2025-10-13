@@ -11,6 +11,11 @@ public class Events : MonoBehaviour
         public static Action<VolumeProfile,int> AddVolume;
     }
 
+    public static class UIEvents
+    {
+        public static Action CloseSettings;
+    }
+
     public static class ParticleEvents
     {
         public static Action<GameObject,GameObject,Vector3,bool,float> SpawnParticle;
@@ -19,13 +24,13 @@ public class Events : MonoBehaviour
     public static class SoundEvents
     {
         public static Action<AudioClip,GameObject,Vector3,bool,float,float,float> PlaySound;
-        public static Action<float,float> AdjustMusic;
+        public static Action<float,float?> AdjustMusic;
     }
 
     public static class PlayerEvents
     {
         public static Action PlayerDeath;
-        public static Action<int> UpdateBullets;
+        public static Action<int,int> UpdateBullets;
         public static Func<int> GetMagazineSize;
         public static Action<int> IncrementIntel;
         

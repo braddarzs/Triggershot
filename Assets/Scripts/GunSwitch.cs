@@ -49,6 +49,10 @@ public class GunSwitch : MonoBehaviour
         currentWeaponObject = weapon;
         weapon.transform.parent = gunAnchor;
         weapon.transform.position = gunAnchor.position;
-        weapon.GetComponent<GunHandler>().state = GunHandler.GunState.Idle;
+
+        GunHandler nextWeapon = weapon.GetComponent<GunHandler>();
+        nextWeapon.state = GunHandler.GunState.Idle;
+
+        Events.PlayerEvents.UpdateBullets?.Invoke(nextWeapon.shotsInMagazine,nextWeapon.magazineSize);
     }
 }

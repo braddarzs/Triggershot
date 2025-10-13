@@ -15,6 +15,7 @@ public class EnemyMelee : MeleeAttack
         {
             animator.SetTrigger("Attack");
             base.Attack();
+
         }
     }
 

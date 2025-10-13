@@ -8,6 +8,7 @@ public class MeleeAttack : MonoBehaviour
     [SerializeField] int damage;
     [SerializeField] string tagToAttack;
     [SerializeField] float attackCooldown;
+    [SerializeField] AudioClip hurtSound;
     [HideInInspector]
     public Vector3 center;
     [HideInInspector]
@@ -36,6 +37,7 @@ public class MeleeAttack : MonoBehaviour
                 {
                     StartCoroutine(AttackCooldown());
                     healthComponent.ChangeHealth(-10);
+                    Events.SoundEvents.PlaySound?.Invoke(hurtSound, healthComponent.gameObject,healthComponent.gameObject.transform.position, false, .5f, .8f, .8f);
                 }
                 break;
             }

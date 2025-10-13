@@ -17,7 +17,7 @@ public class GunHandler : MonoBehaviour
     [SerializeField] AudioClip hitBulletSound;
 
     private bool isShotCooldown = false;
-    private int shotsInMagazine = 0;
+    public int shotsInMagazine = 0;
 
     public int damage;
     public float projectileSpeed;
@@ -47,7 +47,6 @@ public class GunHandler : MonoBehaviour
         automatic = gunStats.automatic;
 
         shotsInMagazine = magazineSize;
-        Events.PlayerEvents.UpdateBullets?.Invoke(shotsInMagazine);
     }
 
     private void OnEnable()
@@ -69,7 +68,6 @@ public class GunHandler : MonoBehaviour
         AimAction.action.started += OnAimStart;
         AimAction.action.canceled += OnAimStop;
 
-        Events.PlayerEvents.GetMagazineSize += GetMagSize;
 
     }
 
@@ -92,13 +90,11 @@ public class GunHandler : MonoBehaviour
         AimAction.action.started -= OnAimStart;
         AimAction.action.canceled -= OnAimStop;
 
-        Events.PlayerEvents.GetMagazineSize -= GetMagSize;
     }
 
     private void OnAimStart(InputAction.CallbackContext ctx) => Aim(ctx, true);
     private void OnAimStop(InputAction.CallbackContext ctx) => Aim(ctx, false);
 
-    private int GetMagSize() => magazineSize;
 
 
     private void Start()
@@ -144,6 +140,8 @@ public class GunHandler : MonoBehaviour
     private void StartAutoFire(InputAction.CallbackContext ctx)
     {
         if (state == GunState.Holstered) return;
+        if (ctx.phase != InputActionPhase.Started) return;
+        if (autoFireRoutine != null) StopCoroutine(autoFireRoutine);
         autoFireRoutine = StartCoroutine(AutoFire());
     }
 
@@ -205,7 +203,7 @@ public class GunHandler : MonoBehaviour
                 Events.SoundEvents.PlaySound.Invoke(missBulletSound, hit.transform.gameObject,targetPoint, true, 1f, 0.8f, 1f);
             }
             shotsInMagazine--;
-            Events.PlayerEvents.UpdateBullets?.Invoke(shotsInMagazine);
+            Events.PlayerEvents.UpdateBullets?.Invoke(shotsInMagazine,magazineSize);
         }
     }
 
@@ -223,7 +221,7 @@ public class GunHandler : MonoBehaviour
         Events.SoundEvents.PlaySound?.Invoke(gunStats.reloadSound, gameObject,gameObject.transform.position, true, 1f, 1f, 1f);
         yield return new WaitForSeconds(reloadTime);
         shotsInMagazine = magazineSize;
-        Events.PlayerEvents.UpdateBullets?.Invoke(shotsInMagazine);
+        Events.PlayerEvents.UpdateBullets?.Invoke(shotsInMagazine, magazineSize);
         state = GunState.Idle;
     }
 }

@@ -10,6 +10,8 @@ public enum UpgradeGroup
 {
     PrimaryDamage,
     SecondaryDamage,
+    Firerate,
+    Magazine,
     Speed,
     Health
 }

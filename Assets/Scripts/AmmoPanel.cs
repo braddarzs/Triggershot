@@ -11,18 +11,16 @@ public class AmmoPanel : MonoBehaviour
         Events.PlayerEvents.UpdateBullets += UpdateCurrentBullets;
     }
 
-    private void Start()
+    private void OnDisable()
     {
-        UpdateMaxAmmo();
+        Events.PlayerEvents.UpdateBullets -= UpdateCurrentBullets;
     }
 
-    private void UpdateCurrentBullets(int bulletCount)
+
+    private void UpdateCurrentBullets(int bulletCount,int maxBulletsCount)
     {
         currentBullets.text = bulletCount.ToString();
+        maxBullets.text = maxBulletsCount.ToString();
     }
 
-    private void UpdateMaxAmmo()
-    {
-        maxBullets.text = Events.PlayerEvents.GetMagazineSize().ToString();
-    }
 }

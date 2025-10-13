@@ -14,7 +14,7 @@ public class WaveSystem : MonoBehaviour
     private GameObject player;
     [SerializeField] int minimumSpawnDistance;
     private bool enemiesAlive = false;
-
+    private bool firstWave = true;
     private void OnEnable()
     {
         Events.EnemyEvents.EnemyDeath += CheckForEnemies;
@@ -56,7 +56,10 @@ public class WaveSystem : MonoBehaviour
 
     private IEnumerator Wave(List<GameObject> enemiesToSpawn)
     {
-        float waveStrength = Mathf.Pow(wavesData.waveStrengthScaling, wave);
+        float waveStrength = 1f;
+        if(!firstWave) waveStrength = Mathf.Pow(wavesData.waveStrengthScaling, wave);
+        firstWave = false;
+
         foreach (GameObject enemyPrefab in enemiesToSpawn)
         {
             Transform spawnFound = null;
@@ -107,7 +110,8 @@ public class WaveSystem : MonoBehaviour
 
     private List<GameObject> GenerateEnemies()
     {
-        int waveSize = Mathf.RoundToInt(wavesData.initialSize * Mathf.Pow(wavesData.waveSizeScaling, wave));
+        int waveSize = wavesData.initialSize;
+        if(!firstWave) waveSize = Mathf.RoundToInt(wavesData.initialSize * Mathf.Pow(wavesData.waveSizeScaling, wave));
         List<GameObject> enemiesToSpawn = new List<GameObject>();
 
         List<SO_EnemyData> availableEnemies = new List<SO_EnemyData>();

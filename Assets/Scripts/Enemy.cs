@@ -25,7 +25,7 @@ public class Enemy : MonoBehaviour
         if (target != null)
         {
             NavMeshHit hit;
-            if (NavMesh.SamplePosition(target.position, out hit, 2.0f, NavMesh.AllAreas))
+            if (NavMesh.SamplePosition(target.position, out hit, 1.0f, NavMesh.AllAreas))
             {
                 agent.SetDestination(hit.position);
             }

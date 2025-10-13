@@ -5,6 +5,7 @@ using UnityEngine.SceneManagement;
 public class PauseMenu : Menu
 {
     public InputActionReference EscapeAction;
+    [SerializeField] GameObject settingsMenu;
 
     private void OnEnable()
     {
@@ -48,7 +49,8 @@ public class PauseMenu : Menu
 
     public void Settings()
     {
-        print("settings!");
+        settingsMenu.SetActive(true);
+        gameObject.SetActive(false);
     }
 
     public void ExitToMenu()
