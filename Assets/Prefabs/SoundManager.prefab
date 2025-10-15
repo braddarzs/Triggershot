@@ -47,6 +47,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   soundPlayerPrefab: {fileID: 2962703314442551664, guid: bab0cd1166c64f14b91f7353ff14c3cf, type: 3}
   audioSource: {fileID: 8862124871206498025}
+  musicVolume: 1
+  sfxVolume: 1
 --- !u!82 &8862124871206498025
 AudioSource:
   m_ObjectHideFlags: 0
@@ -57,10 +59,10 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: b35a3c8c38f84a8489677347f5ae3100, type: 3}
+  m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: b35a3c8c38f84a8489677347f5ae3100, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 0.5
+  m_Volume: 0.25
   m_Pitch: 1
   Loop: 1
   Mute: 0

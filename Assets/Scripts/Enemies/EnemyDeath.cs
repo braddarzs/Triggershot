@@ -1,4 +1,5 @@
 using DG.Tweening;
+using Unity.Behavior;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -10,6 +11,7 @@ public class EnemyDeath : MonoBehaviour
     [SerializeField] float intelChance;
     [SerializeField] int intelReward;
     [SerializeField] AudioClip deathClip;
+    [SerializeField] BehaviorGraphAgent behaviourAgent;
     private void OnEnable()
     {
         healthComponent.OnDeath += HandleDeath;
@@ -33,14 +35,17 @@ public class EnemyDeath : MonoBehaviour
         gameObject.tag = "Untagged";
         Events.EnemyEvents.EnemyDeath?.Invoke();
 
-        gameObject.GetComponent<Enemy>().enabled = false;
-        gameObject.GetComponent<EnemyMelee>().enabled =false;
+        if (behaviourAgent != null)
+        {
+            behaviourAgent.SetVariableValue("Dead", true);
+        }
+
         gameObject.GetComponent<CapsuleCollider>().enabled = false;
         gameObject.GetComponent<NavMeshAgent>().enabled = false;
 
         animator.SetTrigger("Death");
 
         transform.DOMoveY(transform.position.y - .25f, 1f);
-        Destroy(gameObject,5f);
+        Destroy(gameObject,2f);
     }
 }

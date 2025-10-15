@@ -87,6 +87,7 @@ public class Room : MonoBehaviour
         }
 
         LockRoom(false);
+        Events.UpgradeEvents.TriggerUpgrade?.Invoke();
     }
 
     private List<GameObject> GenerateEnemies()

@@ -7,12 +7,12 @@ public class LevelExit : MonoBehaviour
 
     private void OnEnable()
     {
-        Events.GameEvents.ExitEnabled += () => canExit = true;
+        Events.GameEvents.ExitEnabled += (int y) => canExit = true;
     }
 
     private void OnDisable()
     {
-        Events.GameEvents.ExitEnabled -= () => canExit = true;
+        Events.GameEvents.ExitEnabled -= (int y) => canExit = true;
     }
 
     private void OnTriggerEnter(Collider other)

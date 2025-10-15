@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 
 public class GunHandler : MonoBehaviour
 {
+    [Header("Gun Settings")]
     public SO_GunStats gunStats;
     public InputActionReference fireAction;
     public InputActionReference reloadAction;
@@ -16,22 +17,39 @@ public class GunHandler : MonoBehaviour
     [SerializeField] AudioClip missBulletSound;
     [SerializeField] AudioClip hitBulletSound;
 
+    [Header("Gun Runtime Stats")]
     private bool isShotCooldown = false;
     public int shotsInMagazine = 0;
 
+    [HideInInspector]
     public int damage;
+    [HideInInspector]
     public float projectileSpeed;
+    [HideInInspector]
     public int bulletsPerShot;
+    [HideInInspector]
     public Vector2 spread;
+    [HideInInspector]
     public int magazineSize;
+    [HideInInspector]
     public float reloadTime;
+    [HideInInspector]
     public float shotCooldown;
+    [HideInInspector]
     public bool automatic;
+    [HideInInspector]
+    public bool useGravity = false;
+    [HideInInspector]
+    public float bulletGravity = 9.81f;
 
     private Coroutine autoFireRoutine;
 
     public enum GunState { Aiming, Idle, Reloading, Holstered }
     public GunState state = GunState.Idle;
+
+    [Header("Bullet Simulation Settings")]
+    [SerializeField] private float bulletLifetime = 5f;
+    [SerializeField] private LayerMask hitMask = ~0;
 
     private void Awake()
     {
@@ -45,7 +63,8 @@ public class GunHandler : MonoBehaviour
         reloadTime = gunStats.reloadTime;
         shotCooldown = gunStats.shotCooldown;
         automatic = gunStats.automatic;
-
+        useGravity = gunStats.useGravity;
+        bulletGravity = gunStats.gravityScale;
         shotsInMagazine = magazineSize;
     }
 
@@ -67,8 +86,6 @@ public class GunHandler : MonoBehaviour
 
         AimAction.action.started += OnAimStart;
         AimAction.action.canceled += OnAimStop;
-
-
     }
 
     private void OnDisable()
@@ -89,13 +106,10 @@ public class GunHandler : MonoBehaviour
 
         AimAction.action.started -= OnAimStart;
         AimAction.action.canceled -= OnAimStop;
-
     }
 
     private void OnAimStart(InputAction.CallbackContext ctx) => Aim(ctx, true);
     private void OnAimStop(InputAction.CallbackContext ctx) => Aim(ctx, false);
-
-
 
     private void Start()
     {
@@ -107,7 +121,7 @@ public class GunHandler : MonoBehaviour
     {
         if (shotsInMagazine <= 0 && !isShotCooldown && state != GunState.Reloading)
         {
-            Events.SoundEvents.PlaySound?.Invoke(gunStats.blankSound, gameObject,gameObject.transform.position, true, 1f, 1f, 1f);
+            Events.SoundEvents.PlaySound?.Invoke(gunStats.blankSound, gameObject, transform.position, true, 1f, 1f, 1f);
             StartCoroutine(ShotCooldown());
         }
 
@@ -162,7 +176,7 @@ public class GunHandler : MonoBehaviour
             }
             else if (!isShotCooldown && shotsInMagazine <= 0 && state != GunState.Reloading)
             {
-                //Events.SoundEvents.PlaySound?.Invoke(gunStats.blankSound, gameObject, true, 1f, 1f, 1f);
+                Events.SoundEvents.PlaySound?.Invoke(gunStats.blankSound, gameObject, transform.position, true, 1f, 1f, 1f);
             }
             yield return new WaitForSeconds(0.01f);
         }
@@ -175,35 +189,77 @@ public class GunHandler : MonoBehaviour
 
         Vector3 screenCenter = new Vector3(Screen.width / 2f, Screen.height / 2f, 0f);
         Ray ray = mainCamera.ScreenPointToRay(screenCenter);
-        Vector3 targetPoint;
-        RaycastHit hit;
+        Vector3 shootDirection = ray.direction;
 
-        if (Physics.Raycast(ray, out hit, Mathf.Infinity))
-            targetPoint = hit.point;
-        else
-            targetPoint = ray.GetPoint(1000f);
+        shootDirection = ApplySpread(shootDirection);
 
-        GameObject bullet = Instantiate(bulletPrefab, bulletOrigin.transform.position, Quaternion.identity);
-        Vector3 shootDirection = (ray.GetPoint(1000f) - bulletOrigin.transform.position).normalized;
-        Rigidbody rb = bullet.GetComponent<Rigidbody>();
-        rb.linearVelocity = shootDirection * projectileSpeed;
-        Events.SoundEvents.PlaySound?.Invoke(gunStats.shotSound, gameObject, gameObject.transform.position, false, .4f, 1f, 1f);
+        GameObject bullet = Instantiate(bulletPrefab, bulletOrigin.transform.position, Quaternion.LookRotation(shootDirection));
 
-        if (hit.transform)
+        StartCoroutine(SimulateBullet(bullet, shootDirection));
+
+        shotsInMagazine--;
+        Events.PlayerEvents.UpdateBullets?.Invoke(shotsInMagazine, magazineSize);
+        Events.SoundEvents.PlaySound?.Invoke(gunStats.shotSound, gameObject, transform.position, false, .4f, 1f, 1f);
+    }
+
+    private IEnumerator SimulateBullet(GameObject bullet, Vector3 direction)
+    {
+        Vector3 velocity = direction * projectileSpeed;
+        Vector3 position = bullet.transform.position;
+
+        float lifetime = bulletLifetime;
+
+        while (lifetime > 0f)
         {
-            HealthComponent health = hit.transform.GetComponent<HealthComponent>();
-            if (health)
+            float delta = Time.deltaTime;
+            lifetime -= delta;
+
+            if (useGravity)
+                velocity += Vector3.down * bulletGravity * delta;
+
+            Vector3 nextPos = position + velocity * delta;
+
+            if (Physics.Raycast(position, (nextPos - position).normalized, out RaycastHit hit, Vector3.Distance(position, nextPos), hitMask, QueryTriggerInteraction.Ignore))
             {
-                Events.ParticleEvents.SpawnParticle?.Invoke(bloodParticles, hit.transform.gameObject, targetPoint, true, 2f);
-                Events.SoundEvents.PlaySound?.Invoke(hitBulletSound, hit.transform.gameObject,targetPoint, true, 1f, 0.8f, 1f);
-                health.ChangeHealth(-damage);
+                HandleBulletImpact(hit);
+                Destroy(bullet);
+                yield break;
             }
-            else
-            {
-                Events.SoundEvents.PlaySound?.Invoke(missBulletSound, hit.transform.gameObject,targetPoint, true, 1f, 0.8f, 1f);
-            }
-            shotsInMagazine--;
-            Events.PlayerEvents.UpdateBullets?.Invoke(shotsInMagazine,magazineSize);
+
+            bullet.transform.position = nextPos;
+            bullet.transform.forward = velocity.normalized;
+            position = nextPos;
+
+            yield return null;
+        }
+
+        Destroy(bullet);
+    }
+
+    private Vector3 ApplySpread(Vector3 direction)
+    {
+        if (spread == Vector2.zero) return direction;
+
+        float spreadX = Random.Range(-spread.x, spread.x);
+        float spreadY = Random.Range(-spread.y, spread.y);
+        Quaternion spreadRotation = Quaternion.Euler(spreadY, spreadX, 0);
+        return spreadRotation * direction;
+    }
+
+    private void HandleBulletImpact(RaycastHit hit)
+    {
+        Vector3 hitPoint = hit.point;
+        HealthComponent health = hit.transform.GetComponent<HealthComponent>();
+
+        if (health)
+        {
+            Events.ParticleEvents.SpawnParticle?.Invoke(bloodParticles, hit.transform.gameObject, hitPoint, true, 2f);
+            Events.SoundEvents.PlaySound?.Invoke(hitBulletSound, hit.transform.gameObject, hitPoint, true, 1f, 0.8f, 1f);
+            health.ChangeHealth(-damage);
+        }
+        else
+        {
+            Events.SoundEvents.PlaySound?.Invoke(missBulletSound, hit.transform.gameObject, hitPoint, true, 1f, 0.8f, 1f);
         }
     }
 
@@ -218,7 +274,7 @@ public class GunHandler : MonoBehaviour
     {
         if (state == GunState.Holstered) yield break;
         state = GunState.Reloading;
-        Events.SoundEvents.PlaySound?.Invoke(gunStats.reloadSound, gameObject,gameObject.transform.position, true, 1f, 1f, 1f);
+        Events.SoundEvents.PlaySound?.Invoke(gunStats.reloadSound, gameObject, transform.position, true, 1f, 1f, 1f);
         yield return new WaitForSeconds(reloadTime);
         shotsInMagazine = magazineSize;
         Events.PlayerEvents.UpdateBullets?.Invoke(shotsInMagazine, magazineSize);

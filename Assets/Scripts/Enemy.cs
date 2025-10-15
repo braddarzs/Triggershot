@@ -22,14 +22,14 @@ public class Enemy : MonoBehaviour
 
     void Update()
     {
-        if (target != null)
-        {
-            NavMeshHit hit;
-            if (NavMesh.SamplePosition(target.position, out hit, 1.0f, NavMesh.AllAreas))
-            {
-                agent.SetDestination(hit.position);
-            }
-        }
+        //if (target != null)
+        //{
+           // NavMeshHit hit;
+           // if (NavMesh.SamplePosition(target.position, out hit, 1.0f, NavMesh.AllAreas))
+          // {
+           //     agent.SetDestination(hit.position);
+            //}
+        //}
 
         float speed = agent.velocity.magnitude;
         animator.SetFloat("Speed", speed);

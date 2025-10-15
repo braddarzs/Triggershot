@@ -17,4 +17,7 @@ public class SO_GunStats : ScriptableObject
     public AudioClip shotSound;
     public AudioClip blankSound;
 
+    public bool useGravity;
+    public float gravityScale;
+
 }
