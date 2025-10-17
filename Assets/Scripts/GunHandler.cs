@@ -195,6 +195,12 @@ public class GunHandler : MonoBehaviour
 
         GameObject bullet = Instantiate(bulletPrefab, bulletOrigin.transform.position, Quaternion.LookRotation(shootDirection));
 
+        if (gunStats.bulletTracerConfig != null)
+        {
+            gunStats.bulletTracerConfig.SetupTrail(bullet.GetComponent<TrailRenderer>());
+        }
+        else bullet.GetComponent<TrailRenderer>().enabled = false;
+
         StartCoroutine(SimulateBullet(bullet, shootDirection));
 
         shotsInMagazine--;

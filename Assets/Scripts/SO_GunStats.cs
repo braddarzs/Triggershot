@@ -20,4 +20,5 @@ public class SO_GunStats : ScriptableObject
     public bool useGravity;
     public float gravityScale;
 
+    public SO_BulletTracer bulletTracerConfig;
 }
