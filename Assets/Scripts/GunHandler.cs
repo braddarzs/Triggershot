@@ -13,9 +13,6 @@ public class GunHandler : MonoBehaviour
     public GameObject bulletOrigin;
     public GameObject bulletPrefab;
     [SerializeField] Camera mainCamera;
-    [SerializeField] GameObject bloodParticles;
-    [SerializeField] AudioClip missBulletSound;
-    [SerializeField] AudioClip hitBulletSound;
 
     [Header("Gun Runtime Stats")]
     private bool isShotCooldown = false;
@@ -235,19 +232,16 @@ public class GunHandler : MonoBehaviour
 
             if (Physics.Raycast(position, (nextPos - position).normalized, out RaycastHit hit, Vector3.Distance(position, nextPos), hitMask, QueryTriggerInteraction.Ignore))
             {
-                HandleBulletImpact(hit);
-                Destroy(bullet);
-                yield break;
+                bullet.GetComponent<BulletHandler>().OnBulletCollision(hit.transform.gameObject,hit.point,damage);
             }
 
+            if(bullet == null) break;
             bullet.transform.position = nextPos;
             bullet.transform.forward = velocity.normalized;
             position = nextPos;
 
             yield return null;
         }
-
-        Destroy(bullet);
     }
 
     private Vector3 ApplySpread(Vector3 direction)
@@ -258,23 +252,6 @@ public class GunHandler : MonoBehaviour
         float spreadY = Random.Range(-spread.y, spread.y);
         Quaternion spreadRotation = Quaternion.Euler(spreadY, spreadX, 0);
         return spreadRotation * direction;
-    }
-
-    private void HandleBulletImpact(RaycastHit hit)
-    {
-        Vector3 hitPoint = hit.point;
-        HealthComponent health = hit.transform.GetComponent<HealthComponent>();
-
-        if (health)
-        {
-            Events.ParticleEvents.SpawnParticle?.Invoke(bloodParticles, hit.transform.gameObject, hitPoint, true, 2f);
-            Events.SoundEvents.PlaySound?.Invoke(hitBulletSound, hit.transform.gameObject, hitPoint, true, 1f, 0.8f, 1f);
-            health.ChangeHealth(-damage);
-        }
-        else
-        {
-            Events.SoundEvents.PlaySound?.Invoke(missBulletSound, hit.transform.gameObject, hitPoint, true, 1f, 0.8f, 1f);
-        }
     }
 
     private IEnumerator ShotCooldown()

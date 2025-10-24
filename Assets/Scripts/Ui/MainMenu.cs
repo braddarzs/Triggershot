@@ -5,7 +5,7 @@ public class MainMenu : MonoBehaviour
 {
     public void Story()
     {
-        SceneManager.LoadScene("Story");
+        SceneManager.LoadScene("SelectScreen");
     }
 
     public void Endless()
