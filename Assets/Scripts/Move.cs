@@ -5,35 +5,42 @@ using UnityEngine.InputSystem;
 public class Move : MonoBehaviour
 {
     public float moveSpeed = 6f;
-    public float sprintMultiplier = 1.7f;
+    //public float sprintMultiplier = 1.7f;
     public float acceleration = 20f;
 
     public InputActionReference moveAction;
-    public InputActionReference sprintAction;
+   // public InputActionReference sprintAction;
     Rigidbody rb;
     Vector2 moveInput;
-    bool isSprinting;
+    bool isSprinting; 
+
+    private PlayerController playerController;
 
     void Awake() => rb = GetComponent<Rigidbody>();
+
+    private void Start()
+    {
+        playerController = GetComponent<PlayerController>();
+    }
 
     private void OnEnable()
     {
         moveAction.action.performed += OnMove;
-        sprintAction.action.performed += OnSprint;
+       // sprintAction.action.performed += OnSprint;
         moveAction.action.canceled += OnMove;
-        sprintAction.action.canceled += OnSprint;
+       // sprintAction.action.canceled += OnSprint;
         moveAction.action.Enable();
-        sprintAction.action.Enable();
+       // sprintAction.action.Enable();
     }
 
     private void OnDisable()
     {
         moveAction.action.performed -= OnMove;
-        sprintAction.action.performed -= OnSprint;
+       // sprintAction.action.performed -= OnSprint;
         moveAction.action.canceled -= OnMove;
-        sprintAction.action.canceled -= OnSprint;
+        //sprintAction.action.canceled -= OnSprint;
         moveAction.action.Disable();
-        sprintAction.action.Disable();
+      //  sprintAction.action.Disable();
     }
 
     public void OnMove(InputAction.CallbackContext ctx)
@@ -44,11 +51,12 @@ public class Move : MonoBehaviour
 
     private void Update()
     {
+        if (playerController.currentState == PlayerController.PlayerState.Sliding) return;
         Vector3 forward = transform.forward;
         Vector3 right = transform.right;
 
         Vector3 inputDir = (forward * moveInput.y + right * moveInput.x).normalized;
-        float speed = moveSpeed * (isSprinting ? sprintMultiplier : 1f);
+        float speed = moveSpeed; // * (isSprinting ? sprintMultiplier : 1f);
 
         Vector3 targetVel = inputDir * speed;
         Vector3 currentXZ = new Vector3(rb.linearVelocity.x, 0, rb.linearVelocity.z);

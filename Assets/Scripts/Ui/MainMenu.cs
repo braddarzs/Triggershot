@@ -3,9 +3,14 @@ using UnityEngine.SceneManagement;
 
 public class MainMenu : MonoBehaviour
 {
-    public void Play()
+    public void Story()
     {
-        SceneManager.LoadScene("Main");
+        SceneManager.LoadScene("Story");
+    }
+
+    public void Endless()
+    {
+        SceneManager.LoadScene("Endless");
     }
 
     public void Settings()

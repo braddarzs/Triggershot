@@ -56,6 +56,12 @@ public class EnemyGun : MonoBehaviour
 
             GameObject bullet = Instantiate(bulletPrefab, bulletOrigin.transform.position, Quaternion.identity);
 
+            if (gunStats.bulletTracerConfig != null)
+            {
+                gunStats.bulletTracerConfig.SetupTrail(bullet.GetComponent<TrailRenderer>());
+            }
+            else bullet.GetComponent<TrailRenderer>().enabled = false;
+
             StartCoroutine(SimulateBullet(bullet, direction));
         }
     }

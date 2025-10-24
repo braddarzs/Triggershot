@@ -187,21 +187,29 @@ public class GunHandler : MonoBehaviour
         if (state == GunState.Holstered) return;
         StartCoroutine(ShotCooldown());
 
-        Vector3 screenCenter = new Vector3(Screen.width / 2f, Screen.height / 2f, 0f);
-        Ray ray = mainCamera.ScreenPointToRay(screenCenter);
-        Vector3 shootDirection = ray.direction;
+        for (int i = 0; i < bulletsPerShot; i++)
+        { 
 
-        shootDirection = ApplySpread(shootDirection);
+            Vector3 screenCenter = new Vector3(Screen.width / 2f, Screen.height / 2f, 0f);
+            Ray ray = mainCamera.ScreenPointToRay(screenCenter);
+            Vector3 shootDirection = ray.direction;
 
-        GameObject bullet = Instantiate(bulletPrefab, bulletOrigin.transform.position, Quaternion.LookRotation(shootDirection));
+            Vector3 targetPoint = ray.GetPoint(20f);
 
-        if (gunStats.bulletTracerConfig != null)
-        {
-            gunStats.bulletTracerConfig.SetupTrail(bullet.GetComponent<TrailRenderer>());
+            shootDirection = (targetPoint - bulletOrigin.transform.position).normalized;
+
+            shootDirection = ApplySpread(shootDirection);
+
+            GameObject bullet = Instantiate(bulletPrefab, bulletOrigin.transform.position, Quaternion.LookRotation(shootDirection));
+
+            if (gunStats.bulletTracerConfig != null)
+            {
+                gunStats.bulletTracerConfig.SetupTrail(bullet.GetComponent<TrailRenderer>());
+            }
+            else bullet.GetComponent<TrailRenderer>().enabled = false;
+
+            StartCoroutine(SimulateBullet(bullet, shootDirection));
         }
-        else bullet.GetComponent<TrailRenderer>().enabled = false;
-
-        StartCoroutine(SimulateBullet(bullet, shootDirection));
 
         shotsInMagazine--;
         Events.PlayerEvents.UpdateBullets?.Invoke(shotsInMagazine, magazineSize);

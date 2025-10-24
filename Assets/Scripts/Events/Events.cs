@@ -58,5 +58,8 @@ public class Events : MonoBehaviour
     {
         public static Func<GameObject, bool> ActivateMenu;
         public static Action CloseMenu;
+
+        public static Action<string> LevelSelected;
+        public static Action LevelUnselected;
     }
 }

@@ -1,6 +1,8 @@
+using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using static PlayerController;
 
 [RequireComponent(typeof(Rigidbody))]
 public class Jump : MonoBehaviour
@@ -10,6 +12,13 @@ public class Jump : MonoBehaviour
     Rigidbody rb;
     bool jumpQueued;
     public InputActionReference jumpAction;
+    private PlayerController playerController;
+    private bool jumpStarting;
+
+    private void Start()
+    {
+        playerController = GetComponent<PlayerController>();
+    }
 
     void Awake() => rb = GetComponent<Rigidbody>();
 
@@ -27,7 +36,7 @@ public class Jump : MonoBehaviour
 
     public void OnJump(InputAction.CallbackContext ctx)
     {
-        if (ctx.performed && IsGrounded())
+        if (ctx.performed && playerController.grounded && playerController.currentState == PlayerState.Idle )
             jumpQueued = true;
     }
 
@@ -35,16 +44,29 @@ public class Jump : MonoBehaviour
     {
         if (jumpQueued)
         {
-            Vector3 v = rb.linearVelocity;
-            v.y = 0f;
-            rb.linearVelocity = v;
-            rb.linearVelocity += Vector3.up * jumpForce;
-            jumpQueued = false;
+            if(playerController.currentState == PlayerState.Idle)
+            {
+                StartCoroutine(JumpRoutine());
+            }
+        }
+
+        if (playerController.currentState == PlayerState.Jumping && playerController.grounded && !jumpStarting)
+        {
+            playerController.currentState =  PlayerState.Idle;
         }
     }
 
-    bool IsGrounded()
+    private IEnumerator JumpRoutine()
     {
-        return Physics.Raycast(transform.position, Vector3.down, 1.1f);
+        Vector3 v = rb.linearVelocity;
+        v.y = 0f;
+        rb.linearVelocity = v;
+        rb.linearVelocity += Vector3.up * jumpForce;
+        jumpQueued = false;
+
+        jumpStarting = true;
+        playerController.currentState = PlayerState.Jumping;
+        yield return new WaitForSeconds(0.3f);
+        jumpStarting = false;
     }
 }

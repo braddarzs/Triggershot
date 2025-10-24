@@ -7,7 +7,7 @@ using System.Collections;
 using System.Collections.Generic;
 
 [Serializable, GeneratePropertyBag]
-[NodeDescription(name: "MeleeAttack", story: "Melees the player", category: "Action", id: "9f5562e276b8ae4e4fadd1cf3bc2f4ce")]
+[NodeDescription(name: "MeleeAttack", story: "Melees the player", category: "Action", id: "9f5562e276b8ae4e4fadd1cf3bc2f4cf")]
 public partial class MeleeAttackAction : Action
 {
     [SerializeReference]
