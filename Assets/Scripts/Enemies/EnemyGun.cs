@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UIElements;
 using static UnityEngine.Android.AndroidGame;
 
 public class EnemyGun : MonoBehaviour
@@ -30,6 +31,7 @@ public class EnemyGun : MonoBehaviour
     [SerializeField] private float bulletLifetime = 5f;
     [SerializeField] private LayerMask hitMask = ~0;
     [SerializeField] GameObject bulletOrigin;
+    [SerializeField] BulletHandler bulletHandler;
     private void Awake()
     {
         damage = gunStats.damage;
@@ -54,13 +56,7 @@ public class EnemyGun : MonoBehaviour
 
             direction = ApplySpread(direction);
 
-            GameObject bullet = Instantiate(bulletPrefab, bulletOrigin.transform.position, Quaternion.identity);
-
-            if (gunStats.bulletTracerConfig != null)
-            {
-                gunStats.bulletTracerConfig.SetupTrail(bullet.GetComponent<TrailRenderer>());
-            }
-            else bullet.GetComponent<TrailRenderer>().enabled = false;
+            GameObject bullet = bulletHandler.SetupBullet(bulletOrigin.transform, direction);
 
             StartCoroutine(SimulateBullet(bullet, direction));
         }
@@ -85,19 +81,16 @@ public class EnemyGun : MonoBehaviour
 
             if (Physics.Raycast(position, (nextPos - position).normalized, out RaycastHit hit, Vector3.Distance(position, nextPos), hitMask, QueryTriggerInteraction.Ignore))
             {
-                HandleBulletImpact(hit);
-                Destroy(bullet);
-                yield break;
+                bulletHandler.HandleCollision(bullet, hit.transform.gameObject, hit.point);
             }
 
+            if (bullet == null) break;
             bullet.transform.position = nextPos;
             bullet.transform.forward = velocity.normalized;
             position = nextPos;
 
             yield return null;
         }
-
-        Destroy(bullet);
     }
 
     private Vector3 ApplySpread(Vector3 direction)
@@ -110,14 +103,4 @@ public class EnemyGun : MonoBehaviour
         return spreadRotation * direction;
     }
 
-    private void HandleBulletImpact(RaycastHit hit)
-    {
-        Vector3 hitPoint = hit.point;
-        HealthComponent health = hit.transform.GetComponent<HealthComponent>();
-
-        if (health)
-        {
-            health.ChangeHealth(-damage);
-        }
-    }
 }

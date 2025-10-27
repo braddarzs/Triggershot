@@ -41,6 +41,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1072206585309574265}
   - component: {fileID: 6117912692704467551}
+  - component: {fileID: 5659565303855251192}
   - component: {fileID: 8921669545407282185}
   - component: {fileID: -4572362192032688052}
   m_Layer: 8
@@ -85,8 +86,8 @@ MonoBehaviour:
   AimAction: {fileID: 6563675027411811613, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   gun: {fileID: 8581644132354972976}
   bulletOrigin: {fileID: 184965794869600182}
-  bulletPrefab: {fileID: 772558291871935504, guid: a7a037815eede224eaffacb111803468, type: 3}
   mainCamera: {fileID: 0}
+  bulletHandler: {fileID: -8089403496628895353, guid: 4f42f484b948bfb4c824743f784db2bb, type: 3}
   shotsInMagazine: 0
   damage: 0
   projectileSpeed: 0
@@ -103,6 +104,26 @@ MonoBehaviour:
   hitMask:
     serializedVersion: 2
     m_Bits: 255
+--- !u!114 &5659565303855251192
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8581644132354972976}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1861d9483f41e86409d24a361ef9da8a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bloodParticles: {fileID: 1539386918760708690, guid: c8c3ebca56045164a96aadd1c108f188, type: 3}
+  missBulletSound: {fileID: 8300000, guid: 503b41e5f2b61dc4fb927a853bc71918, type: 3}
+  hitBulletSound: {fileID: 8300000, guid: 4944bb09dc1bca24cacba0cc4489615f, type: 3}
+  bulletStats: {fileID: 11400000, guid: a41861d2f92b92f4e870758e1a8325fd, type: 2}
+  explosionParticles: {fileID: 3575726492309335703, guid: 4f9feee4f956ed744a7e21c207abad5a, type: 3}
+  bulletMask:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!82 &8921669545407282185
 AudioSource:
   m_ObjectHideFlags: 0

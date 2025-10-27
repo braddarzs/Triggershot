@@ -70,6 +70,8 @@ public class Slide : MonoBehaviour
 
     private IEnumerator SlideRoutine()
     {
+        yield return new WaitForFixedUpdate();
+
         Vector3 v = rb.linearVelocity;
         v.y = 0f;
         rb.linearVelocity = v;

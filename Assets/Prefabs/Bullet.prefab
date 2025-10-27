@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 5297262137515536481}
   - component: {fileID: 6604364579523457631}
   - component: {fileID: 3297549569814068349}
+  - component: {fileID: -5078555661722758517}
   - component: {fileID: 128240487654315516}
-  - component: {fileID: -5954012400496889496}
   m_Layer: 0
   m_Name: Bullet
   m_TagString: Untagged
@@ -88,6 +88,20 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &-5078555661722758517
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 772558291871935504}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f63781309af5249a43dcf0810538dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targetsHit: []
+  targetsPierced: 0
 --- !u!96 &128240487654315516
 TrailRenderer:
   serializedVersion: 3
@@ -195,18 +209,3 @@ TrailRenderer:
   m_Autodestruct: 0
   m_Emitting: 1
   m_ApplyActiveColorSpace: 1
---- !u!114 &-5954012400496889496
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 772558291871935504}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 641f5dd012a7b8a418ee5df182de3040, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  bloodParticles: {fileID: 1539386918760708690, guid: c8c3ebca56045164a96aadd1c108f188, type: 3}
-  missBulletSound: {fileID: 8300000, guid: 503b41e5f2b61dc4fb927a853bc71918, type: 3}
-  hitBulletSound: {fileID: 8300000, guid: 4944bb09dc1bca24cacba0cc4489615f, type: 3}

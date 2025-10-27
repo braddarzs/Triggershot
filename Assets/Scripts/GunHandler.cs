@@ -6,13 +6,17 @@ public class GunHandler : MonoBehaviour
 {
     [Header("Gun Settings")]
     public SO_GunStats gunStats;
+    [Header("Actions")]
     public InputActionReference fireAction;
     public InputActionReference reloadAction;
     public InputActionReference AimAction;
+    [Header("GameObject references")]
     public GameObject gun;
     public GameObject bulletOrigin;
-    public GameObject bulletPrefab;
     [SerializeField] Camera mainCamera;
+
+    [Header("Bullet")]
+    [SerializeField] BulletHandler bulletHandler;
 
     [Header("Gun Runtime Stats")]
     private bool isShotCooldown = false;
@@ -197,13 +201,7 @@ public class GunHandler : MonoBehaviour
 
             shootDirection = ApplySpread(shootDirection);
 
-            GameObject bullet = Instantiate(bulletPrefab, bulletOrigin.transform.position, Quaternion.LookRotation(shootDirection));
-
-            if (gunStats.bulletTracerConfig != null)
-            {
-                gunStats.bulletTracerConfig.SetupTrail(bullet.GetComponent<TrailRenderer>());
-            }
-            else bullet.GetComponent<TrailRenderer>().enabled = false;
+            GameObject bullet = bulletHandler.SetupBullet(bulletOrigin.transform,shootDirection);
 
             StartCoroutine(SimulateBullet(bullet, shootDirection));
         }
@@ -232,7 +230,7 @@ public class GunHandler : MonoBehaviour
 
             if (Physics.Raycast(position, (nextPos - position).normalized, out RaycastHit hit, Vector3.Distance(position, nextPos), hitMask, QueryTriggerInteraction.Ignore))
             {
-                bullet.GetComponent<BulletHandler>().OnBulletCollision(hit.transform.gameObject,hit.point,damage);
+                bulletHandler.HandleCollision(bullet,hit.transform.gameObject, hit.point);
             }
 
             if(bullet == null) break;

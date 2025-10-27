@@ -63,7 +63,7 @@ public class Move : MonoBehaviour
 
         Vector3 newXZ = Vector3.MoveTowards(currentXZ, targetVel, acceleration * Time.fixedDeltaTime);
         rb.linearVelocity = new Vector3(newXZ.x, rb.linearVelocity.y, newXZ.z);
-
+        rb.linearDamping = inputDir.magnitude > 0.1f ? 0f : 5f;
     }
 
     bool IsGrounded()
