@@ -19,6 +19,7 @@ public class LevelExit : MonoBehaviour
     {
         if (!other.gameObject.CompareTag("Player") || !canExit) return;
 
-        SceneManager.LoadScene("Menu");
+        Events.GameEvents.PlayerExit?.Invoke();
+        
     }
 }

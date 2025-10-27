@@ -10,6 +10,7 @@ public class Events : MonoBehaviour
         public static Action<GameObject,int,int> EntityHeathUpdate;
         public static Action<VolumeProfile,int> AddVolume;
         public static Action<int> ExitEnabled;
+        public static Action PlayerExit;
     }
 
     public static class UIEvents

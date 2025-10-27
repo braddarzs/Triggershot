@@ -4,11 +4,10 @@ using UnityEngine.Rendering;
 [CreateAssetMenu(menuName = "Upgrades/Magazine/MagazineUpgrade")]
 public class SO_MagazineUpgrade : SO_UpgradeData
 {
-    public string gunTag;
     public int magazineIncrease;
     public override void ApplyUpgrade()
     {
-        GameObject gun = GameObject.FindGameObjectWithTag(gunTag);
+        GameObject gun = GameObject.FindGameObjectWithTag("Weapon");
         GunHandler gunHandler = gun.GetComponent<GunHandler>();
 
         gunHandler.magazineSize = gunHandler.magazineSize += magazineIncrease;

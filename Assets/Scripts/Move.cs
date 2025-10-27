@@ -49,7 +49,7 @@ public class Move : MonoBehaviour
     public void OnSprint(InputAction.CallbackContext ctx)
         => isSprinting = ctx.ReadValueAsButton();
 
-    private void Update()
+    private void FixedUpdate()
     {
         if (playerController.currentState == PlayerController.PlayerState.Sliding) return;
         Vector3 forward = transform.forward;

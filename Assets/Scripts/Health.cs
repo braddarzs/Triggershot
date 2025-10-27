@@ -15,7 +15,7 @@ public class HealthComponent : MonoBehaviour
 
     public virtual void ChangeMaxHealth(int maxHealthChange)
     {
-        maxHealth = Mathf.Clamp(maxHealth + maxHealthChange, 0, 10000);
+        maxHealth = Mathf.Clamp(maxHealth + maxHealthChange, 0, 1000000);
     }
 
     public virtual void ChangeHealth(int heathChange)
