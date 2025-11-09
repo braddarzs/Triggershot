@@ -12,6 +12,5 @@ public class SO_DamageUpgrade : SO_UpgradeData
 
         gunHandler.damage = gunHandler.damage += damageIncrease;
 
-        Events.GameEvents.AddVolume?.Invoke(visuals, priority);
     }
 }

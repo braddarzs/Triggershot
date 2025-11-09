@@ -17,6 +17,8 @@ public class UpgradeTable
 [CreateAssetMenu(fileName = "SO_UpgradesData", menuName = "Scriptable Objects/SO_UpgradesData")]
 public class SO_UpgradesData : ScriptableObject
 {
+    public int weaponID;
+
     public RarityChance[] rarityChances;
 
     public UpgradeTable[] upgradeTables;

@@ -13,6 +13,7 @@ public enum UpgradeGroup
     Firerate,
     Magazine,
     Speed,
-    Health
+    Health,
+    Bullet
 }
 

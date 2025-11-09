@@ -1,0 +1,19 @@
+using UnityEngine;
+using UnityEngine.Rendering;
+
+public class Collectable : MonoBehaviour
+{
+    [SerializeField] VolumeProfile visualEffects;
+    [SerializeField] int visualEffectsPriority;
+    [SerializeField] string upgradeType;
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if(other.transform.CompareTag("Player"))
+        {
+            Events.GameEvents.AddVolume?.Invoke(visualEffects, visualEffectsPriority);
+            Events.UpgradeEvents.TriggerUpgrade?.Invoke(upgradeType);
+            Destroy(gameObject);
+        }
+    }
+}

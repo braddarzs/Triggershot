@@ -36,7 +36,7 @@ public class Look : MonoBehaviour
 
     private void Update()
     {
-        if (playerController.currentState == PlayerController.PlayerState.Sliding) return;
+        //if (playerController.currentState == PlayerController.PlayerState.Sliding) return;
 
         yaw += lookInput.x * sensitivity;
         pitch -= lookInput.y * sensitivity;

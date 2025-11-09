@@ -4,21 +4,27 @@ using UnityEngine.InputSystem;
 
 public class Slide : MonoBehaviour
 {
+    [Header("Slide Values")]
     [SerializeField] float slideForce = 10f;
     [SerializeField] float slideCancelSpeed = 1.5f;
     [SerializeField] float slideSpeedRequired = 3f;
     [SerializeField] float slideCooldown = 2f;
-    Rigidbody rb;
+
+    [Header("Input")]
     public InputActionReference slideAction;
+
+    Rigidbody rb;
+    private CameraFOVChanger cameraFOVChanger;
     private PlayerController playerController;
     private bool onCooldown;
+    private bool pendingSlide;
 
     private void Start()
     {
         playerController = GetComponent<PlayerController>();
+        cameraFOVChanger = GetComponent<CameraFOVChanger>();
+        rb = GetComponent<Rigidbody>();
     }
-
-    void Awake() => rb = GetComponent<Rigidbody>();
 
     private void OnEnable()
     {
@@ -36,41 +42,52 @@ public class Slide : MonoBehaviour
 
     private void StartSlide(InputAction.CallbackContext ctx)
     {
-        if (!playerController.grounded || playerController.currentState == PlayerController.PlayerState.Sliding || onCooldown) return;
+        if (playerController.currentState == PlayerController.PlayerState.Sliding || playerController.currentState == PlayerController.PlayerState.Dashing ||  onCooldown)
+            return;
 
         Vector3 horizontalVel = rb.linearVelocity;
         horizontalVel.y = 0f;
 
-        if (horizontalVel.magnitude >= slideSpeedRequired)
+        if (playerController.grounded && horizontalVel.magnitude >= slideSpeedRequired)
         {
-            StartCoroutine(SlideRoutine());
+            StartCoroutine(StartSlide());
+        }
+        else if (!playerController.grounded)
+        {
+            pendingSlide = true;
         }
     }
-    private void EndSlide()
-    {
-        if(playerController.currentState == PlayerController.PlayerState.Sliding)
-        {
-            playerController.currentState = PlayerController.PlayerState.Idle;
-        }
-    }
-
 
     private void Update()
     {
+        if (pendingSlide && playerController.grounded)
+        {
+            Vector3 horizontalVel = rb.linearVelocity;
+            horizontalVel.y = 0f;
+
+            if (horizontalVel.magnitude >= slideSpeedRequired)
+            {
+                pendingSlide = false;
+                StartCoroutine(StartSlide());
+            }
+        }
+
         if (playerController.currentState != PlayerController.PlayerState.Sliding) return;
 
-        Vector3 horizontalVel = rb.linearVelocity;
-        horizontalVel.y = 0f;
+        Vector3 horizontalVel2 = rb.linearVelocity;
+        horizontalVel2.y = 0f;
 
-        if (horizontalVel.magnitude < slideCancelSpeed)
+        if (horizontalVel2.magnitude < slideCancelSpeed)
         {
             EndSlide();
         }
     }
 
-    private IEnumerator SlideRoutine()
+    private IEnumerator StartSlide()
     {
         yield return new WaitForFixedUpdate();
+
+        cameraFOVChanger.BeginFOVPulse(100f, 0.3f);
 
         Vector3 v = rb.linearVelocity;
         v.y = 0f;
@@ -80,6 +97,17 @@ public class Slide : MonoBehaviour
         StartCoroutine(Cooldown());
         yield return new WaitForSeconds(0.1f);
         playerController.currentState = PlayerController.PlayerState.Sliding;
+    }
+
+    private void EndSlide()
+    {
+        pendingSlide = false;
+        if (playerController.currentState == PlayerController.PlayerState.Sliding)
+        {
+            cameraFOVChanger.EndFOVPulse(0.3f);
+            
+            playerController.currentState = PlayerController.PlayerState.Idle;
+        }
     }
 
     private IEnumerator Cooldown()

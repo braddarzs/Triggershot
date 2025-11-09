@@ -8,6 +8,7 @@ public class Dash : MonoBehaviour
     public InputActionReference moveAction;
     public InputActionReference dashAction;
     private PlayerController playerController;
+    private CameraFOVChanger cameraFOVChanger;
     Rigidbody rb;
     Vector2 moveInput;
     [SerializeField] float dashCooldown;
@@ -17,6 +18,7 @@ public class Dash : MonoBehaviour
     private void Start()
     {
         playerController = GetComponent<PlayerController>();
+        cameraFOVChanger = GetComponent<CameraFOVChanger>();
         rb = GetComponent<Rigidbody>();
     }
 
@@ -47,13 +49,14 @@ public class Dash : MonoBehaviour
 
     private void OnDash(InputAction.CallbackContext ctx)
     {
-        if(!onCooldown)
-        {
-            Vector3 localDir = (transform.right * moveInput.x) + (transform.forward * moveInput.y);
-            Vector3 dashDir = localDir.normalized;
-            rb.linearVelocity += dashDir * dashStrength;
-            StartCoroutine(DashCooldown());
-        }
+        if (onCooldown || playerController.currentState == PlayerController.PlayerState.Sliding) return;
+
+        cameraFOVChanger.WholeFOVPulse(75f, 0.2f,0.1f,0.2f);
+        Vector3 localDir = (transform.right * moveInput.x) + (transform.forward * moveInput.y);
+        Vector3 dashDir = localDir.normalized;
+        rb.linearVelocity += dashDir * dashStrength;
+        StartCoroutine(DashCooldown());
+
     }
 
     private IEnumerator DashCooldown()

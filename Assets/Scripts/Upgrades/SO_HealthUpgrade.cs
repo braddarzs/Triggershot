@@ -13,6 +13,5 @@ public class SO_HealthUpgrade : SO_UpgradeData
         playerHealth.ChangeMaxHealth(maxHealthIncrease);
         playerHealth.ChangeHealth(maxHealthIncrease);
 
-        Events.GameEvents.AddVolume?.Invoke(visuals, priority);
     }
 }

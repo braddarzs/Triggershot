@@ -10,7 +10,7 @@ public class Briefcase : MonoBehaviour
         {
             collected = true;
 
-            Events.UpgradeEvents.TriggerUpgrade?.Invoke();
+            Events.UpgradeEvents.TriggerUpgrade?.Invoke("Random");
 
             Destroy(gameObject);
         }

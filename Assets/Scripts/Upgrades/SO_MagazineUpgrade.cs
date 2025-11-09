@@ -13,6 +13,5 @@ public class SO_MagazineUpgrade : SO_UpgradeData
         gunHandler.magazineSize = gunHandler.magazineSize += magazineIncrease;
         Events.PlayerEvents.UpdateBullets?.Invoke(gunHandler.shotsInMagazine,gunHandler.magazineSize);
 
-        Events.GameEvents.AddVolume?.Invoke(visuals, priority);
     }
 }

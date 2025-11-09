@@ -38,7 +38,7 @@ public class DevPanel : MonoBehaviour
 
     public void PromptUpgrade()
     {
-        Events.UpgradeEvents.TriggerUpgrade?.Invoke();
+        Events.UpgradeEvents.TriggerUpgrade?.Invoke("Random");
         devPanel.SetActive(false);
     }
 

@@ -12,6 +12,5 @@ public class SO_SpeedUpgrade : SO_UpgradeData
 
         playerMove.moveSpeed += speedIncrementIncrease;
 
-        Events.GameEvents.AddVolume?.Invoke(visuals,priority);
     }
 }

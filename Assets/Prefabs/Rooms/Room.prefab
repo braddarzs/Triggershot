@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5698570405517921981}
+  - component: {fileID: 3686947612129497444}
   m_Layer: 0
   m_Name: Spawnpoint
   m_TagString: Untagged
@@ -31,6 +32,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8849892636774737511}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3686947612129497444
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 776022570906489612}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272618a1825cd1e43a0bf5b938941918, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spawnpointData: {fileID: 11400000, guid: c8f95d5813976b54983bb63c94023f77, type: 2}
 --- !u!1 &1136683973903403514
 GameObject:
   m_ObjectHideFlags: 0
@@ -148,6 +162,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6464734795284507113}
+  - component: {fileID: 165837317799936409}
   m_Layer: 0
   m_Name: Spawnpoint
   m_TagString: Untagged
@@ -170,6 +185,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8849892636774737511}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &165837317799936409
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1445030055148131763}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272618a1825cd1e43a0bf5b938941918, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spawnpointData: {fileID: 11400000, guid: c8f95d5813976b54983bb63c94023f77, type: 2}
 --- !u!1 &1682785329401349981
 GameObject:
   m_ObjectHideFlags: 0
@@ -360,6 +388,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1299543416471295330}
+  - component: {fileID: 2616646157758786434}
   m_Layer: 0
   m_Name: Spawnpoint
   m_TagString: Untagged
@@ -382,6 +411,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8849892636774737511}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2616646157758786434
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2842209614235806473}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272618a1825cd1e43a0bf5b938941918, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spawnpointData: {fileID: 11400000, guid: c8f95d5813976b54983bb63c94023f77, type: 2}
 --- !u!1 &3023524298173523078
 GameObject:
   m_ObjectHideFlags: 0
@@ -499,6 +541,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5654326303075560568}
+  - component: {fileID: 6301288235221278647}
   m_Layer: 0
   m_Name: Spawnpoint
   m_TagString: Untagged
@@ -521,6 +564,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8849892636774737511}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6301288235221278647
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3987433131817509198}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272618a1825cd1e43a0bf5b938941918, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spawnpointData: {fileID: 11400000, guid: c8f95d5813976b54983bb63c94023f77, type: 2}
 --- !u!1 &4370101554854157349
 GameObject:
   m_ObjectHideFlags: 0
@@ -1170,11 +1226,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59b0545cf15ee5a4fa5a5671cdb2c04f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  spawnPointsParent: {fileID: 1682785329401349981}
+  spawnpointsParent: {fileID: 0}
   doors:
   - {fileID: 4370101554854157349}
   - {fileID: 6523988411988746129}
-  roomData: {fileID: 11400000, guid: c8f95d5813976b54983bb63c94023f77, type: 2}
+  upgradeType: 
 --- !u!1 &7501025803588394017
 GameObject:
   m_ObjectHideFlags: 0

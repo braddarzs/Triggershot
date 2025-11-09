@@ -9,9 +9,7 @@ public abstract class SO_UpgradeData : ScriptableObject
     public Sprite upgradeImage;
     public Rarity upgradeRarity;
     public UpgradeGroup upgradeGroup;
-
-    public VolumeProfile visuals;
-    public int priority;
+    public bool repeatable;
 
     public abstract void ApplyUpgrade();
 }

@@ -12,6 +12,5 @@ public class SO_FirerateUpgrade : SO_UpgradeData
 
         gunHandler.shotCooldown = gunHandler.shotCooldown -= firerateIncrease;
 
-        Events.GameEvents.AddVolume?.Invoke(visuals, priority);
     }
 }
