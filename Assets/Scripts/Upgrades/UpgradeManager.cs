@@ -10,7 +10,6 @@ public class UpgradeManager : MonoBehaviour
     [SerializeField] GameObject briefcasePrefab;
     [SerializeField] GameObject upgradesPanelPrefab;
     [SerializeField] GameObject upgradePrefab;
-    [SerializeField] GameObject healthPrefab;
     [SerializeField] SO_UpgradesData[] allWeaponUpgradesData;
     [SerializeField] SO_UpgradesData currentWeaponUpgradesData;
     [SerializeField] SO_UpgradesData currentPlayerUpgradesData;
@@ -40,6 +39,8 @@ public class UpgradeManager : MonoBehaviour
         DOTween.defaultTimeScaleIndependent = true;
 
         int selectedWeaponID = ES3.Load<int>("WeaponID", 1);
+
+        if (currentWeaponUpgradesData != null) return;
 
         foreach(SO_UpgradesData upgradesData in allWeaponUpgradesData)
         {

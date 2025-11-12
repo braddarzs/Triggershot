@@ -27,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 1352037146794932673}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -0.894}
+  m_LocalPosition: {x: -0.019, y: 0, z: -0.893}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -153,7 +153,7 @@ Transform:
   m_GameObject: {fileID: 1762120920898915163}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.38399756, y: -0.343, z: -0.1069994}
+  m_LocalPosition: {x: 0.36, y: -0.343, z: -0.442}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -229,7 +229,7 @@ Camera:
     height: 1
   near clip plane: 0.01
   far clip plane: 1000
-  field of view: 99.5
+  field of view: 85
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -322,6 +322,9 @@ GameObject:
   - component: {fileID: 7064424713261798429}
   - component: {fileID: 6613241505055882535}
   - component: {fileID: 2693747853909412968}
+  - component: {fileID: 2066231217363268267}
+  - component: {fileID: 3343786719770625910}
+  - component: {fileID: 5557377926340239653}
   m_Layer: 9
   m_Name: Player
   m_TagString: Player
@@ -489,11 +492,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 200a258f84029a248b281123b92e7b7d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  slideForce: 35
+  slideAction: {fileID: -2211701715456512638, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  slideForce: 10
   slideCancelSpeed: 1.5
   slideSpeedRequired: 3
   slideCooldown: 1
-  slideAction: {fileID: -2211701715456512638, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  slideOverlay: {fileID: 747192191454490498, guid: 22f47886bc839d14996db69fa3d8759b, type: 3}
 --- !u!114 &4000967843892366821
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -509,7 +513,8 @@ MonoBehaviour:
   moveAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   dashAction: {fileID: -7471211009204490832, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   dashCooldown: 1.5
-  dashStrength: 20
+  dashStrength: 15
+  dashOverlay: {fileID: 747192191454490498, guid: 22f47886bc839d14996db69fa3d8759b, type: 3}
 --- !u!114 &5302810008459900587
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -523,7 +528,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerLook
   cameraTransform: {fileID: 8179693299990542861}
-  sensitivity: 0.5
+  sensitivity: 0.25
   lookAction: {fileID: -5630151704836100654, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!114 &210034546144513271
 MonoBehaviour:
@@ -537,7 +542,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 82dff1354418c38498bbaf090e8dad6c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Move
-  moveSpeed: 10
+  moveSpeed: 7
   acceleration: 20
   moveAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!114 &7064424713261798429
@@ -589,6 +594,50 @@ MonoBehaviour:
   - {fileID: 4159542621296741932}
   - {fileID: 6613241505055882535}
   - {fileID: 7064424713261798429}
+--- !u!114 &2066231217363268267
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4691952543310101745}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 556aad1f195b56e43bcdb217c8b49c86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  weaponIDs:
+  - {fileID: -4572362192032688052, guid: ca1eee1f6903a2c4b98b9f6f4f83a8d3, type: 3}
+  - {fileID: -6087792915507528585, guid: 565479134b9aab04e9c667b374c360d0, type: 3}
+  - {fileID: 7603155875321700564, guid: 4f42f484b948bfb4c824743f784db2bb, type: 3}
+  - {fileID: 7603155875321700564, guid: de098f88733041b41b4a9fa4968e3b0f, type: 3}
+  weaponAnchor: {fileID: 3966349415512100938}
+--- !u!114 &3343786719770625910
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4691952543310101745}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d65e3e78ae233f14798af54eeee1c658, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Camera: {fileID: 2402999406361675443}
+--- !u!114 &5557377926340239653
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4691952543310101745}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a5830ce2c53ccc4b8b83be2de095f53, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  canvas: {fileID: 0}
 --- !u!1 &8819372917307244049
 GameObject:
   m_ObjectHideFlags: 0

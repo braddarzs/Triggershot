@@ -8,14 +8,14 @@ public class UiManager : MonoBehaviour
 
     private void OnEnable()
     {
-        Events.UiEvents.ActivateMenu += ActivateMenu;
-        Events.UiEvents.CloseMenu += CloseMenu;
+        Events.UIEvents.ActivateMenu += ActivateMenu;
+        Events.UIEvents.CloseMenu += CloseMenu;
     }
 
     private void OnDisable()
     {
-        Events.UiEvents.ActivateMenu -= ActivateMenu;
-        Events.UiEvents.CloseMenu -= CloseMenu;
+        Events.UIEvents.ActivateMenu -= ActivateMenu;
+        Events.UIEvents.CloseMenu -= CloseMenu;
     }
 
     private bool ActivateMenu(GameObject menu)

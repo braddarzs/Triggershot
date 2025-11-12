@@ -6,5 +6,6 @@ public class SO_SpawnpointData : ScriptableObject
     [Header("Enemy Data")]
     public SO_EnemyData[] enemies;
 
+    public float timeBeforeFirstSpawn;
     public float timeBetweenSpawns;
 }

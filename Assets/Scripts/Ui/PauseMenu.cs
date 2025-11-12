@@ -41,7 +41,7 @@ public class PauseMenu : Menu
 
     public void Resume()
     {
-        Events.UiEvents.CloseMenu?.Invoke();
+        Events.UIEvents.CloseMenu?.Invoke();
         menuOpen = false;
         mainCanvas.SetActive(false);
         OnClose();

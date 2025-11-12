@@ -13,16 +13,6 @@ public class Events : MonoBehaviour
         public static Action PlayerExit;
     }
 
-    public static class UIEvents
-    {
-        public static Action CloseSettings;
-    }
-
-    public static class ParticleEvents
-    {
-        public static Action<GameObject,GameObject,Vector3,bool,float> SpawnParticle;
-    }
-
     public static class SoundEvents
     {
         public static Action<AudioClip,GameObject,Vector3,bool,float,float,float> PlaySound;
@@ -55,12 +45,18 @@ public class Events : MonoBehaviour
         public static Action EnemyDeath;
     }
 
-    public static class UiEvents
+    public static class UIEvents
     {
         public static Func<GameObject, bool> ActivateMenu;
         public static Action CloseMenu;
 
         public static Action<string> LevelSelected;
         public static Action LevelUnselected;
+
+        public static Action CloseSettings;
+        public static Action<GameObject,float, float, float> PulseOverlay;
+        public static Action<bool, float> ToggleOverlay;
+
+        public static Action<SO_BrainDialogue> StartDialogue;
     }
 }

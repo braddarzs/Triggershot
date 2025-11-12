@@ -9,7 +9,7 @@ public class Menu : MonoBehaviour
 
     public virtual void OpenMenu(InputAction.CallbackContext ctx)
     {
-        if (Events.UiEvents.ActivateMenu?.Invoke(mainCanvas) == true && !menuOpen)
+        if (Events.UIEvents.ActivateMenu?.Invoke(mainCanvas) == true && !menuOpen)
         {
             menuOpen = true;
             mainCanvas.SetActive(true);
@@ -17,7 +17,7 @@ public class Menu : MonoBehaviour
         }
         else if(menuOpen)
         {
-            Events.UiEvents.CloseMenu?.Invoke();
+            Events.UIEvents.CloseMenu?.Invoke();
             menuOpen = false;
             mainCanvas.SetActive(false);
             OnClose();
