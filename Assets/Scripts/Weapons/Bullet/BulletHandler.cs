@@ -1,4 +1,5 @@
 using UnityEngine;
+using static ES3;
 
 public class BulletHandler : MonoBehaviour
 {
@@ -51,7 +52,7 @@ public class BulletHandler : MonoBehaviour
         return bullet;
     }
 
-    public void HandleCollision(GameObject bullet,GameObject objectCollided, Vector3 hitPoint)
+    public void HandleCollision(GameObject bullet, GameObject objectCollided, Vector3 hitPoint, Vector3 normal)
     {
 
         BulletCondition bulletCondition = bullet.GetComponent<BulletCondition>();
@@ -62,6 +63,7 @@ public class BulletHandler : MonoBehaviour
         HealthComponent objectHealth = objectCollided.GetComponent<HealthComponent>();
         if (objectHealth != null)
         {
+            ParticleManager.SpawnParticles(bloodParticles, objectCollided, hitPoint, Quaternion.LookRotation(-normal), false, 3f);
             objectHealth.ChangeHealth(-baseDamage);
         }
 
@@ -77,14 +79,13 @@ public class BulletHandler : MonoBehaviour
     {
         Collider[] objectsHit = Physics.OverlapSphere(hitPoint, explosionRange, bulletMask);
 
-        ParticleManager.SpawnParticles(explosionParticles, objectCollided, hitPoint, false, 1f);
+        ParticleManager.SpawnParticles(explosionParticles, objectCollided, hitPoint, Quaternion.LookRotation(Vector3.zero), false, 1f);
 
         foreach (Collider collider in objectsHit)
         {
             HealthComponent health = collider.gameObject.GetComponent<HealthComponent>();
             if (health)
             {
-                ParticleManager.SpawnParticles(bloodParticles, objectCollided, hitPoint, true, 2f);
 
                 Events.SoundEvents.PlaySound?.Invoke(hitBulletSound, objectCollided, hitPoint, true, 1f, 0.8f, 1f);
                 health.ChangeHealth(-explosionDamage);

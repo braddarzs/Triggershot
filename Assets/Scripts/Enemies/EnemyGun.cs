@@ -81,7 +81,7 @@ public class EnemyGun : MonoBehaviour
 
             if (Physics.Raycast(position, (nextPos - position).normalized, out RaycastHit hit, Vector3.Distance(position, nextPos), hitMask, QueryTriggerInteraction.Ignore))
             {
-                bulletHandler.HandleCollision(bullet, hit.transform.gameObject, hit.point);
+                bulletHandler.HandleCollision(bullet, hit.transform.gameObject, hit.point,hit.normal);
             }
 
             if (bullet == null) break;

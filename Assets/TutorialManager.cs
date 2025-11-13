@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class TutorialManager : MonoBehaviour
 {
@@ -9,9 +10,12 @@ public class TutorialManager : MonoBehaviour
     public InputActionReference jumpAction;
     public InputActionReference slideAction;
     public InputActionReference dashAction;
+    public InputActionReference shootAction;
 
     public SO_DialogueContainer tutorialDialogue;
     public GameObject player;
+    public GameObject weapon;
+    public GameObject enemy;
     private void Start()
     {
         StartCoroutine(BeginSequence());
@@ -24,6 +28,7 @@ public class TutorialManager : MonoBehaviour
         jumpAction.action.Enable();
         slideAction.action.Enable();
         dashAction.action.Enable();
+        shootAction.action.Enable();
     }
 
     private void OnDisable()
@@ -33,32 +38,68 @@ public class TutorialManager : MonoBehaviour
         jumpAction.action.Disable();
         slideAction.action.Disable();
         dashAction.action.Disable();
+        shootAction.action.Disable();
     }
 
     private IEnumerator BeginSequence()
     {
         Events.UIEvents.StartDialogue?.Invoke(tutorialDialogue.GetBrainDialogueByID("WakeUp"));
-
         yield return new WaitForSeconds(6f);
 
         Events.UIEvents.StartDialogue?.Invoke(tutorialDialogue.GetBrainDialogueByID("Look"));
-
         yield return new WaitForSeconds(2f);
-
         player.GetComponent<Look>().enabled = true;
-
         yield return StartCoroutine(WaitForVector2Input(lookAction));
-
         yield return new WaitForSeconds(2f);
 
         Events.UIEvents.StartDialogue?.Invoke(tutorialDialogue.GetBrainDialogueByID("Move"));
-
+        yield return new WaitForSeconds(2f);
+        player.GetComponent<Move>().enabled = true;
+        yield return StartCoroutine(WaitForVector2Input(moveAction));
         yield return new WaitForSeconds(2f);
 
-        player.GetComponent<Move>().enabled = true;
+        Events.UIEvents.StartDialogue?.Invoke(tutorialDialogue.GetBrainDialogueByID("Jump"));
+        yield return new WaitForSeconds(2f);
+        player.GetComponent<Jump>().enabled = true;
+        yield return StartCoroutine(WaitForButtonInput(jumpAction));
+        yield return new WaitForSeconds(2f);
 
-        yield return StartCoroutine(WaitForVector2Input(moveAction));
+        Events.UIEvents.StartDialogue?.Invoke(tutorialDialogue.GetBrainDialogueByID("Dash"));
+        yield return new WaitForSeconds(2f);
+        player.GetComponent<Dash>().enabled = true;
+        yield return StartCoroutine(WaitForButtonInput(dashAction));
+        yield return new WaitForSeconds(2f);
+
+        Events.UIEvents.StartDialogue?.Invoke(tutorialDialogue.GetBrainDialogueByID("Slide"));
+        yield return new WaitForSeconds(2f);
+        player.GetComponent<Slide>().enabled = true;
+        yield return StartCoroutine(WaitForButtonInput(slideAction));
+        yield return new WaitForSeconds(2f);
+
+        Events.UIEvents.StartDialogue?.Invoke(tutorialDialogue.GetBrainDialogueByID("PlayerUpgrade"));
+        yield return new WaitForSeconds(10f);
+        Events.UpgradeEvents.TriggerUpgrade?.Invoke("Player");
+        yield return new WaitForSeconds(2f);
+
+        Events.UIEvents.StartDialogue?.Invoke(tutorialDialogue.GetBrainDialogueByID("Weapon"));
+        yield return new WaitForSeconds(6f);
+        weapon.SetActive(true);
+        enemy.SetActive(true);
+        yield return StartCoroutine(WaitForButtonInput(shootAction));
+        yield return new WaitUntil(() => enemy == null);
+        yield return new WaitForSeconds(2f);
+
+        Events.UIEvents.StartDialogue?.Invoke(tutorialDialogue.GetBrainDialogueByID("WeaponUpgrade"));
+        yield return new WaitForSeconds(10f);
+        Events.UpgradeEvents.TriggerUpgrade?.Invoke("Weapon");
+        yield return new WaitForSeconds(2f);
+
+        Events.UIEvents.StartDialogue?.Invoke(tutorialDialogue.GetBrainDialogueByID("End"));
+
+        yield return new WaitForSeconds(10f);
+        SceneManager.LoadScene("Menu");
     }
+
 
     private IEnumerator WaitForVector2Input(InputActionReference inputAction)
     {
@@ -66,6 +107,7 @@ public class TutorialManager : MonoBehaviour
         while (!hasUsedInput)
         {
             Vector2 inputValue = inputAction.action.ReadValue<Vector2>();
+            print(inputValue);
             if (inputValue.sqrMagnitude > 0.1f)
             {
                 hasUsedInput = true;
@@ -73,5 +115,20 @@ public class TutorialManager : MonoBehaviour
 
             yield return null;
         }
+    }
+
+    private IEnumerator WaitForButtonInput(InputActionReference inputAction)
+    {
+        bool hasUsedInput = false;
+        while (!hasUsedInput)
+        {
+            if (inputAction.action.WasPressedThisFrame())
+            {
+                hasUsedInput = true;
+            }
+
+            yield return null;
+        }
+
     }
 }
