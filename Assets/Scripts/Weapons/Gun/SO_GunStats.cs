@@ -4,7 +4,6 @@ using UnityEngine;
 public class SO_GunStats : ScriptableObject
 {
     public int damage = 10;
-    public float projectileSpeed = 5f;
     public int bulletsPerShot = 1;
     public Vector2 Spread = Vector2.zero;
 
@@ -16,8 +15,5 @@ public class SO_GunStats : ScriptableObject
     public AudioClip reloadSound;
     public AudioClip shotSound;
     public AudioClip blankSound;
-
-    public bool useGravity;
-    public float gravityScale;
 
 }

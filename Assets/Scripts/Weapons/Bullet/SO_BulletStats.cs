@@ -6,11 +6,16 @@ public class SO_BulletStats : ScriptableObject
     public GameObject bulletPrefab;
 
     public int baseDamage;
+    public bool useGravity;
+    public float gravityScale;
+    public float projectileSpeed = 5f;
+    public float bulletLifetime = 5f;
+    public LayerMask hitMask = ~0;
 
     public float explosionRange = 0f;
     public int explosionDamage;
 
-    public int pierceMax;
+    public int pierceMax = 0;
 
     public SO_BulletTracer bulletTracerConfig;
 }

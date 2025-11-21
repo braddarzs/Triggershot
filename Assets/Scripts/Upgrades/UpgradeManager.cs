@@ -98,6 +98,7 @@ public class UpgradeManager : MonoBehaviour
 
         foreach (SO_UpgradeData data in upgrades)
         {
+            if (data == null) continue;
             GameObject upgradeItem = Instantiate(upgradePrefab, upgradesPanel.transform);
             upgradeItem.transform.localScale = Vector3.zero;
             upgradeItem.GetComponent<UpgradePanel>().SetupPanel(data);

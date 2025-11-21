@@ -11,8 +11,6 @@ public class EnemyGun : MonoBehaviour
     [HideInInspector]
     public int damage;
     [HideInInspector]
-    public float projectileSpeed;
-    [HideInInspector]
     public int bulletsPerShot;
     [HideInInspector]
     public Vector2 spread;
@@ -23,26 +21,18 @@ public class EnemyGun : MonoBehaviour
     [HideInInspector]
     public float shotCooldown;
     [HideInInspector]
-    public bool useGravity = false;
-    [HideInInspector]
-    public float bulletGravity = 9.81f;
 
     [Header("Bullet Simulation Settings")]
-    [SerializeField] private float bulletLifetime = 5f;
-    [SerializeField] private LayerMask hitMask = ~0;
     [SerializeField] GameObject bulletOrigin;
     [SerializeField] BulletHandler bulletHandler;
     private void Awake()
     {
         damage = gunStats.damage;
-        projectileSpeed = gunStats.projectileSpeed;
         bulletsPerShot = gunStats.bulletsPerShot;
         spread = gunStats.Spread;
         magazineSize = gunStats.magazineSize;
         reloadTime = gunStats.reloadTime;
         shotCooldown = gunStats.shotCooldown;
-        useGravity = gunStats.useGravity;
-        bulletGravity = gunStats.gravityScale;
         shotsInMagazine = magazineSize;
     }
 
@@ -56,40 +46,9 @@ public class EnemyGun : MonoBehaviour
 
             direction = ApplySpread(direction);
 
-            GameObject bullet = bulletHandler.SetupBullet(bulletOrigin.transform, direction);
+            GameObject bullet = bulletHandler.SetupBullet(bulletOrigin.transform, direction, true);
 
-            StartCoroutine(SimulateBullet(bullet, direction));
-        }
-    }
-
-    private IEnumerator SimulateBullet(GameObject bullet, Vector3 direction)
-    {
-        Vector3 velocity = direction * projectileSpeed;
-        Vector3 position = bullet.transform.position;
-
-        float lifetime = bulletLifetime;
-
-        while (lifetime > 0f)
-        {
-            float delta = Time.deltaTime;
-            lifetime -= delta;
-
-            if (useGravity)
-                velocity += Vector3.down * bulletGravity * delta;
-
-            Vector3 nextPos = position + velocity * delta;
-
-            if (Physics.Raycast(position, (nextPos - position).normalized, out RaycastHit hit, Vector3.Distance(position, nextPos), hitMask, QueryTriggerInteraction.Ignore))
-            {
-                bulletHandler.HandleCollision(bullet, hit.transform.gameObject, hit.point,hit.normal);
-            }
-
-            if (bullet == null) break;
-            bullet.transform.position = nextPos;
-            bullet.transform.forward = velocity.normalized;
-            position = nextPos;
-
-            yield return null;
+            StartCoroutine(bulletHandler.SimulateBullet(bullet, direction));
         }
     }
 

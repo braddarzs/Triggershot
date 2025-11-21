@@ -11,6 +11,7 @@ public class Events : MonoBehaviour
         public static Action<VolumeProfile,int> AddVolume;
         public static Action<int> ExitEnabled;
         public static Action PlayerExit;
+        public static Action CollectableRecieved;
     }
 
     public static class SoundEvents
@@ -27,6 +28,12 @@ public class Events : MonoBehaviour
         public static Action<int> IncrementIntel;
         
     }
+
+    public static class GunEvents
+    {
+        public static Action<GameObject,Vector3> FireBullet;
+    }
+
 
     public static class WaveEvents
     {

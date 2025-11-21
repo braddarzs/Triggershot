@@ -7,4 +7,5 @@ public class BulletCondition : MonoBehaviour
     public List<GameObject> targetsHit;
     [HideInInspector]
     public int targetsPierced = 0;
+    public bool canSplit = true;
 }

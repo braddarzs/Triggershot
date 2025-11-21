@@ -13,6 +13,9 @@ public class Collectable : MonoBehaviour
         {
             Events.GameEvents.AddVolume?.Invoke(visualEffects, visualEffectsPriority);
             Events.UpgradeEvents.TriggerUpgrade?.Invoke(upgradeType);
+
+
+
             Destroy(gameObject);
         }
     }

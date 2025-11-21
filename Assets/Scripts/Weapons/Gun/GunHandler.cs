@@ -25,8 +25,6 @@ public class GunHandler : MonoBehaviour
     [HideInInspector]
     public int damage;
     [HideInInspector]
-    public float projectileSpeed;
-    [HideInInspector]
     public int bulletsPerShot;
     [HideInInspector]
     public Vector2 spread;
@@ -39,33 +37,23 @@ public class GunHandler : MonoBehaviour
     [HideInInspector]
     public bool automatic;
     [HideInInspector]
-    public bool useGravity = false;
-    [HideInInspector]
-    public float bulletGravity = 9.81f;
 
     private Coroutine autoFireRoutine;
 
     public enum GunState { Aiming, Idle, Reloading, Holstered }
     public GunState state = GunState.Idle;
 
-    [Header("Bullet Simulation Settings")]
-    [SerializeField] private float bulletLifetime = 5f;
-    [SerializeField] private LayerMask hitMask = ~0;
-
     private void Awake()
     {
         mainCamera = Camera.main;
 
         damage = gunStats.damage;
-        projectileSpeed = gunStats.projectileSpeed;
         bulletsPerShot = gunStats.bulletsPerShot;
         spread = gunStats.Spread;
         magazineSize = gunStats.magazineSize;
         reloadTime = gunStats.reloadTime;
         shotCooldown = gunStats.shotCooldown;
         automatic = gunStats.automatic;
-        useGravity = gunStats.useGravity;
-        bulletGravity = gunStats.gravityScale;
         shotsInMagazine = magazineSize;
     }
 
@@ -201,9 +189,9 @@ public class GunHandler : MonoBehaviour
 
             shootDirection = ApplySpread(shootDirection);
 
-            GameObject bullet = bulletHandler.SetupBullet(bulletOrigin.transform,shootDirection);
+            GameObject bullet = bulletHandler.SetupBullet(bulletOrigin.transform,shootDirection,true);
 
-            StartCoroutine(SimulateBullet(bullet, shootDirection));
+            StartCoroutine(bulletHandler.SimulateBullet(bullet, shootDirection));
         }
 
         shotsInMagazine--;
@@ -211,36 +199,6 @@ public class GunHandler : MonoBehaviour
         Events.SoundEvents.PlaySound?.Invoke(gunStats.shotSound, gameObject, transform.position, false, .4f, 1f, 1f);
     }
 
-    private IEnumerator SimulateBullet(GameObject bullet, Vector3 direction)
-    {
-        Vector3 velocity = direction * projectileSpeed;
-        Vector3 position = bullet.transform.position;
-
-        float lifetime = bulletLifetime;
-
-        while (lifetime > 0f)
-        {
-            float delta = Time.deltaTime;
-            lifetime -= delta;
-
-            if (useGravity)
-                velocity += Vector3.down * bulletGravity * delta;
-
-            Vector3 nextPos = position + velocity * delta;
-
-            if (Physics.Raycast(position, (nextPos - position).normalized, out RaycastHit hit, Vector3.Distance(position, nextPos), hitMask, QueryTriggerInteraction.Ignore))
-            {
-                bulletHandler.HandleCollision(bullet,hit.transform.gameObject, hit.point,hit.normal);
-            }
-
-            if(bullet == null) break;
-            bullet.transform.position = nextPos;
-            bullet.transform.forward = velocity.normalized;
-            position = nextPos;
-
-            yield return null;
-        }
-    }
 
     private Vector3 ApplySpread(Vector3 direction)
     {
