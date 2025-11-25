@@ -54,6 +54,7 @@ public class BulletHandler : MonoBehaviour
         explosionRange = bulletStats.explosionRange;
         explosionDamage = bulletStats.explosionDamage;
         pierceMax = bulletStats.pierceMax;
+        splitMax = bulletStats.splitMax;
         bulletTracerConfig = bulletStats.bulletTracerConfig;
         projectileSpeed = bulletStats.projectileSpeed;
         bulletLifetime = bulletStats.bulletLifetime;
@@ -134,7 +135,7 @@ public class BulletHandler : MonoBehaviour
 
     private IEnumerator SplitShotRoutine(Transform bulletOrigin, Vector3 shootDirection, GameObject bullet)
     {
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(0.25f);
 
         if (bullet == null)
             yield break;

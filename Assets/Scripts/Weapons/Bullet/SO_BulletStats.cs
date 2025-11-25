@@ -16,6 +16,7 @@ public class SO_BulletStats : ScriptableObject
     public int explosionDamage;
 
     public int pierceMax = 0;
+    public int splitMax = 0;
 
     public SO_BulletTracer bulletTracerConfig;
 }
