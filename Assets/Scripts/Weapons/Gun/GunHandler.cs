@@ -14,7 +14,8 @@ public class GunHandler : MonoBehaviour
     public GameObject gun;
     public GameObject bulletOrigin;
     [SerializeField] Camera mainCamera;
-
+    [SerializeField] Animator animator;
+   
     [Header("Bullet")]
     [SerializeField] BulletHandler bulletHandler;
 
@@ -115,12 +116,14 @@ public class GunHandler : MonoBehaviour
         }
 
         if (!isShotCooldown && shotsInMagazine > 0 && state != GunState.Reloading)
+            animator.SetTrigger("ShootOnce");
             Shoot();
     }
 
     private void OnReload(InputAction.CallbackContext ctx)
     {
         if (shotsInMagazine >= magazineSize || state != GunState.Idle) return;
+        animator.SetTrigger("Reload");
         StartCoroutine(Reload());
     }
 
@@ -150,13 +153,19 @@ public class GunHandler : MonoBehaviour
 
     private void StopAutoFire(InputAction.CallbackContext ctx)
     {
+
         if (state == GunState.Holstered) return;
+
         if (autoFireRoutine != null)
+        {
+            animator.SetBool("Shooting", false);
             StopCoroutine(autoFireRoutine);
+        }
     }
 
     private IEnumerator AutoFire()
     {
+        animator.SetBool("Shooting", true);
         while (state != GunState.Holstered)
         {
             if (!isShotCooldown && shotsInMagazine > 0 && state != GunState.Reloading)

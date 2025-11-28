@@ -8,7 +8,7 @@ public class Slide : MonoBehaviour
     public InputActionReference slideAction;
 
     [Header("Slide Values")]
-    [SerializeField] float slideForce = 10f;
+    public float slideForce = 10f;
     [SerializeField] float slideCancelSpeed = 1.5f;
     [SerializeField] float slideSpeedRequired = 3f;
     [SerializeField] float slideCooldown = 2f;

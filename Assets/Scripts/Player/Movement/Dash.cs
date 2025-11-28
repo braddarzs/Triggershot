@@ -9,7 +9,7 @@ public class Dash : MonoBehaviour
     public InputActionReference dashAction;
 
     [Header("Dash Values")]
-    [SerializeField] float dashCooldown;
+    public float dashCooldown;
     [SerializeField] float dashStrength = 1.0f;
 
     [Header("Visual")]

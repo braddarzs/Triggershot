@@ -135,12 +135,12 @@ public class BulletHandler : MonoBehaviour
 
     private IEnumerator SplitShotRoutine(Transform bulletOrigin, Vector3 shootDirection, GameObject bullet)
     {
-        yield return new WaitForSeconds(0.25f);
+        yield return new WaitForSeconds(0.05f);
 
         if (bullet == null)
             yield break;
 
-        float totalSpread = 5f;
+        float totalSpread = 20f;
 
         float angleStep = (splitMax > 1) ? totalSpread / (splitMax - 1) : 0f;
         float startAngle = -totalSpread * 0.5f;
