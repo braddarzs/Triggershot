@@ -43,6 +43,7 @@ GameObject:
   - component: {fileID: 6117912692704467551}
   - component: {fileID: 8520100396386023348}
   - component: {fileID: -6087792915507528585}
+  - component: {fileID: -1743620102660223457}
   m_Layer: 0
   m_Name: SecondaryGun
   m_TagString: Weapon
@@ -86,23 +87,17 @@ MonoBehaviour:
   gun: {fileID: 8581644132354972976}
   bulletOrigin: {fileID: 184965794869600182}
   mainCamera: {fileID: 0}
+  animator: {fileID: -1743620102660223457}
   bulletHandler: {fileID: 8520100396386023348}
   shotsInMagazine: 0
   damage: 0
-  projectileSpeed: 0
   bulletsPerShot: 0
   spread: {x: 0, y: 0}
   magazineSize: 0
   reloadTime: 0
   shotCooldown: 0
   automatic: 0
-  useGravity: 0
-  bulletGravity: 9.81
   state: 1
-  bulletLifetime: 5
-  hitMask:
-    serializedVersion: 2
-    m_Bits: 255
 --- !u!114 &8520100396386023348
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -125,10 +120,15 @@ MonoBehaviour:
   explosionRange: 0
   explosionDamage: 0
   pierceMax: 0
-  bulletTracerConfig: {fileID: 0}
-  bulletMask:
+  splitMax: 0
+  projectileSpeed: 0
+  bulletLifetime: 0
+  bulletGravity: 0
+  useGravity: 0
+  hitMask:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
+  bulletTracerConfig: {fileID: 0}
 --- !u!114 &-6087792915507528585
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -142,6 +142,28 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ID: 2
+--- !u!95 &-1743620102660223457
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8581644132354972976}
+  m_Enabled: 1
+  m_Avatar: {fileID: 9000000, guid: 7af340338e2d79843bf862f97a171ada, type: 3}
+  m_Controller: {fileID: 9100000, guid: 4649221a6739bd340b9c8b321bd66d51, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &8776990046275907598
 PrefabInstance:
   m_ObjectHideFlags: 0

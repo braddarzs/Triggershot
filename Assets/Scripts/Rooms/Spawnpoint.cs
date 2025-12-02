@@ -4,7 +4,11 @@ using UnityEngine;
 
 public class Spawnpoint : MonoBehaviour
 {
-    [SerializeField] private SO_SpawnpointData spawnpointData;
+
+    public SO_EnemyData[] enemies;
+    public float timeBetweenSpawns;
+    public float timeBeforeFirstSpawn;
+
     private List<GameObject> aliveEnemies = new List<GameObject>();
 
     public bool allEnemiesDefeated { get; private set; } = false;
@@ -23,12 +27,12 @@ public class Spawnpoint : MonoBehaviour
     {
         isSpawning = true;
 
-        yield return new WaitForSeconds(spawnpointData.timeBeforeFirstSpawn);
+        yield return new WaitForSeconds(timeBeforeFirstSpawn);
 
-        foreach (SO_EnemyData enemyData in spawnpointData.enemies)
+        foreach (SO_EnemyData enemyData in enemies)
         {
             SpawnEnemy(enemyData);
-            yield return new WaitForSeconds(spawnpointData.timeBetweenSpawns);
+            yield return new WaitForSeconds(timeBetweenSpawns);
         }
 
         isSpawning = false;

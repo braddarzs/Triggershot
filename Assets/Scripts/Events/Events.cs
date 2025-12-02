@@ -17,7 +17,7 @@ public class Events : MonoBehaviour
     public static class SoundEvents
     {
         public static Action<AudioClip,GameObject,Vector3,bool,float,float,float> PlaySound;
-        public static Action<float,float?> AdjustMusic;
+        public static Action<float?,float?> AdjustMusic;
     }
 
     public static class PlayerEvents

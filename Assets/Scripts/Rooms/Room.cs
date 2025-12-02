@@ -16,6 +16,11 @@ public class Room : MonoBehaviour
     [SerializeField] VolumeProfile visualEffect;
     [SerializeField] int visualEffectPriority;
 
+    //TEMP
+    [SerializeField] bool finalRoom = false;
+    [SerializeField] int timeToEscape;
+    [SerializeField] GameObject gameOverPrefab;
+
     private void Start()
     {
         spawnpoints = new List<Spawnpoint>();
@@ -40,12 +45,26 @@ public class Room : MonoBehaviour
 
     public virtual void FinishRoom()
     {
-        if(roomComplete) return;
+        if (roomComplete) return;
         roomComplete = true;
         LockRoom(false);
         Events.UpgradeEvents.TriggerUpgrade?.Invoke(upgradeType);
-        Events.GameEvents.AddVolume?.Invoke(visualEffect,visualEffectPriority);
+        Events.GameEvents.AddVolume?.Invoke(visualEffect, visualEffectPriority);
+        if (finalRoom)
+        {
+            Events.GameEvents.ExitEnabled?.Invoke(timeToEscape);
+            StartCoroutine(EscapeCountdown(timeToEscape));
+        }
     }
+
+    private IEnumerator EscapeCountdown(int time)
+    {
+        print("waiting" + time.ToString());
+        yield return new WaitForSeconds(time);
+
+        GameObject upgradesPanel = Instantiate(gameOverPrefab, GameObject.FindGameObjectWithTag("UI").transform);
+    }
+
 
     public virtual void LockRoom(bool state)
     {

@@ -14,14 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bulletPrefab: {fileID: 772558291871935504, guid: a7a037815eede224eaffacb111803468, type: 3}
   baseDamage: 10
-  useGravity: 0
-  gravityScale: 0
-  projectileSpeed: 7.5
-  bulletLifetime: 2
+  useGravity: 1
+  gravityScale: 20
+  projectileSpeed: 20
+  bulletLifetime: 5
   hitMask:
     serializedVersion: 2
     m_Bits: 255
   explosionRange: 5
   explosionDamage: 30
   pierceMax: 0
+  splitMax: 0
   bulletTracerConfig: {fileID: 11400000, guid: 8b47c55d0c7dc0a42b49b8b5feb4aa5d, type: 2}

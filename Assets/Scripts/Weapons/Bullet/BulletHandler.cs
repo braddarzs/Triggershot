@@ -29,6 +29,8 @@ public class BulletHandler : MonoBehaviour
     [HideInInspector]
     public int splitMax;
     [HideInInspector]
+    public float splitAngle;
+    [HideInInspector]
     public float projectileSpeed;
     [HideInInspector]
     public float bulletLifetime;
@@ -55,6 +57,7 @@ public class BulletHandler : MonoBehaviour
         explosionDamage = bulletStats.explosionDamage;
         pierceMax = bulletStats.pierceMax;
         splitMax = bulletStats.splitMax;
+        splitAngle = bulletStats.splitAngle;
         bulletTracerConfig = bulletStats.bulletTracerConfig;
         projectileSpeed = bulletStats.projectileSpeed;
         bulletLifetime = bulletStats.bulletLifetime;
@@ -140,10 +143,8 @@ public class BulletHandler : MonoBehaviour
         if (bullet == null)
             yield break;
 
-        float totalSpread = 20f;
-
-        float angleStep = (splitMax > 1) ? totalSpread / (splitMax - 1) : 0f;
-        float startAngle = -totalSpread * 0.5f;
+        float angleStep = (splitMax > 1) ? splitAngle / (splitMax - 1) : 0f;
+        float startAngle = -splitAngle * 0.5f;
 
         Vector3 baseDir = shootDirection.normalized;
 

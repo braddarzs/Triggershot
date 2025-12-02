@@ -13,6 +13,11 @@ public class HealthComponent : MonoBehaviour
 
     [SerializeField] bool destroyOnDeath;
 
+    private void Start()
+    {
+        Events.GameEvents.EntityHeathUpdate?.Invoke(gameObject, health, maxHealth);
+    }
+
     public virtual void ChangeMaxHealth(int maxHealthChange)
     {
         maxHealth = Mathf.Clamp(maxHealth + maxHealthChange, 0, 1000000);

@@ -25,7 +25,7 @@ public class PauseMenu : Menu
         Cursor.visible = true;
 
         Events.GameEvents.GamePaused?.Invoke();
-        Events.SoundEvents.AdjustMusic?.Invoke(0.25f, 0.85f);
+        Events.SoundEvents.AdjustMusic?.Invoke(null, 0.85f);
     }
 
     public override void OnClose()
@@ -36,7 +36,7 @@ public class PauseMenu : Menu
         Cursor.visible = false;
 
         Events.GameEvents.GameResumed?.Invoke();
-        Events.SoundEvents.AdjustMusic?.Invoke(0.25f, 1f);
+        Events.SoundEvents.AdjustMusic?.Invoke(null, 1f);
     }
 
     public void Resume()

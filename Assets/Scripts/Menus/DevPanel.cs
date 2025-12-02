@@ -44,7 +44,7 @@ public class DevPanel : MonoBehaviour
 
     public void TriggerEscape()
     {
-        Events.GameEvents.ExitEnabled?.Invoke(9999);
+        Events.GameEvents.ExitEnabled?.Invoke(1);
     }
 
     public void Open()

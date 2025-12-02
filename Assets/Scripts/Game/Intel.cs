@@ -32,6 +32,9 @@ public class Intel : MonoBehaviour
         print(other.transform.tag);
         if(other.transform.CompareTag("Player") && !collected)
         {
+
+            other.transform.GetComponent<HealthComponent>().ChangeHealth(5);
+
             collected = true;
 
             Events.PlayerEvents.IncrementIntel?.Invoke(intelAmount);

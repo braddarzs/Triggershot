@@ -11,12 +11,13 @@ public class GameOver : MonoBehaviour
         Cursor.visible = true;
 
         Events.GameEvents.GamePaused?.Invoke();
-        Events.SoundEvents.AdjustMusic?.Invoke(0.25f, 0.5f);
+        Events.SoundEvents.AdjustMusic?.Invoke(null, 0.5f);
     }
 
     public void Restart()
     {
-        SceneManager.LoadScene("Menu");
+        Scene currentScene = SceneManager.GetActiveScene();
+        SceneManager.LoadScene(currentScene.name);
     }
 
     public void Exit()

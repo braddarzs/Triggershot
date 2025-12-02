@@ -43,9 +43,12 @@ public class SoundManager : MonoBehaviour
         audioSource.Play();
     }
 
-    public void AdjustMusic(float volume,float? pitch)
+    public void AdjustMusic(float? volume,float? pitch)
     {
-        audioSource.volume = volume * musicVolume;
+        if(volume.HasValue)
+        {
+            audioSource.volume = volume.Value * musicVolume;
+        }
 
         if (pitch.HasValue)
         {

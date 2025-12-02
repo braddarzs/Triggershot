@@ -112,7 +112,7 @@ public class UpgradeManager : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         Events.GameEvents.GamePaused?.Invoke();
-        Events.SoundEvents.AdjustMusic?.Invoke(0.25f, 0.85f);
+        Events.SoundEvents.AdjustMusic?.Invoke(null, 0.85f);
     }
 
     private SO_UpgradeData[] GenerateUpgrades()
@@ -225,7 +225,7 @@ public class UpgradeManager : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
         Events.GameEvents.GameResumed?.Invoke();
-        Events.SoundEvents.AdjustMusic?.Invoke(0.25f, 1f);
+        Events.SoundEvents.AdjustMusic?.Invoke(null, 1f);
     }
 
     private void PlayBreatheSound()
