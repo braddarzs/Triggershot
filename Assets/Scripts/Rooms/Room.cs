@@ -6,8 +6,6 @@ using UnityEngine.Rendering;
 
 public class Room : MonoBehaviour
 {
-    [SerializeField] GameObject spawnpointsParent;
-    private List<Spawnpoint> spawnpoints;
     [SerializeField] GameObject[] doors;
     private GameObject player;
     private bool roomTriggered = false;
@@ -16,19 +14,44 @@ public class Room : MonoBehaviour
     [SerializeField] VolumeProfile visualEffect;
     [SerializeField] int visualEffectPriority;
 
+    private Transform enemiesParent;
+    private Transform mainEnemiesParent;
+    [HideInInspector]
+    public Transform escapeEnemiesParent;
+
     //TEMP
     [SerializeField] bool finalRoom = false;
     [SerializeField] int timeToEscape;
     [SerializeField] GameObject gameOverPrefab;
 
+
+    private void OnEnable()
+    {
+        Events.GameEvents.ExitEnabled += OnEscapeSequence;
+    }
+
+
+    private void OnDisable()
+    {
+        Events.GameEvents.ExitEnabled -= OnEscapeSequence;
+    }
+
     private void Start()
     {
-        spawnpoints = new List<Spawnpoint>();
+        enemiesParent = transform.Find("Enemies");
+        
+        if(enemiesParent != null ) {
+            escapeEnemiesParent = enemiesParent.Find("EscapeEnemies");
+            mainEnemiesParent = enemiesParent.Find("MainEnemies");
+        };
+   
+
         player = GameObject.FindGameObjectWithTag("Player");
-        foreach (Transform child in spawnpointsParent.transform)
-        {
-            spawnpoints.Add(child.gameObject.GetComponent<Spawnpoint>());
-        }
+    }
+
+    private void OnEscapeSequence(int time)
+    {
+        EnableEnemies(escapeEnemiesParent);
     }
 
     public virtual void TriggerRoom()
@@ -36,11 +59,20 @@ public class Room : MonoBehaviour
         if (roomTriggered || roomComplete) return;
         LockRoom(true);
 
-        foreach(Spawnpoint spawnpoint in spawnpoints)
-        {
-            spawnpoint.ActivateSpawnpoint();
-        }
+
+        EnableEnemies(mainEnemiesParent);
+        
+
         roomTriggered = true;
+    }
+
+    public void EnableEnemies(Transform parent)
+    {
+        if(parent == null) return;
+        foreach (Transform enemy in parent)
+        {
+            enemy.gameObject.SetActive(true);
+        }
     }
 
     public virtual void FinishRoom()
@@ -78,10 +110,7 @@ public class Room : MonoBehaviour
     {
         if(!roomTriggered) return;
 
-        foreach(Spawnpoint spawnpoint in spawnpoints)
-        {
-            if (!spawnpoint.allEnemiesDefeated) return;
-        }
+        if (mainEnemiesParent.childCount > 0) return;
 
         FinishRoom();
     }
