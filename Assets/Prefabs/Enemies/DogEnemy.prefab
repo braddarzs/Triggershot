@@ -118,11 +118,20 @@ MonoBehaviour:
   - rid: 6688639631238365709
   - rid: 6688639631757410902
   - rid: 6688639780486119689
+  - rid: 6622775376804577644
   m_IsInitialised: 0
   m_IsStarted: 0
   references:
     version: 2
     RefIds:
+    - rid: 6622775376804577644
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 4242711618672761031
+          m_Value1: 16694092760292876864
+        Name: ChaseRange
+        m_Value: 10
     - rid: 6688639627047469306
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -178,7 +187,7 @@ MonoBehaviour:
           m_Value0: 2353189018272789234
           m_Value1: 3820895889055857331
         Name: AttackRange
-        m_Value: 1
+        m_Value: 7
     - rid: 6688639631757410902
       type: {class: 'BlackboardVariable`1[[UnityEngine.Animator, UnityEngine.AnimationModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -194,7 +203,7 @@ MonoBehaviour:
           m_Value0: 18332736316259663810
           m_Value1: 2174522018583964773
         Name: Speed
-        m_Value: 7
+        m_Value: 4
 --- !u!195 &2572303349532206276
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -205,11 +214,11 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.5
-  m_Speed: 20
+  m_Speed: 4
   m_Acceleration: 67.7
   avoidancePriority: 50
   m_AngularSpeed: 620.54
-  m_StoppingDistance: 0
+  m_StoppingDistance: 2
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
