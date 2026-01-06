@@ -30,6 +30,8 @@ public partial class MeleeAttackAction : Action
         center = attackArea.Value.transform.position;
         Collider[] hits = Physics.OverlapSphere(center, radius);
 
+        animator.Value.SetTrigger("Attack");
+
         foreach (Collider hit in hits)
         {
             if (hit.CompareTag(tagToAttack))
@@ -38,7 +40,6 @@ public partial class MeleeAttackAction : Action
                 if (healthComponent != null)
                 {
                     healthComponent.ChangeHealth(-10);
-                    animator.Value.SetTrigger("Attack");
                     //Events.SoundEvents.PlaySound?.Invoke(hurtSound, healthComponent.gameObject, healthComponent.gameObject.transform.position, false, .5f, .8f, .8f);
                 }
                 break;

@@ -16,11 +16,11 @@ public partial class AgentNavigationAction : Action
 
     protected override Status OnStart()
     {
-        if (agent.Value == null || target.Value == null)
-            return Status.Failure;
+     //  if (agent.Value == null || target.Value == null)
+            //return Status.Failure;
 
-        if (!agent.Value.isOnNavMesh)
-            return Status.Failure;
+        //if (!agent.Value.isOnNavMesh)
+          //  return Status.Failure;
 
         agent.Value.SetDestination(target.Value.position);
 

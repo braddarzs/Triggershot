@@ -105,7 +105,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.5
-  m_Speed: 20
+  m_Speed: 7
   m_Acceleration: 47.07
   avoidancePriority: 50
   m_AngularSpeed: 603.68
@@ -129,7 +129,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0038c16c34866b4f9e25c9c0dc0f7e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Graph: {fileID: 5404635414484250438, guid: e8ec05dd034a94d4eba8af21edb81b1b, type: 2}
+  m_Graph: {fileID: 5404635414484250438, guid: 69e9776ece8ee074b8b76097b7eec90c, type: 2}
   m_BlackboardVariableOverridesList:
   - rid: 6688639627047469306
   - rid: 6688639631238365521
@@ -140,11 +140,20 @@ MonoBehaviour:
   - rid: 6688639631238365709
   - rid: 6688639631757410902
   - rid: 6688639780486119689
+  - rid: 5518140046725612399
   m_IsInitialised: 0
   m_IsStarted: 0
   references:
     version: 2
     RefIds:
+    - rid: 5518140046725612399
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 4242711618672761031
+          m_Value1: 16694092760292876864
+        Name: ChaseRange
+        m_Value: 10
     - rid: 6688639627047469306
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -200,7 +209,7 @@ MonoBehaviour:
           m_Value0: 2353189018272789234
           m_Value1: 3820895889055857331
         Name: AttackRange
-        m_Value: 1
+        m_Value: 2
     - rid: 6688639631757410902
       type: {class: 'BlackboardVariable`1[[UnityEngine.Animator, UnityEngine.AnimationModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -246,8 +255,8 @@ Transform:
   m_GameObject: {fileID: 1204516089585117263}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.626, z: 0}
-  m_LocalScale: {x: 4.0023026, y: 5.052107, z: 4.0023026}
+  m_LocalPosition: {x: 0, y: 1.477, z: -0.149}
+  m_LocalScale: {x: 4.603849, y: 5.8114386, z: 4.603849}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6244597777927723785}

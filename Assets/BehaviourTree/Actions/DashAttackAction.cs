@@ -14,6 +14,11 @@ public partial class DashAttackAction : Action
 
     [SerializeReference] public BlackboardVariable<bool> attacking;
 
+    [SerializeReference] public BlackboardVariable<Animator> animator;
+    [SerializeReference] public BlackboardVariable<string> animatorStunnedTriggerVariable;
+    [SerializeReference] public BlackboardVariable<string> animatorStunnedFloatVariable;
+    [SerializeReference] public BlackboardVariable<float> animatorStunnedSpeed;
+
     [SerializeReference] public BlackboardVariable<float> dashSpeed;
     [SerializeReference] public BlackboardVariable<float> dashDuration;
 
@@ -43,6 +48,7 @@ public partial class DashAttackAction : Action
 
         if (_timer >= dashDuration)
         {
+
             return Status.Success;
         }
 
