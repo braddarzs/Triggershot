@@ -13,16 +13,22 @@ public partial class AgentNavigationAction : Action
     [SerializeReference] public BlackboardVariable<Transform> target;
     [SerializeReference] public BlackboardVariable<Animator> animator;
     [SerializeReference] public BlackboardVariable<string> animatorSpeedVariable;
+    [SerializeReference] public BlackboardVariable<float> StoppingDistance;
 
     protected override Status OnStart()
     {
-     //  if (agent.Value == null || target.Value == null)
-            //return Status.Failure;
+       if (agent.Value == null || target.Value == null)
+            return Status.Failure;
 
-        //if (!agent.Value.isOnNavMesh)
-          //  return Status.Failure;
+        if (!agent.Value.isOnNavMesh)
+            return Status.Failure;
+
+        agent.Value.stoppingDistance = StoppingDistance.Value;
 
         agent.Value.SetDestination(target.Value.position);
+
+
+
 
         float speed = agent.Value.velocity.magnitude;
         animator.Value.SetFloat(animatorSpeedVariable.Value, speed);

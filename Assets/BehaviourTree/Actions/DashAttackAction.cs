@@ -4,6 +4,8 @@ using UnityEngine;
 using UnityEngine.AI;
 using Action = Unity.Behavior.Action;
 using Unity.Properties;
+using MoreMountains.Feedbacks;
+using System.Collections;
 
 [Serializable, GeneratePropertyBag]
 [NodeDescription(name: "DashAttack", story: "[Agent] dashes at [Player]", category: "Action", id: "809c95e262314d7234f9d2a58eb2edc3")]
@@ -16,14 +18,13 @@ public partial class DashAttackAction : Action
 
     [SerializeReference] public BlackboardVariable<Animator> animator;
     [SerializeReference] public BlackboardVariable<string> animatorStunnedTriggerVariable;
-    [SerializeReference] public BlackboardVariable<string> animatorStunnedFloatVariable;
-    [SerializeReference] public BlackboardVariable<float> animatorStunnedSpeed;
 
     [SerializeReference] public BlackboardVariable<float> dashSpeed;
     [SerializeReference] public BlackboardVariable<float> dashDuration;
+    [SerializeReference] public BlackboardVariable<Vector3> dashDirection;
 
     private float _timer;
-    private Vector3 _dashDirection;
+
 
     protected override Status OnStart()
     {
@@ -32,11 +33,11 @@ public partial class DashAttackAction : Action
 
         _timer = 0f;
 
-        _dashDirection = (Player.Value.position - Agent.Value.transform.position).normalized;
 
         Agent.Value.isStopped = true;
         Agent.Value.updateRotation = false;
-        Debug.Log("Dashing");
+
+
         return Status.Running;
     }
 
@@ -44,7 +45,7 @@ public partial class DashAttackAction : Action
     {
         _timer += Time.deltaTime;
 
-        Agent.Value.transform.position += _dashDirection * dashSpeed * Time.deltaTime;
+        Agent.Value.transform.position += dashDirection.Value * dashSpeed * Time.deltaTime;
 
         if (_timer >= dashDuration)
         {
@@ -59,11 +60,13 @@ public partial class DashAttackAction : Action
     {
         if (Agent.Value != null)
         {
+            animator.Value.SetTrigger(animatorStunnedTriggerVariable);
             attacking.Value = false;
             Agent.Value.isStopped = false;
             Agent.Value.updateRotation = true;
         }
     }
+
 }
 
 

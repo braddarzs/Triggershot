@@ -41,7 +41,8 @@ public class EnemyDeath : MonoBehaviour
         }
 
         gameObject.GetComponent<CapsuleCollider>().enabled = false;
-        gameObject.GetComponent<NavMeshAgent>().enabled = false;
+
+        if(gameObject.GetComponent<NavMeshAgent>() != null) gameObject.GetComponent<NavMeshAgent>().enabled = false;
 
         animator.SetTrigger("Death");
 
