@@ -1,4 +1,5 @@
 using DG.Tweening;
+using MoreMountains.Feedbacks;
 using Unity.Behavior;
 using UnityEngine;
 using UnityEngine.AI;
@@ -6,12 +7,13 @@ using UnityEngine.AI;
 public class EnemyDeath : MonoBehaviour
 {
     [SerializeField] HealthComponent healthComponent;
-    [SerializeField] Animator animator;
     [SerializeField] GameObject intelPrefab;
     [SerializeField] float intelChance;
     [SerializeField] int intelReward;
-    [SerializeField] AudioClip deathClip;
     [SerializeField] BehaviorGraphAgent behaviourAgent;
+    [SerializeField] MMF_Player deathFeedback;
+    [SerializeField] bool canSpawnGlitch;
+
     private void OnEnable()
     {
         healthComponent.OnDeath += HandleDeath;
@@ -31,9 +33,14 @@ public class EnemyDeath : MonoBehaviour
             intel.GetComponent<Intel>().intelAmount = intelReward;
             intel.transform.position = gameObject.transform.position;
         }
-        Events.SoundEvents.PlaySound?.Invoke(deathClip, gameObject,gameObject.transform.position, false, 1f, 1f, 1.2f);
+
+        deathFeedback.PlayFeedbacks();
+
         gameObject.tag = "Untagged";
-        Events.EnemyEvents.EnemyDeath?.Invoke();
+
+        if (canSpawnGlitch) Events.EnemyEvents.EnemyDeath?.Invoke(transform.position);
+        else Events.EnemyEvents.EnemyDeath?.Invoke(Vector3.zero);
+
 
         if (behaviourAgent != null)
         {
@@ -44,9 +51,6 @@ public class EnemyDeath : MonoBehaviour
 
         if(gameObject.GetComponent<NavMeshAgent>() != null) gameObject.GetComponent<NavMeshAgent>().enabled = false;
 
-        animator.SetTrigger("Death");
-
-        transform.DOMoveY(transform.position.y - .25f, 1f);
         Destroy(gameObject,2f);
     }
 }

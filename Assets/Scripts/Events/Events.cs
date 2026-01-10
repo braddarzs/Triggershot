@@ -49,7 +49,7 @@ public class Events : MonoBehaviour
 
     public static class EnemyEvents
     {
-        public static Action EnemyDeath;
+        public static Action<Vector3> EnemyDeath;
     }
 
     public static class UIEvents

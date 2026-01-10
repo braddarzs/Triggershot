@@ -5,6 +5,7 @@ using Action = Unity.Behavior.Action;
 using Unity.Properties;
 using System.Collections;
 using System.Collections.Generic;
+using MoreMountains.Feedbacks;
 
 [Serializable, GeneratePropertyBag]
 [NodeDescription(name: "MeleeAttack", story: "Melees the player", category: "Action", id: "9f5562e276b8ae4e4fadd1cf3bc2f4cf")]
@@ -22,6 +23,9 @@ public partial class MeleeAttackAction : Action
 
     [SerializeReference]
     public BlackboardVariable<GameObject> self;
+
+    [SerializeReference]
+    public BlackboardVariable<MMF_Player> attackFeedback;
 
     [HideInInspector]
     public Vector3 center;
@@ -43,7 +47,7 @@ public partial class MeleeAttackAction : Action
                 if (healthComponent != null)
                 {
                     healthComponent.ChangeHealth(-damage,self.Value.transform.position);
-                    //Events.SoundEvents.PlaySound?.Invoke(hurtSound, healthComponent.gameObject, healthComponent.gameObject.transform.position, false, .5f, .8f, .8f);
+                    attackFeedback.Value.PlayFeedbacks();
                 }
                 break;
             }

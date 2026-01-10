@@ -42,7 +42,7 @@ public class EnemyGun : MonoBehaviour
     {
         for(int i=0; i<bulletsPerShot; i++)
         {
-            Vector3 direction = (playerTransform.position - gameObject.transform.position).normalized;
+            Vector3 direction = (playerTransform.position - bulletOrigin.transform.position).normalized;
 
             direction = ApplySpread(direction);
 

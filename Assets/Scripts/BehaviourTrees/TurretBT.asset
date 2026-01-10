@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c02bb70996b49eba31d0c206e28da24, type: 3}
   m_Name: TurretBT Blackboard
   m_EditorClassIdentifier: 
-  VersionTimestamp: 639034910022708098
+  VersionTimestamp: 639036113428340873
   AssetID:
     m_Value0: 10697412293212955801
     m_Value1: 7308517251926435306
@@ -28,6 +28,7 @@ MonoBehaviour:
     - rid: 6688639632917135906
     - rid: 6688639780486119610
     - rid: 6622775445630747097
+    - rid: 6622775478433873992
   m_SharedBlackboardVariableGuids: []
   references:
     version: 2
@@ -39,6 +40,14 @@ MonoBehaviour:
           m_Value0: 11639348762010240015
           m_Value1: 5731130150996822183
         Name: Agent
+        m_Value: {fileID: 0}
+    - rid: 6622775478433873992
+      type: {class: 'BlackboardVariable`1[[MoreMountains.Feedbacks.MMF_Player, MoreMountains.Tools]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 12615725983905038787
+          m_Value1: 11635662361798609597
+        Name: AttackFeedback
         m_Value: {fileID: 0}
     - rid: 6688639627047469297
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
@@ -140,7 +149,8 @@ MonoBehaviour:
   - rid: 6622775425403191920
   - rid: 6622775426350318038
   - rid: 6622775426350318242
-  m_VersionTimestamp: 639034919618249382
+  - rid: 6622775477858468369
+  m_VersionTimestamp: 639036116082930800
   m_DebugInfo: {fileID: 55793430696956814}
   m_RuntimeGraph: {fileID: 5404635414484250438}
   AssetID:
@@ -221,6 +231,11 @@ MonoBehaviour:
         m_SerializableType: UnityEngine.Animator, UnityEngine.AnimationModule, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null
       Tooltip: 
+    - Name: attackFeedback
+      Type:
+        m_SerializableType: MoreMountains.Feedbacks.MMF_Player, MoreMountains.Tools,
+          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      Tooltip: 
     NamedChildren: []
   - Name: Look At
     Story: '[Transform] looks at [Target]'
@@ -266,6 +281,13 @@ MonoBehaviour:
     RuntimeTypeID:
       m_Value0: 11118427888463720234
       m_Value1: 7099678123072538779
+    Variables: []
+    NamedChildren: []
+  - Name: Run In Parallel
+    Story: 
+    RuntimeTypeID:
+      m_Value0: 6216542881172158703
+      m_Value1: 2191282456596108218
     Variables: []
     NamedChildren: []
   - Name: Set Variable Value
@@ -418,13 +440,6 @@ MonoBehaviour:
           Unity.Behavior, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       Tooltip: 
     NamedChildren: []
-  - Name: Run In Parallel
-    Story: 
-    RuntimeTypeID:
-      m_Value0: 6216542881172158703
-      m_Value1: 2191282456596108218
-    Variables: []
-    NamedChildren: []
   - Name: Restart
     Story: 
     RuntimeTypeID:
@@ -507,7 +522,7 @@ MonoBehaviour:
     - rid: 1378599825850761305
       type: {class: ActionNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
       data:
-        Position: {x: 136.328, y: 241.28566}
+        Position: {x: 346.72833, y: 266.88474}
         ID:
           m_Value0: 1014945058373342990
           m_Value1: 11390804523850039296
@@ -535,7 +550,7 @@ MonoBehaviour:
         m_NodeModel:
           rid: 1378599825850761305
         m_Connections:
-        - rid: 6688639627047469984
+        - rid: 6622775477858468371
     - rid: 1378599825850761307
       type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
       data:
@@ -544,8 +559,7 @@ MonoBehaviour:
         m_IsFloating: 0
         m_NodeModel:
           rid: 1378599825850761305
-        m_Connections:
-        - rid: 6688639627047469425
+        m_Connections: []
     - rid: 1378599825850761308
       type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
       data:
@@ -613,7 +627,7 @@ MonoBehaviour:
           m_Value0: 0
           m_Value1: 0
         Name: 
-        m_Value: 0
+        m_Value: 1
     - rid: 1378599825850761315
       type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -621,7 +635,7 @@ MonoBehaviour:
           m_Value0: 0
           m_Value1: 0
         Name: 
-        m_Value: 0
+        m_Value: 1
     - rid: 1378599825850761922
       type: {class: 'TypedVariableModel`1[[UnityEngine.Transform, UnityEngine.CoreModule]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
       data:
@@ -692,7 +706,7 @@ MonoBehaviour:
     - rid: 6622775426350318038
       type: {class: SequenceNodeModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
       data:
-        Position: {x: -187.07358, y: 641.2855}
+        Position: {x: -171.87352, y: 699.6843}
         ID:
           m_Value0: 2629023576771463648
           m_Value1: 10729483632113283752
@@ -725,7 +739,7 @@ MonoBehaviour:
     - rid: 6622775426350318242
       type: {class: ModifierNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
       data:
-        Position: {x: 397.96567, y: 563.98914}
+        Position: {x: 413.1654, y: 622.38794}
         ID:
           m_Value0: 4326380594060244742
           m_Value1: 3029606176214791407
@@ -779,6 +793,75 @@ MonoBehaviour:
         IsExposed: 1
         m_IsShared: 0
         m_Value: {fileID: 0}
+    - rid: 6622775477858468361
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: attackFeedback
+        Type:
+          m_SerializableType: MoreMountains.Feedbacks.MMF_Player, MoreMountains.Tools,
+            Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 6622775477858468362
+        LinkedVariable:
+          rid: 6622775478433874032
+    - rid: 6622775477858468362
+      type: {class: 'BlackboardVariable`1[[MoreMountains.Feedbacks.MMF_Player, MoreMountains.Tools]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: {fileID: 0}
+    - rid: 6622775477858468369
+      type: {class: RunInParallelNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        Position: {x: 153.00182, y: 162.90497}
+        ID:
+          m_Value0: 6471342326803922386
+          m_Value1: 4992252698702075909
+        Parents: []
+        PortModels:
+        - rid: 6622775477858468370
+        - rid: 6622775477858468371
+        NodeType:
+          m_SerializableType: Unity.Behavior.ParallelAllComposite, Unity.Behavior,
+            Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        NodeTypeID:
+          m_Value0: 6216542881172158703
+          m_Value1: 2191282456596108218
+        m_FieldValues: []
+        m_Mode: 0
+    - rid: 6622775477858468370
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: InputPort
+        m_PortDataFlowType: 0
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 6622775477858468369
+        m_Connections:
+        - rid: 6688639627047469471
+    - rid: 6622775477858468371
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: OutputPort
+        m_PortDataFlowType: 1
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 6622775477858468369
+        m_Connections:
+        - rid: 6688639627047469983
+        - rid: 1378599825850761306
+    - rid: 6622775478433874032
+      type: {class: 'TypedVariableModel`1[[MoreMountains.Feedbacks.MMF_Player, MoreMountains.Tools]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 12615725983905038787
+          m_Value1: 11635662361798609597
+        Name: AttackFeedback
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: {fileID: 0}
     - rid: 6688639627047469295
       type: {class: StartNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
       data:
@@ -811,7 +894,7 @@ MonoBehaviour:
     - rid: 6688639627047469422
       type: {class: BranchingConditionNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
       data:
-        Position: {x: 136.0053, y: 316.5304}
+        Position: {x: 151.20535, y: 374.93}
         ID:
           m_Value0: 3237481488789979572
           m_Value1: 2411325082630119331
@@ -862,7 +945,7 @@ MonoBehaviour:
     - rid: 6688639627047469423
       type: {class: FloatingPortNodeModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
       data:
-        Position: {x: -186.60191, y: 452.9398}
+        Position: {x: -171.40186, y: 511.3391}
         ID:
           m_Value0: 4387516614667898262
           m_Value1: 14438703067921423958
@@ -877,7 +960,7 @@ MonoBehaviour:
     - rid: 6688639627047469424
       type: {class: FloatingPortNodeModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
       data:
-        Position: {x: 397.85342, y: 456.01776}
+        Position: {x: 413.05316, y: 514.4171}
         ID:
           m_Value0: 12777183320669469824
           m_Value1: 17922247919594712318
@@ -898,7 +981,7 @@ MonoBehaviour:
         m_NodeModel:
           rid: 6688639627047469422
         m_Connections:
-        - rid: 1378599825850761307
+        - rid: 6688639627047469984
     - rid: 6688639627047469426
       type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
       data:
@@ -996,8 +1079,8 @@ MonoBehaviour:
         m_NodeModel:
           rid: 6688639627047469469
         m_Connections:
-        - rid: 6688639627047469983
         - rid: 6688639627047469499
+        - rid: 6622775477858468370
     - rid: 6688639627047469498
       type: {class: ActionNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
       data:
@@ -1164,7 +1247,7 @@ MonoBehaviour:
     - rid: 6688639627047469982
       type: {class: RepeatNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
       data:
-        Position: {x: 136.24762, y: 167.11705}
+        Position: {x: 152.24768, y: 267.91702}
         ID:
           m_Value0: 16781132490254815313
           m_Value1: 15288333776534609571
@@ -1193,7 +1276,7 @@ MonoBehaviour:
         m_NodeModel:
           rid: 6688639627047469982
         m_Connections:
-        - rid: 6688639627047469471
+        - rid: 6622775477858468371
     - rid: 6688639627047469984
       type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
       data:
@@ -1203,11 +1286,11 @@ MonoBehaviour:
         m_NodeModel:
           rid: 6688639627047469982
         m_Connections:
-        - rid: 1378599825850761306
+        - rid: 6688639627047469425
     - rid: 6688639632557998156
       type: {class: ModifierNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
       data:
-        Position: {x: -187.16199, y: 548.7483}
+        Position: {x: -171.96193, y: 607.1471}
         ID:
           m_Value0: 989688351906408501
           m_Value1: 14834596605691218665
@@ -1332,7 +1415,7 @@ MonoBehaviour:
     - rid: 6688639650417082480
       type: {class: ActionNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
       data:
-        Position: {x: -199.48398, y: 649.7541}
+        Position: {x: -199.48398, y: 648.9541}
         ID:
           m_Value0: 12763209343595916867
           m_Value1: 7702067891416929111
@@ -1350,6 +1433,7 @@ MonoBehaviour:
         m_FieldValues:
         - rid: 6688639650417082483
         - rid: 6688639650417083297
+        - rid: 6622775477858468361
     - rid: 6688639650417082481
       type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
       data:
@@ -1465,7 +1549,8 @@ MonoBehaviour:
   - rid: 6688639632917135905
   - rid: 6688639780486119609
   - rid: 6622775445630747095
-  m_VersionTimestamp: 639034910022708098
+  - rid: 6622775478433873991
+  m_VersionTimestamp: 639036113428340873
   m_CommandBuffer:
     m_Commands: []
   m_RuntimeBlackboardAsset: {fileID: -3838180548071860678}
@@ -1479,6 +1564,16 @@ MonoBehaviour:
           m_Value0: 11639348762010240015
           m_Value1: 5731130150996822183
         Name: Agent
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: {fileID: 0}
+    - rid: 6622775478433873991
+      type: {class: 'TypedVariableModel`1[[MoreMountains.Feedbacks.MMF_Player, MoreMountains.Tools]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 12615725983905038787
+          m_Value1: 11635662361798609597
+        Name: AttackFeedback
         IsExposed: 1
         m_IsShared: 0
         m_Value: {fileID: 0}
@@ -1585,16 +1680,48 @@ MonoBehaviour:
   m_Name: TurretBT
   m_EditorClassIdentifier: 
   Graphs:
-  - rid: 6622775445630747294
+  - rid: 6622775478433874142
   RootGraph:
-    rid: 6622775445630747294
+    rid: 6622775478433874142
   m_DebugInfo: {fileID: 55793430696956814}
   references:
     version: 2
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 6622775445630747292
+    - rid: 6622775478433874128
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 1
+    - rid: 6622775478433874129
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 1
+    - rid: 6622775478433874136
+      type: {class: 'BlackboardVariable`1[[Unity.Behavior.ConditionOperator, Unity.Behavior]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 5
+    - rid: 6622775478433874137
+      type: {class: 'BlackboardVariable`1[[Unity.Behavior.ConditionOperator, Unity.Behavior]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 0
+    - rid: 6622775478433874138
       type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -1602,15 +1729,15 @@ MonoBehaviour:
           m_Value1: 0
         Name: 
         m_Value: 0
-    - rid: 6622775445630747293
-      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+    - rid: 6622775478433874141
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
           m_Value0: 0
           m_Value1: 0
         Name: 
-        m_Value: 0
-    - rid: 6622775445630747294
+        m_Value: 1
+    - rid: 6622775478433874142
       type: {class: BehaviorGraphModule, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         AuthoringAssetID:
@@ -1618,71 +1745,72 @@ MonoBehaviour:
           m_Value1: 7308517251926435306
         m_DebugInfo: {fileID: 0}
         BlackboardReference:
-          rid: 6622775445630747295
+          rid: 6622775478433874143
         BlackboardGroupReferences: []
         Root:
-          rid: 6622775445630747296
+          rid: 6622775478433874144
         m_ActiveNodes: []
         m_NodesToTick: []
         m_NodesToEnd:
-          rid: 6622775445630747297
+          rid: 6622775478433874145
         m_EndedNodes:
-          rid: 6622775445630747298
-        m_VersionTimestamp: 639034919618249382
-    - rid: 6622775445630747295
+          rid: 6622775478433874146
+        m_VersionTimestamp: 639036116082930800
+    - rid: 6622775478433874143
       type: {class: BlackboardReference, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         m_Blackboard:
-          rid: 6622775445630747299
+          rid: 6622775478433874147
         m_Source: {fileID: -3838180548071860678}
-    - rid: 6622775445630747296
+    - rid: 6622775478433874144
       type: {class: Start, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
           m_Value0: 11292735900388722106
           m_Value1: 11314752074491296375
         Graph:
-          rid: 6622775445630747294
+          rid: 6622775478433874142
         m_Parent:
           rid: -2
         m_Child:
-          rid: 6622775445630747300
+          rid: 6622775478433874148
         Repeat: 0
         AllowMultipleRepeatsPerTick: 0
-    - rid: 6622775445630747297
+    - rid: 6622775478433874145
       type: {class: 'Stack`1[[Unity.Behavior.Node, Unity.Behavior]]', ns: System.Collections.Generic, asm: mscorlib}
       data: 
-    - rid: 6622775445630747298
+    - rid: 6622775478433874146
       type: {class: 'HashSet`1[[Unity.Behavior.Node, Unity.Behavior]]', ns: System.Collections.Generic, asm: System.Core}
       data: 
-    - rid: 6622775445630747299
+    - rid: 6622775478433874147
       type: {class: Blackboard, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         m_Variables:
-        - rid: 6622775445630747301
-        - rid: 6622775445630747302
-        - rid: 6622775445630747303
-        - rid: 6622775445630747304
-        - rid: 6622775445630747305
-        - rid: 6622775445630747306
-        - rid: 6622775445630747307
-        - rid: 6622775445630747308
-        - rid: 6622775445630747309
-        - rid: 6622775445630747310
-    - rid: 6622775445630747300
+        - rid: 6622775478433874149
+        - rid: 6622775478433874150
+        - rid: 6622775478433874151
+        - rid: 6622775478433874152
+        - rid: 6622775478433874153
+        - rid: 6622775478433874154
+        - rid: 6622775478433874155
+        - rid: 6622775478433874156
+        - rid: 6622775478433874157
+        - rid: 6622775478433874158
+        - rid: 6622775478433874159
+    - rid: 6622775478433874148
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
           m_Value0: 15993301989872465539
           m_Value1: 7692611177564567789
         Graph:
-          rid: 6622775445630747294
+          rid: 6622775478433874142
         m_Parent:
-          rid: 6622775445630747296
+          rid: 6622775478433874144
         m_Children:
-        - rid: 6622775445630747311
-        - rid: 6622775445630747312
-    - rid: 6622775445630747301
+        - rid: 6622775478433874160
+        - rid: 6622775478433874161
+    - rid: 6622775478433874149
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -1690,7 +1818,7 @@ MonoBehaviour:
           m_Value1: 0
         Name: Self
         m_Value: {fileID: 0}
-    - rid: 6622775445630747302
+    - rid: 6622775478433874150
       type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -1698,7 +1826,7 @@ MonoBehaviour:
           m_Value1: 3820895889055857331
         Name: AttackRange
         m_Value: 1
-    - rid: 6622775445630747303
+    - rid: 6622775478433874151
       type: {class: 'BlackboardVariable`1[[UnityEngine.Transform, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -1706,7 +1834,7 @@ MonoBehaviour:
           m_Value1: 3766223708616456884
         Name: Player
         m_Value: {fileID: 0}
-    - rid: 6622775445630747304
+    - rid: 6622775478433874152
       type: {class: 'BlackboardVariable`1[[System.Int32, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -1714,7 +1842,7 @@ MonoBehaviour:
           m_Value1: 9650346137661260026
         Name: Damage
         m_Value: 0
-    - rid: 6622775445630747305
+    - rid: 6622775478433874153
       type: {class: 'BlackboardVariable`1[[System.String, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -1722,7 +1850,7 @@ MonoBehaviour:
           m_Value1: 6063807007072450948
         Name: TagToAttack
         m_Value: 
-    - rid: 6622775445630747306
+    - rid: 6622775478433874154
       type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -1730,7 +1858,7 @@ MonoBehaviour:
           m_Value1: 10866263868864708504
         Name: AttackCooldown
         m_Value: 2
-    - rid: 6622775445630747307
+    - rid: 6622775478433874155
       type: {class: 'BlackboardVariable`1[[UnityEngine.Animator, UnityEngine.AnimationModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -1738,7 +1866,7 @@ MonoBehaviour:
           m_Value1: 3027519607917770958
         Name: Animator
         m_Value: {fileID: 0}
-    - rid: 6622775445630747308
+    - rid: 6622775478433874156
       type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -1746,7 +1874,7 @@ MonoBehaviour:
           m_Value1: 8306657555143782583
         Name: Dead
         m_Value: 0
-    - rid: 6622775445630747309
+    - rid: 6622775478433874157
       type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -1754,7 +1882,7 @@ MonoBehaviour:
           m_Value1: 3391190938506386489
         Name: Speed
         m_Value: 0
-    - rid: 6622775445630747310
+    - rid: 6622775478433874158
       type: {class: 'BlackboardVariable`1[[UnityEngine.AI.NavMeshAgent, UnityEngine.AIModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -1762,86 +1890,94 @@ MonoBehaviour:
           m_Value1: 5731130150996822183
         Name: Agent
         m_Value: {fileID: 0}
-    - rid: 6622775445630747311
+    - rid: 6622775478433874159
+      type: {class: 'BlackboardVariable`1[[MoreMountains.Feedbacks.MMF_Player, MoreMountains.Tools]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 12615725983905038787
+          m_Value1: 11635662361798609597
+        Name: AttackFeedback
+        m_Value: {fileID: 0}
+    - rid: 6622775478433874160
       type: {class: GetPlayerAction, ns: , asm: Assembly-CSharp}
       data:
         ID:
           m_Value0: 14039452733874888270
           m_Value1: 5814659333882633958
         Graph:
-          rid: 6622775445630747294
+          rid: 6622775478433874142
         m_Parent:
-          rid: 6622775445630747300
+          rid: 6622775478433874148
         PlayerTransform:
-          rid: 6622775445630747303
-    - rid: 6622775445630747312
+          rid: 6622775478433874151
+    - rid: 6622775478433874161
+      type: {class: ParallelAllComposite, ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        ID:
+          m_Value0: 6471342326803922386
+          m_Value1: 4992252698702075909
+        Graph:
+          rid: 6622775478433874142
+        m_Parent:
+          rid: 6622775478433874148
+        m_Children:
+        - rid: 6622775478433874162
+        - rid: 6622775478433874163
+    - rid: 6622775478433874162
       type: {class: RepeaterModifier, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
           m_Value0: 16781132490254815313
           m_Value1: 15288333776534609571
         Graph:
-          rid: 6622775445630747294
+          rid: 6622775478433874142
         m_Parent:
-          rid: 6622775445630747300
+          rid: 6622775478433874161
         m_Child:
-          rid: 6622775445630747313
+          rid: 6622775478433874164
         m_AllowMultipleRepeatsPerTick: 0
-    - rid: 6622775445630747313
-      type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        ID:
-          m_Value0: 1014945058373342990
-          m_Value1: 11390804523850039296
-        Graph:
-          rid: 6622775445630747294
-        m_Parent:
-          rid: 6622775445630747312
-        m_Children:
-        - rid: 6622775445630747314
-        - rid: 6622775445630747315
-    - rid: 6622775445630747314
+    - rid: 6622775478433874163
       type: {class: LookAtAction, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
           m_Value0: 1014945058373342990
           m_Value1: 11390804523850039296
         Graph:
-          rid: 6622775445630747294
+          rid: 6622775478433874142
         m_Parent:
-          rid: 6622775445630747313
+          rid: 6622775478433874161
         Transform:
-          rid: 6622775445630747316
+          rid: 6622775478433874165
         Target:
-          rid: 6622775445630747303
+          rid: 6622775478433874151
         Continuous:
-          rid: 6622775445630747292
+          rid: 6622775478433874128
         LimitToYAxis:
-          rid: 6622775445630747293
-    - rid: 6622775445630747315
+          rid: 6622775478433874129
+    - rid: 6622775478433874164
       type: {class: BranchingConditionComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
           m_Value0: 3237481488789979572
           m_Value1: 2411325082630119331
         Graph:
-          rid: 6622775445630747294
+          rid: 6622775478433874142
         m_Parent:
-          rid: 6622775445630747313
+          rid: 6622775478433874162
         m_Children:
-        - rid: 6622775445630747317
-        - rid: 6622775445630747318
+        - rid: 6622775478433874166
+        - rid: 6622775478433874167
         m_Conditions:
-        - rid: 6622775445630747319
-        - rid: 6622775445630747320
+        - rid: 6622775478433874168
+        - rid: 6622775478433874169
         m_RequiresAllConditions: 1
         True:
-          rid: 6622775445630747317
+          rid: 6622775478433874166
         False:
-          rid: 6622775445630747318
+          rid: 6622775478433874167
         m_CurrentChild:
           rid: -2
-    - rid: 6622775445630747316
+    - rid: 6622775478433874165
       type: {class: 'ComponentToComponentBlackboardVariable`2[[UnityEngine.AI.NavMeshAgent, UnityEngine.AIModule],[UnityEngine.Transform, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -1850,71 +1986,71 @@ MonoBehaviour:
         Name: 
         m_Value: {fileID: 0}
         m_LinkedVariable:
-          rid: 6622775445630747310
-    - rid: 6622775445630747317
+          rid: 6622775478433874158
+    - rid: 6622775478433874166
       type: {class: CooldownModifier, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
           m_Value0: 989688351906408501
           m_Value1: 14834596605691218665
         Graph:
-          rid: 6622775445630747294
+          rid: 6622775478433874142
         m_Parent:
-          rid: 6622775445630747315
+          rid: 6622775478433874164
         m_Child:
-          rid: 6622775445630747321
+          rid: 6622775478433874170
         Duration:
-          rid: 6622775445630747306
-    - rid: 6622775445630747318
+          rid: 6622775478433874154
+    - rid: 6622775478433874167
       type: {class: SucceederModifier, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
           m_Value0: 4326380594060244742
           m_Value1: 3029606176214791407
         Graph:
-          rid: 6622775445630747294
+          rid: 6622775478433874142
         m_Parent:
-          rid: 6622775445630747315
+          rid: 6622775478433874164
         m_Child:
           rid: -2
-    - rid: 6622775445630747319
+    - rid: 6622775478433874168
       type: {class: CheckDistanceCondition, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         Graph:
-          rid: 6622775445630747294
+          rid: 6622775478433874142
         Transform:
-          rid: 6622775445630747303
+          rid: 6622775478433874151
         Target:
-          rid: 6622775445630747322
+          rid: 6622775478433874171
         Operator:
-          rid: 6622775445630747323
+          rid: 6622775478433874136
         Threshold:
-          rid: 6622775445630747302
-    - rid: 6622775445630747320
+          rid: 6622775478433874150
+    - rid: 6622775478433874169
       type: {class: VariableComparisonCondition, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         Graph:
-          rid: 6622775445630747294
+          rid: 6622775478433874142
         Variable:
-          rid: 6622775445630747308
+          rid: 6622775478433874156
         Operator:
-          rid: 6622775445630747324
+          rid: 6622775478433874137
         ComparisonValue:
-          rid: 6622775445630747325
-    - rid: 6622775445630747321
+          rid: 6622775478433874138
+    - rid: 6622775478433874170
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
           m_Value0: 2629023576771463648
           m_Value1: 10729483632113283752
         Graph:
-          rid: 6622775445630747294
+          rid: 6622775478433874142
         m_Parent:
-          rid: 6622775445630747317
+          rid: 6622775478433874166
         m_Children:
-        - rid: 6622775445630747326
-        - rid: 6622775445630747327
-    - rid: 6622775445630747322
+        - rid: 6622775478433874172
+        - rid: 6622775478433874173
+    - rid: 6622775478433874171
       type: {class: 'GameObjectToComponentBlackboardVariable`1[[UnityEngine.Transform, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -1923,62 +2059,32 @@ MonoBehaviour:
         Name: 
         m_Value: {fileID: 0}
         m_LinkedVariable:
-          rid: 6622775445630747301
-    - rid: 6622775445630747323
-      type: {class: 'BlackboardVariable`1[[Unity.Behavior.ConditionOperator, Unity.Behavior]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 0
-          m_Value1: 0
-        Name: 
-        m_Value: 5
-    - rid: 6622775445630747324
-      type: {class: 'BlackboardVariable`1[[Unity.Behavior.ConditionOperator, Unity.Behavior]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 0
-          m_Value1: 0
-        Name: 
-        m_Value: 0
-    - rid: 6622775445630747325
-      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 0
-          m_Value1: 0
-        Name: 
-        m_Value: 0
-    - rid: 6622775445630747326
+          rid: 6622775478433874149
+    - rid: 6622775478433874172
       type: {class: GunAttackAction, ns: , asm: Assembly-CSharp}
       data:
         ID:
           m_Value0: 12763209343595916867
           m_Value1: 7702067891416929111
         Graph:
-          rid: 6622775445630747294
+          rid: 6622775478433874142
         m_Parent:
-          rid: 6622775445630747321
+          rid: 6622775478433874170
         playerTransform:
-          rid: 6622775445630747303
+          rid: 6622775478433874151
         animator:
-          rid: 6622775445630747307
-    - rid: 6622775445630747327
+          rid: 6622775478433874155
+        attackFeedback:
+          rid: 6622775478433874159
+    - rid: 6622775478433874173
       type: {class: WaitAction, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
           m_Value0: 16019742941286310119
           m_Value1: 13885175369654659754
         Graph:
-          rid: 6622775445630747294
+          rid: 6622775478433874142
         m_Parent:
-          rid: 6622775445630747321
+          rid: 6622775478433874170
         SecondsToWait:
-          rid: 6622775445630747328
-    - rid: 6622775445630747328
-      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 0
-          m_Value1: 0
-        Name: 
-        m_Value: 1
+          rid: 6622775478433874141

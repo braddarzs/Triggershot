@@ -1,3 +1,4 @@
+using MoreMountains.Feedbacks;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -12,8 +13,7 @@ public class Dash : MonoBehaviour
     public float dashCooldown;
     [SerializeField] float dashStrength = 1.0f;
 
-    [Header("Visual")]
-    [SerializeField] GameObject dashOverlay;
+    public MMF_Player dashFeedback;
 
     private PlayerController playerController;
     private CameraFOVChanger cameraFOVChanger;
@@ -59,8 +59,8 @@ public class Dash : MonoBehaviour
     {
         if (onCooldown || playerController.currentState == PlayerController.PlayerState.Sliding) return;
 
+        dashFeedback.PlayFeedbacks();
         cameraFOVChanger.WholeFOVPulse(70f, 0.1f,0.25f,0.25f);
-        overlayEffect.WholeOverlayPulse(dashOverlay, 0.1f, 0.3f, 0.3f);
         Vector3 localDir = (transform.right * moveInput.x) + (transform.forward * moveInput.y);
         Vector3 dashDir = localDir.normalized;
         rb.linearVelocity += dashDir * dashStrength;

@@ -32,7 +32,7 @@ public class WaveSystem : MonoBehaviour
         StartCoroutine(NextWave());
     }
 
-    private void CheckForEnemies()
+    private void CheckForEnemies(Vector3 position)
     {
         print("enemy death");
         GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");

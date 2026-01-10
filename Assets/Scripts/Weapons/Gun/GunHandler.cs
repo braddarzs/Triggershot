@@ -1,3 +1,4 @@
+using MoreMountains.Feedbacks;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -6,6 +7,7 @@ public class GunHandler : MonoBehaviour
 {
     [Header("Gun Settings")]
     public SO_GunStats gunStats;
+
     [Header("Actions")]
     public InputActionReference fireAction;
     public InputActionReference reloadAction;
@@ -22,6 +24,10 @@ public class GunHandler : MonoBehaviour
     [Header("Gun Runtime Stats")]
     private bool isShotCooldown = false;
     public int shotsInMagazine = 0;
+
+    [Header("Feedback")]
+    public MMF_Player shootFeedback;
+    public MMF_Player reloadFeedback;
 
     [HideInInspector]
     public int damage;
@@ -200,6 +206,8 @@ public class GunHandler : MonoBehaviour
 
             GameObject bullet = bulletHandler.SetupBullet(bulletOrigin.transform,shootDirection,true);
 
+            shootFeedback.PlayFeedbacks();
+
             StartCoroutine(bulletHandler.SimulateBullet(bullet, shootDirection));
         }
 
@@ -230,7 +238,9 @@ public class GunHandler : MonoBehaviour
     {
         if (state == GunState.Holstered) yield break;
         state = GunState.Reloading;
-        Events.SoundEvents.PlaySound?.Invoke(gunStats.reloadSound, gameObject, transform.position, true, 1f, 1f, 1f);
+
+        reloadFeedback.PlayFeedbacks();
+
         yield return new WaitForSeconds(reloadTime);
         shotsInMagazine = magazineSize;
         Events.PlayerEvents.UpdateBullets?.Invoke(shotsInMagazine, magazineSize);

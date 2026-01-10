@@ -1,3 +1,4 @@
+using MoreMountains.Feedbacks;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -13,22 +14,18 @@ public class Slide : MonoBehaviour
     [SerializeField] float slideSpeedRequired = 3f;
     [SerializeField] float slideCooldown = 2f;
 
-    [Header("Visual")]
-    [SerializeField] GameObject slideOverlay;
+    public MMF_Player slideFeedback;
 
     Rigidbody rb;
     private CameraFOVChanger cameraFOVChanger;
-    private OverlayEffect overlayEffect;
     private PlayerController playerController;
     private bool onCooldown;
     private bool pendingSlide;
-    private GameObject currentSlideOverlay;
 
     private void Start()
     {
         playerController = GetComponent<PlayerController>();
         cameraFOVChanger = GetComponent<CameraFOVChanger>();
-        overlayEffect = GetComponent<OverlayEffect>();
         rb = GetComponent<Rigidbody>();
     }
 
@@ -50,6 +47,8 @@ public class Slide : MonoBehaviour
     {
         if (playerController.currentState == PlayerController.PlayerState.Sliding || playerController.currentState == PlayerController.PlayerState.Dashing ||  onCooldown)
             return;
+
+        slideFeedback.PlayFeedbacks();
 
         Vector3 horizontalVel = rb.linearVelocity;
         horizontalVel.y = 0f;
@@ -94,7 +93,6 @@ public class Slide : MonoBehaviour
         yield return new WaitForFixedUpdate();
 
         cameraFOVChanger.BeginFOVPulse(105f, 0.3f);
-        currentSlideOverlay = overlayEffect.BeginOverlayPulse(slideOverlay, 0.3f);
 
         Vector3 v = rb.linearVelocity;
         v.y = 0f;
@@ -111,8 +109,8 @@ public class Slide : MonoBehaviour
         pendingSlide = false;
         if (playerController.currentState == PlayerController.PlayerState.Sliding)
         {
+            slideFeedback.PauseFeedbacks();
             cameraFOVChanger.EndFOVPulse(0.3f);
-            overlayEffect.EndOverlayPulse(currentSlideOverlay, 0.3f);
 
             playerController.currentState = PlayerController.PlayerState.Idle;
         }
