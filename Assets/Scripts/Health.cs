@@ -1,5 +1,7 @@
+using MoreMountains.Feedbacks;
 using System;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 
 public class HealthComponent : MonoBehaviour
@@ -11,7 +13,12 @@ public class HealthComponent : MonoBehaviour
 
     public event Action OnDeath;
 
+    public MMF_Player smallDamageFeedback;
+    public MMF_Player bigDamageFeedback;
+
     [SerializeField] bool destroyOnDeath;
+
+    [SerializeField] Knockback knockback;
 
     private void Start()
     {
@@ -23,12 +30,22 @@ public class HealthComponent : MonoBehaviour
         maxHealth = Mathf.Clamp(maxHealth + maxHealthChange, 0, 1000000);
     }
 
-    public virtual void ChangeHealth(int heathChange)
+    public virtual void ChangeHealth(int heathChange, Vector3 sourcePosition = default)
     {
         if (health <= 0) return;
 
+        if (knockback != null && sourcePosition != default) { knockback.ApplyKnockback(heathChange, sourcePosition); }
+
+        if(heathChange <= 0 && smallDamageFeedback != null && bigDamageFeedback != null)
+        {
+            if(heathChange > -15)
+            {
+                smallDamageFeedback.PlayFeedbacks();
+            }
+            else bigDamageFeedback.PlayFeedbacks();
+        }
+
         int newHealth = health + heathChange;
-        //Debug.Log($"Old health of {gameObject.name} was {health} and new health is {newHealth}");
         health = Mathf.Clamp(newHealth, 0, maxHealth);
 
         Events.GameEvents.EntityHeathUpdate?.Invoke(gameObject, health,maxHealth);

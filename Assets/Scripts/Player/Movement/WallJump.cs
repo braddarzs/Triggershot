@@ -6,15 +6,15 @@ using static PlayerController;
 
 public class WallJump : MonoBehaviour
 {
-    public float wallJumpHorizontalForce = 6.5f;
-    public float wallJumpVerticalForce = 6.5f;
-    public float wallJumpInputForce = 5f;
-    public float wallJumpCheckRadius = 1f;
+    public float horizontalForce = 6.5f;
+    public float verticalForce = 6.5f;
+    public float inputForce = 5f;
+    public float checkRadius = 1f;
 
-    public float wallJumpCooldown = 0.5f;
+    public float cooldown = 0.5f;
     private bool onCooldown = false;
 
-    public LayerMask wallJumpMask;
+    public LayerMask mask;
 
     Vector2 moveDirection;
 
@@ -77,7 +77,7 @@ public class WallJump : MonoBehaviour
 
         rb.linearVelocity = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
 
-        Vector3 wallJumpDirection = wallNormal * wallJumpHorizontalForce + Vector3.up * wallJumpVerticalForce + moveInputDirection * wallJumpInputForce;
+        Vector3 wallJumpDirection = wallNormal * horizontalForce + Vector3.up * verticalForce + moveInputDirection * inputForce;
 
         rb.linearVelocity += wallJumpDirection;
 
@@ -87,7 +87,7 @@ public class WallJump : MonoBehaviour
     private IEnumerator WallJumpCooldown()
     {
         onCooldown = true;
-        yield return new WaitForSeconds(wallJumpCooldown);
+        yield return new WaitForSeconds(cooldown);
         onCooldown = false;
     }
 
@@ -95,7 +95,7 @@ public class WallJump : MonoBehaviour
     {
         Vector3 center = transform.position;
 
-        Collider[] hits = Physics.OverlapSphere(center, wallJumpCheckRadius,wallJumpMask);
+        Collider[] hits = Physics.OverlapSphere(center, checkRadius,mask);
 
         foreach (Collider hit in hits)
         {

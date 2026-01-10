@@ -20,6 +20,9 @@ public partial class MeleeAttackAction : Action
     [SerializeReference]
     public BlackboardVariable<Animator> animator;
 
+    [SerializeReference]
+    public BlackboardVariable<GameObject> self;
+
     [HideInInspector]
     public Vector3 center;
     [HideInInspector]
@@ -39,7 +42,7 @@ public partial class MeleeAttackAction : Action
                 HealthComponent healthComponent = hit.transform.GetComponent<HealthComponent>();
                 if (healthComponent != null)
                 {
-                    healthComponent.ChangeHealth(-10);
+                    healthComponent.ChangeHealth(-damage,self.Value.transform.position);
                     //Events.SoundEvents.PlaySound?.Invoke(hurtSound, healthComponent.gameObject, healthComponent.gameObject.transform.position, false, .5f, .8f, .8f);
                 }
                 break;

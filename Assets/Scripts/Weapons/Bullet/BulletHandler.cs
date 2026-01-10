@@ -176,7 +176,7 @@ public class BulletHandler : MonoBehaviour
         if (objectHealth != null)
         {
             ParticleManager.SpawnParticles(bloodParticles, objectCollided, hitPoint, Quaternion.LookRotation(-normal), false, 3f);
-            objectHealth.ChangeHealth(-baseDamage);
+            objectHealth.ChangeHealth(-baseDamage, hitPoint);
         }
 
         bool destroyBullet = true;
@@ -210,7 +210,7 @@ public class BulletHandler : MonoBehaviour
             {
 
                 Events.SoundEvents.PlaySound?.Invoke(hitBulletSound, objectCollided, hitPoint, true, 1f, 0.8f, 1f);
-                health.ChangeHealth(-explosionDamage);
+                health.ChangeHealth(-explosionDamage,hitPoint);
             }
         }
 

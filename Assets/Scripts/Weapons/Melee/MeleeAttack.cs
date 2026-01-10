@@ -36,7 +36,7 @@ public class MeleeAttack : MonoBehaviour
                 if (healthComponent != null)
                 {
                     StartCoroutine(AttackCooldown());
-                    healthComponent.ChangeHealth(-10);
+                    healthComponent.ChangeHealth(-10,center);
                     Events.SoundEvents.PlaySound?.Invoke(hurtSound, healthComponent.gameObject,healthComponent.gameObject.transform.position, false, .5f, .8f, .8f);
                 }
                 break;
