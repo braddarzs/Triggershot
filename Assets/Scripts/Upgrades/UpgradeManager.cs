@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
 using UnityEngine.UI;
+using MoreMountains.Tools;
+using MoreMountains.Feedbacks;
 
 public class UpgradeManager : MonoBehaviour
 {
@@ -14,8 +16,7 @@ public class UpgradeManager : MonoBehaviour
     [SerializeField] SO_UpgradesData currentWeaponUpgradesData;
     [SerializeField] SO_UpgradesData currentPlayerUpgradesData;
     [SerializeField] SO_UpgradesData currentUpgradesData;
-    [SerializeField] Image blinkImage;
-    [SerializeField] AudioClip breatheClip;
+    [SerializeField] MMF_Player upgradeFeedback;
 
     private GameObject currentUpgradesPanel = null;
     public List<SO_UpgradeData> currentUpgrades = new List<SO_UpgradeData>();
@@ -197,9 +198,10 @@ public class UpgradeManager : MonoBehaviour
         currentUpgrades.Add(upgrade);
         upgrade.ApplyUpgrade();
         CloseUpgradesPanel();
-        PlayUpgradeBlink();
+
+        upgradeFeedback.PlayFeedbacks();
+
         ResumeGame();
-        PlayBreatheSound();
     }
 
     private void CloseUpgradesPanel()
@@ -208,16 +210,7 @@ public class UpgradeManager : MonoBehaviour
         currentUpgradesPanel = null;
     }
 
-    private void PlayUpgradeBlink()
-    {
-        blinkImage.gameObject.SetActive(true);
-        Color imageColour = blinkImage.color;
-        imageColour.a = 1f;
-        blinkImage.color = imageColour;
-        Sequence seq = DOTween.Sequence();
-        seq.Append(blinkImage.DOFade(0f, 2f).SetEase(Ease.InOutQuad))
-           .OnComplete(() => blinkImage.gameObject.SetActive(false));
-    }
+
 
     private void ResumeGame()
     {
@@ -228,9 +221,4 @@ public class UpgradeManager : MonoBehaviour
         Events.SoundEvents.AdjustMusic?.Invoke(null, 1f);
     }
 
-    private void PlayBreatheSound()
-    {
-        GameObject player = GameObject.FindGameObjectWithTag("Player");
-        Events.SoundEvents.PlaySound?.Invoke(breatheClip, player, player.transform.position, true, 1f, 1f, 1f);
-    }
 }
