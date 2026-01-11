@@ -12,8 +12,6 @@ using MoreMountains.Feedbacks;
 public partial class MeleeAttackAction : Action
 {
     [SerializeReference]
-    public BlackboardVariable<GameObject> attackArea;
-    [SerializeReference]
     public BlackboardVariable<int> damage;
     [SerializeReference]
     public BlackboardVariable<string> tagToAttack;
@@ -27,15 +25,15 @@ public partial class MeleeAttackAction : Action
     [SerializeReference]
     public BlackboardVariable<MMF_Player> attackFeedback;
 
-    [HideInInspector]
-    public Vector3 center;
-    [HideInInspector]
-    public float radius;
+    [SerializeReference]
+    public BlackboardVariable<Transform> attackCenter;
+    [SerializeReference]
+    public BlackboardVariable<float> attackRadius;
+
 
     private Status Attack()
     {
-        center = attackArea.Value.transform.position;
-        Collider[] hits = Physics.OverlapSphere(center, radius);
+        Collider[] hits = Physics.OverlapSphere(attackCenter.Value.position, attackRadius);
 
         animator.Value.SetTrigger("Attack");
 
@@ -57,7 +55,6 @@ public partial class MeleeAttackAction : Action
 
     protected override Status OnStart()
     {
-        radius = attackArea.Value.transform.lossyScale.x * 0.5f;
         Attack();
         return Status.Running;
     }

@@ -9,6 +9,7 @@ public class Room : MonoBehaviour
     [SerializeField] GameObject[] doors;
     private GameObject player;
     private bool roomTriggered = false;
+    private bool enemysSpawned = false;
     private bool roomComplete = false;
     [SerializeField] string upgradeType;
     [SerializeField] VolumeProfile visualEffect;
@@ -68,6 +69,10 @@ public class Room : MonoBehaviour
 
     public void SpawnEnemies()
     {
+        if(enemysSpawned) return;
+
+        enemysSpawned = true;
+
         EnableEnemies(mainEnemiesParent);
 
         foreach (GameObject door in doors)
