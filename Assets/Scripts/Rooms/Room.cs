@@ -57,13 +57,23 @@ public class Room : MonoBehaviour
     public virtual void TriggerRoom()
     {
         if (roomTriggered || roomComplete) return;
-        LockRoom(true);
 
-
-        EnableEnemies(mainEnemiesParent);
-        
+        foreach (GameObject door in doors)
+        {
+            door.GetComponent<DoorHandler>().CloseDoor();
+        }
 
         roomTriggered = true;
+    }
+
+    public void SpawnEnemies()
+    {
+        EnableEnemies(mainEnemiesParent);
+
+        foreach (GameObject door in doors)
+        {
+            door.GetComponent<DoorHandler>().OpenDoor();
+        }
     }
 
     public void EnableEnemies(Transform parent)
@@ -79,7 +89,12 @@ public class Room : MonoBehaviour
     {
         if (roomComplete) return;
         roomComplete = true;
-        LockRoom(false);
+
+        foreach (GameObject door in doors)
+        {
+            door.GetComponent<DoorHandler>().OpenDoor();
+        }
+
         Events.UpgradeEvents.TriggerUpgrade?.Invoke(upgradeType);
         Events.GameEvents.AddVolume?.Invoke(visualEffect, visualEffectPriority);
         if (finalRoom)
