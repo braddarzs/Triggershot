@@ -13,6 +13,8 @@ public class HealthComponent : MonoBehaviour
 
     public event Action OnDeath;
 
+    public UnityEvent OnHealthChange;
+
     public MMF_Player smallDamageFeedback;
     public MMF_Player bigDamageFeedback;
 
@@ -33,6 +35,8 @@ public class HealthComponent : MonoBehaviour
     public virtual void ChangeHealth(int heathChange, Vector3 sourcePosition = default)
     {
         if (health <= 0) return;
+
+        OnHealthChange?.Invoke();
 
         if (knockback != null && sourcePosition != default) { knockback.ApplyKnockback(heathChange, sourcePosition); }
 

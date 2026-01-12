@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 122465380396440089}
   - component: {fileID: 8086297000252882739}
   - component: {fileID: 6407857869654302879}
+  - component: {fileID: 5261943505227890468}
   m_Layer: 6
   m_Name: Enemy
   m_TagString: Enemy
@@ -76,6 +77,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HealthComponent
   maxHealth: 100
   health: 100
+  OnHealthChange:
+    m_PersistentCalls:
+      m_Calls: []
   smallDamageFeedback: {fileID: 483090978285097600}
   bigDamageFeedback: {fileID: 8042678850046088376}
   destroyOnDeath: 1
@@ -207,7 +211,7 @@ MonoBehaviour:
           m_Value0: 10892320101602771212
           m_Value1: 9650346137661260026
         Name: Damage
-        m_Value: 20
+        m_Value: 10
     - rid: 6688639631238365707
       type: {class: 'BlackboardVariable`1[[System.String, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -248,6 +252,22 @@ MonoBehaviour:
           m_Value1: 2174522018583964773
         Name: Speed
         m_Value: 7
+--- !u!114 &5261943505227890468
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 395215853402336877}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4128980bd3f67de4fbc6a5e3b7a164a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  aggroRadius: 99
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!1 &2591236662036112138
 GameObject:
   m_ObjectHideFlags: 0

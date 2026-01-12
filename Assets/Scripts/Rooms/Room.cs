@@ -118,13 +118,7 @@ public class Room : MonoBehaviour
     }
 
 
-    public virtual void LockRoom(bool state)
-    {
-        foreach (GameObject door in doors)
-        {
-            door.SetActive(state);
-        }
-    }
+
 
     private void Update()
     {

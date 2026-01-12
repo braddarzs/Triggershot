@@ -115,15 +115,15 @@ public class GunHandler : MonoBehaviour
 
     private void OnFire(InputAction.CallbackContext ctx)
     {
-        if (shotsInMagazine <= 0 && !isShotCooldown && state != GunState.Reloading)
-        {
-            Events.SoundEvents.PlaySound?.Invoke(gunStats.blankSound, gameObject, transform.position, true, 1f, 1f, 1f);
-            StartCoroutine(ShotCooldown());
-        }
-
         if (!isShotCooldown && shotsInMagazine > 0 && state != GunState.Reloading)
+        {
             animator.SetTrigger("ShootOnce");
             Shoot();
+        }
+        else if (!isShotCooldown && shotsInMagazine <= 0 && state != GunState.Reloading)
+        {
+            StartCoroutine(ShotCooldown());
+        }
     }
 
     private void OnReload(InputAction.CallbackContext ctx)
