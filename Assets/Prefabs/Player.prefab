@@ -393,8 +393,8 @@ MonoBehaviour:
         SequentialOrderHoldCooldownDuration: 2
         RandomUnique: 0
         SoundDataSO: {fileID: 0}
-        MinVolume: 0.25
-        MaxVolume: 0.25
+        MinVolume: 0.15
+        MaxVolume: 0.14
         MinPitch: 0.8
         MaxPitch: 1.1
         MmSoundManagerTrack: 0
@@ -404,7 +404,7 @@ MonoBehaviour:
         Loop: 0
         Persistent: 0
         DoNotPlayIfClipAlreadyPlaying: 1
-        MaximumConcurrentInstances: 3
+        MaximumConcurrentInstances: 20
         StopSoundOnFeedbackStop: 0
         FadeIn: 0
         FadeInInitialVolume: 0
@@ -2376,7 +2376,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 092c131d695d46942b75e6b89a14c0d3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Jump
-  jumpForce: 10
+  verticalJumpForce: 9
+  horizontalJumpForce: 15
   jumpAction: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!114 &4842178809315116591
 MonoBehaviour:
@@ -2567,14 +2568,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e02cf0e5b20e1cf4791818cb1c10520a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  horizontalForce: 6.5
-  verticalForce: 6.5
+  horizontalForce: 15
+  verticalForce: 10
   inputForce: 5
   checkRadius: 1
   cooldown: 0.5
   mask:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 4294967295
   jumpAction: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   moveAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!1 &5009507585941390000
@@ -3005,8 +3006,8 @@ MonoBehaviour:
         SequentialOrderHoldCooldownDuration: 2
         RandomUnique: 0
         SoundDataSO: {fileID: 0}
-        MinVolume: 0.25
-        MaxVolume: 0.25
+        MinVolume: 0.14
+        MaxVolume: 0.13
         MinPitch: 0.8
         MaxPitch: 1.1
         MmSoundManagerTrack: 0
@@ -3016,7 +3017,7 @@ MonoBehaviour:
         Loop: 0
         Persistent: 0
         DoNotPlayIfClipAlreadyPlaying: 1
-        MaximumConcurrentInstances: 3
+        MaximumConcurrentInstances: 20
         StopSoundOnFeedbackStop: 0
         FadeIn: 0
         FadeInInitialVolume: 0

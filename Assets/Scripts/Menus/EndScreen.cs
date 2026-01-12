@@ -8,6 +8,7 @@ public class EndScreen : MonoBehaviour
 
     [SerializeField] GameObject endScreen;
     [SerializeField] TMP_Text timeTakenCount;
+    [SerializeField] TMP_Text collectablesCount;
     private void OnEnable()
     {
         Events.GameEvents.PlayerExit += SetupEndScreen;
@@ -21,6 +22,7 @@ public class EndScreen : MonoBehaviour
     private void SetupEndScreen()
     {
         timeTakenCount.text = CalculateTime(statsTracker.timeInLevel);
+        collectablesCount.text = statsTracker.collectiblesUnlocked.ToString();
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         Events.GameEvents.GamePaused?.Invoke();

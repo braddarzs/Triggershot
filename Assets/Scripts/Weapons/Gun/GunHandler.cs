@@ -191,6 +191,8 @@ public class GunHandler : MonoBehaviour
         if (state == GunState.Holstered) return;
         StartCoroutine(ShotCooldown());
 
+        shootFeedback.PlayFeedbacks();
+
         for (int i = 0; i < bulletsPerShot; i++)
         { 
 
@@ -205,8 +207,6 @@ public class GunHandler : MonoBehaviour
             shootDirection = ApplySpread(shootDirection);
 
             GameObject bullet = bulletHandler.SetupBullet(bulletOrigin.transform,shootDirection,true);
-
-            shootFeedback.PlayFeedbacks();
 
             StartCoroutine(bulletHandler.SimulateBullet(bullet, shootDirection));
         }
