@@ -7,14 +7,15 @@ using static PlayerController;
 [RequireComponent(typeof(Rigidbody))]
 public class Jump : MonoBehaviour
 {
-    public float jumpForce = 6.5f;
+    public float verticalJumpForce = 6.5f;
+    public float horizontalJumpForce = 6.5f;
 
     Rigidbody rb;
     bool jumpQueued;
+    private bool dashJumpQueued;
     public InputActionReference jumpAction;
     private PlayerController playerController;
     private bool jumpStarting;
-
     private void Start()
     {
         playerController = GetComponent<PlayerController>();
@@ -36,9 +37,13 @@ public class Jump : MonoBehaviour
 
     public void OnJump(InputAction.CallbackContext ctx)
     {
-        if (ctx.performed && playerController.grounded && playerController.currentState == PlayerState.Idle )
+        if (ctx.performed && playerController.grounded && (playerController.currentState == PlayerState.Idle))
             jumpQueued = true;
+
+        if (ctx.performed && playerController.grounded && (playerController.currentState == PlayerState.Sliding))
+            dashJumpQueued = true;
     }
+
 
     private void Update()
     {
@@ -49,6 +54,15 @@ public class Jump : MonoBehaviour
                 StartCoroutine(JumpRoutine());
             }
         }
+
+        if(dashJumpQueued)
+        {
+            if (playerController.currentState == PlayerState.Sliding)
+            {
+                StartCoroutine(DashJumpRoutine());
+            }
+        }
+
 
         if (playerController.currentState == PlayerState.Jumping && playerController.grounded && !jumpStarting)
         {
@@ -61,8 +75,24 @@ public class Jump : MonoBehaviour
         Vector3 v = rb.linearVelocity;
         v.y = 0f;
         rb.linearVelocity = v;
-        rb.linearVelocity += Vector3.up * jumpForce;
+        rb.linearVelocity += Vector3.up * verticalJumpForce;
         jumpQueued = false;
+
+        jumpStarting = true;
+        playerController.currentState = PlayerState.Jumping;
+        yield return new WaitForSeconds(0.3f);
+        jumpStarting = false;
+    }
+
+    private IEnumerator DashJumpRoutine()
+    {
+        GetComponent<Slide>().EndSlide();
+
+        Vector3 v = rb.linearVelocity;
+        v.y = 0f;
+        rb.linearVelocity = v;
+        rb.linearVelocity += (Vector3.up * verticalJumpForce + transform.forward * horizontalJumpForce);
+        dashJumpQueued = false;
 
         jumpStarting = true;
         playerController.currentState = PlayerState.Jumping;

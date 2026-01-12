@@ -104,7 +104,7 @@ public class Slide : MonoBehaviour
         playerController.currentState = PlayerController.PlayerState.Sliding;
     }
 
-    private void EndSlide()
+    public void EndSlide()
     {
         pendingSlide = false;
         if (playerController.currentState == PlayerController.PlayerState.Sliding)
