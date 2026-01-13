@@ -1,3 +1,4 @@
+using MoreMountains.Feedbacks;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -27,24 +28,12 @@ public class SettingsMenu : MonoBehaviour
 
     private void Start()
     {
-        musicSlider.value = 1f;
-        SFXSlider.value = 1f;
         sensitivitySlider.value = .5f;
     }
 
     public void ChangeSensitivity(float newSensitivity)
     {
         playerLook.sensitivity = newSensitivity;
-    }
-
-    public void ChangeSFXVolume()
-    {
-        soundManager.sfxVolume = SFXSlider.value;
-    }
-
-    public void ChangeMusicVolume()
-    {
-        soundManager.musicVolume = musicSlider.value;
     }
 
     public void ExitButton(InputAction.CallbackContext ctx)

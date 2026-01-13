@@ -4,8 +4,6 @@ using UnityEngine;
 using UnityEngine.AI;
 using Action = Unity.Behavior.Action;
 using Unity.Properties;
-using MoreMountains.Feedbacks;
-using System.Collections;
 
 [Serializable, GeneratePropertyBag]
 [NodeDescription(name: "DashAttack", story: "[Agent] dashes at [Player]", category: "Action", id: "809c95e262314d7234f9d2a58eb2edc3")]
@@ -13,7 +11,6 @@ public partial class DashAttackAction : Action
 {
     [SerializeReference] public BlackboardVariable<NavMeshAgent> Agent;
     [SerializeReference] public BlackboardVariable<Transform> Player;
-
     [SerializeReference] public BlackboardVariable<bool> attacking;
 
     [SerializeReference] public BlackboardVariable<Animator> animator;
@@ -23,8 +20,11 @@ public partial class DashAttackAction : Action
     [SerializeReference] public BlackboardVariable<float> dashDuration;
     [SerializeReference] public BlackboardVariable<Vector3> dashDirection;
 
-    private float _timer;
+    [SerializeReference] public BlackboardVariable<float> hitRadius;
+    [SerializeReference] public BlackboardVariable<int> damage;
 
+    private float _timer;
+    private bool _hasHitPlayer;
 
     protected override Status OnStart()
     {
@@ -32,11 +32,10 @@ public partial class DashAttackAction : Action
             return Status.Failure;
 
         _timer = 0f;
-
+        _hasHitPlayer = false;
 
         Agent.Value.isStopped = true;
         Agent.Value.updateRotation = false;
-
 
         return Status.Running;
     }
@@ -47,9 +46,27 @@ public partial class DashAttackAction : Action
 
         Agent.Value.transform.position += dashDirection.Value * dashSpeed * Time.deltaTime;
 
-        if (_timer >= dashDuration)
+        if (!_hasHitPlayer)
         {
+            Collider[] hits = Physics.OverlapSphere(
+                Agent.Value.transform.position,
+                hitRadius.Value
+            );
 
+            foreach (var hit in hits)
+            {
+                if (hit.CompareTag("Player"))
+                {
+                    hit.GetComponent<HealthComponent>()?.ChangeHealth(-damage.Value);
+
+                    _hasHitPlayer = true;
+                    break;
+                }
+            }
+        }
+
+        if (_timer >= dashDuration.Value)
+        {
             return Status.Success;
         }
 
@@ -60,13 +77,10 @@ public partial class DashAttackAction : Action
     {
         if (Agent.Value != null)
         {
-            animator.Value.SetTrigger(animatorStunnedTriggerVariable);
+            animator.Value.SetTrigger(animatorStunnedTriggerVariable.Value);
             attacking.Value = false;
             Agent.Value.isStopped = false;
             Agent.Value.updateRotation = true;
         }
     }
-
 }
-
-

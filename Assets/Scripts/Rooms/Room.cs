@@ -22,8 +22,7 @@ public class Room : MonoBehaviour
 
     //TEMP
     [SerializeField] bool finalRoom = false;
-    [SerializeField] int timeToEscape;
-    [SerializeField] GameObject gameOverPrefab;
+    [SerializeField] GameObject safe;
 
 
     private void OnEnable()
@@ -104,17 +103,8 @@ public class Room : MonoBehaviour
         Events.GameEvents.AddVolume?.Invoke(visualEffect, visualEffectPriority);
         if (finalRoom)
         {
-            Events.GameEvents.ExitEnabled?.Invoke(timeToEscape);
-            StartCoroutine(EscapeCountdown(timeToEscape));
+            safe.GetComponent<EndSafe>().canTrigger = true;
         }
-    }
-
-    private IEnumerator EscapeCountdown(int time)
-    {
-        print("waiting" + time.ToString());
-        yield return new WaitForSeconds(time);
-
-        GameObject upgradesPanel = Instantiate(gameOverPrefab, GameObject.FindGameObjectWithTag("UI").transform);
     }
 
 
