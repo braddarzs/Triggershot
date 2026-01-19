@@ -684,7 +684,7 @@ MonoBehaviour:
         Label: Flash
         OriginalLabel: Flash
         ChannelMode: 0
-        Channel: 0
+        Channel: 2
         MMChannelDefinition: {fileID: 0}
         Chance: 100
         Timing:
@@ -1417,7 +1417,7 @@ MonoBehaviour:
         Label: Flash
         OriginalLabel: Flash
         ChannelMode: 0
-        Channel: 0
+        Channel: 1
         MMChannelDefinition: {fileID: 0}
         Chance: 100
         Timing:
@@ -2219,9 +2219,8 @@ GameObject:
   - component: {fileID: 8296402980735906536}
   - component: {fileID: 2693747853909412968}
   - component: {fileID: 2066231217363268267}
-  - component: {fileID: 3343786719770625910}
-  - component: {fileID: 5557377926340239653}
   - component: {fileID: 3686159704917987585}
+  - component: {fileID: 8799016621482863}
   m_Layer: 9
   m_Name: Player
   m_TagString: Player
@@ -2458,6 +2457,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 100
   health: 100
+  OnHealthChange:
+    m_PersistentCalls:
+      m_Calls: []
   smallDamageFeedback: {fileID: 6212388021350841523}
   bigDamageFeedback: {fileID: 966595825404071608}
   destroyOnDeath: 0
@@ -2529,33 +2531,9 @@ MonoBehaviour:
   - {fileID: -6087792915507528585, guid: 565479134b9aab04e9c667b374c360d0, type: 3}
   - {fileID: 7603155875321700564, guid: 4f42f484b948bfb4c824743f784db2bb, type: 3}
   - {fileID: 7603155875321700564, guid: de098f88733041b41b4a9fa4968e3b0f, type: 3}
+  gadgetIDs:
+  - {fileID: 7397100625147101799, guid: 45df833f64900344c8acb7aee74a20e2, type: 3}
   weaponAnchor: {fileID: 3966349415512100938}
---- !u!114 &3343786719770625910
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4691952543310101745}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d65e3e78ae233f14798af54eeee1c658, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Camera: {fileID: 2402999406361675443}
---- !u!114 &5557377926340239653
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4691952543310101745}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5a5830ce2c53ccc4b8b83be2de095f53, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  canvas: {fileID: 0}
 --- !u!114 &3686159704917987585
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2578,6 +2556,25 @@ MonoBehaviour:
     m_Bits: 4294967295
   jumpAction: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   moveAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+--- !u!114 &8799016621482863
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4691952543310101745}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2a7f924ca8fa7f4dba6ba879a5280ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  currentGun: {fileID: 0}
+  currentKnife: {fileID: 0}
+  currentGadget: {fileID: 0}
+  currentEquipped: {fileID: 0}
+  gunEquip: {fileID: -5233615329087016579, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  knifeEquip: {fileID: 0}
+  gadgetEquip: {fileID: 2237382959768570992, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!1 &5009507585941390000
 GameObject:
   m_ObjectHideFlags: 0

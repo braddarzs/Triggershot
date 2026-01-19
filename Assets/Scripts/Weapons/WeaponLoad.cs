@@ -5,25 +5,34 @@ using UnityEngine;
 public class WeaponLoad : MonoBehaviour
 {
     public WeaponID[] weaponIDs;
+    public GadgetID[] gadgetIDs;
     [SerializeField] Transform weaponAnchor;
 
-    private void Start()
+    private void Awake()
     {
         int selectedWeaponID = ES3.Load<int>("WeaponID", 1);
-
+        int selectedGadgetID = ES3.Load<int>("GadgetID", 1);
 
         foreach (WeaponID weaponID in weaponIDs)
         {
             if(weaponID.ID == selectedWeaponID)
             {
-                SpawnWeapon(weaponID.gameObject);
+                GameObject instantiatedGun = Instantiate(weaponID.gameObject, weaponAnchor.transform.position, Quaternion.identity, weaponAnchor);
+                instantiatedGun.SetActive(true);
+                GetComponent<EquipmentHandler>().currentGun = instantiatedGun;
+            }
+        }
+
+        foreach (GadgetID gadgetID in gadgetIDs)
+        {
+            if (gadgetID.ID == selectedGadgetID)
+            {
+                GameObject instantiatedGadget = Instantiate(gadgetID.gameObject, weaponAnchor.transform.position, Quaternion.identity, weaponAnchor);
+                instantiatedGadget.SetActive(false);
+                GetComponent<EquipmentHandler>().currentGadget = instantiatedGadget;
             }
         }
     }
 
-    private void SpawnWeapon(GameObject weapon)
-    {
-        Instantiate(weapon,weaponAnchor.transform.position,Quaternion.identity, weaponAnchor);
-    }
 
 }

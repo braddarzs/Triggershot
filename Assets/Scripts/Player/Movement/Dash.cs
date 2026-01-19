@@ -60,7 +60,6 @@ public class Dash : MonoBehaviour
         if (onCooldown || playerController.currentState == PlayerController.PlayerState.Sliding) return;
 
         dashFeedback.PlayFeedbacks();
-        cameraFOVChanger.WholeFOVPulse(90f, 0.1f,0.25f,0.25f);
         Vector3 localDir = (transform.right * moveInput.x) + (transform.forward * moveInput.y);
         Vector3 dashDir = localDir.normalized;
         rb.linearVelocity += dashDir * dashStrength;

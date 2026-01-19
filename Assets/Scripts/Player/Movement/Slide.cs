@@ -92,7 +92,6 @@ public class Slide : MonoBehaviour
     {
         yield return new WaitForFixedUpdate();
 
-        cameraFOVChanger.BeginFOVPulse(105f, 0.3f);
 
         Vector3 v = rb.linearVelocity;
         v.y = 0f;
@@ -110,7 +109,6 @@ public class Slide : MonoBehaviour
         if (playerController.currentState == PlayerController.PlayerState.Sliding)
         {
             slideFeedback.PauseFeedbacks();
-            cameraFOVChanger.EndFOVPulse(0.3f);
 
             playerController.currentState = PlayerController.PlayerState.Idle;
         }
