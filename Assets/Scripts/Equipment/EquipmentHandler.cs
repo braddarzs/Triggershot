@@ -14,6 +14,11 @@ public class EquipmentHandler : MonoBehaviour
     public InputActionReference gadgetEquip;
     public InputActionReference knifeEquip;
 
+
+    [SerializeField] Transform holster; 
+    [SerializeField] Transform anchor;
+
+
     private void OnEnable()
     {
         gunEquip.action.performed += OnGunEquip;
@@ -47,6 +52,7 @@ public class EquipmentHandler : MonoBehaviour
         if (currentGun == null) return;
         UnequipEquipment();
         EquipEquipment(currentGun.gameObject);
+        currentGun.state = GunHandler.GunState.Idle;
     }
 
     private void OnKnifeEquip(InputAction.CallbackContext ctx)
@@ -68,14 +74,33 @@ public class EquipmentHandler : MonoBehaviour
     {
         if (currentEquipped != null)
         {
-            currentEquipped.SetActive(false);
+            if(currentEquipped == currentGun.gameObject)
+            {
+                currentGun.state = GunHandler.GunState.Holstered;
+            }
+            else if(currentEquipped == currentGadget.gameObject)
+            {
+                currentGadget.state = Gadget.GadgetState.Holstered;
+            }
+
+
+            currentEquipped.gameObject.transform.position = holster.transform.position;
         }
         //animation in future
     }
 
     private void EquipEquipment(GameObject equipmentToEquip)
     {
-        equipmentToEquip.SetActive(true);
+        if (equipmentToEquip == currentGun.gameObject)
+        {
+            currentGun.state = GunHandler.GunState.Idle;
+        }
+        else if (equipmentToEquip == currentGadget.gameObject)
+        {
+            currentGadget.state = Gadget.GadgetState.Idle;
+        }
+
+        equipmentToEquip.gameObject.transform.position = anchor.transform.position;
         currentEquipped = equipmentToEquip;
         //animation in future
     }

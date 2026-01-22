@@ -8181,6 +8181,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8760259609682436939, guid: 3a368ff730312834ab813536dd37b5a6, type: 3}
   m_PrefabInstance: {fileID: 550967547}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &306856399 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2123802784753752671, guid: dd94c86a8d0204a43850b143cc06d6f5, type: 3}
+  m_PrefabInstance: {fileID: 1186748544}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &315641180
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -29636,10 +29641,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 8799016621482863, guid: dd94c86a8d0204a43850b143cc06d6f5, type: 3}
+      propertyPath: anchor
+      value: 
+      objectReference: {fileID: 99487084}
+    - target: {fileID: 8799016621482863, guid: dd94c86a8d0204a43850b143cc06d6f5, type: 3}
+      propertyPath: holster
+      value: 
+      objectReference: {fileID: 306856399}
     - target: {fileID: 1762120920898915163, guid: dd94c86a8d0204a43850b143cc06d6f5, type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2066231217363268267, guid: dd94c86a8d0204a43850b143cc06d6f5, type: 3}
+      propertyPath: holster
+      value: 
+      objectReference: {fileID: 306856399}
     - target: {fileID: 2066231217363268267, guid: dd94c86a8d0204a43850b143cc06d6f5, type: 3}
       propertyPath: weaponAnchor
       value: 
@@ -29767,6 +29784,10 @@ PrefabInstance:
     - target: {fileID: 8179693299990542861, guid: dd94c86a8d0204a43850b143cc06d6f5, type: 3}
       propertyPath: m_LocalRotation.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8819372917307244049, guid: dd94c86a8d0204a43850b143cc06d6f5, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9034328239228869291, guid: dd94c86a8d0204a43850b143cc06d6f5, type: 3}
       propertyPath: managedReferences[6622775478433874197].Channel
@@ -32926,67 +32947,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1827282000}
   m_SourcePrefab: {fileID: 100100000, guid: 6e192469cf78a344fb19a0adbb24f082, type: 3}
---- !u!1001 &1307148015
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: ba4b0c02348508848ad9402dc761787f, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -58.38
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: ba4b0c02348508848ad9402dc761787f, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 3.4897795
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: ba4b0c02348508848ad9402dc761787f, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 68.994644
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: ba4b0c02348508848ad9402dc761787f, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: ba4b0c02348508848ad9402dc761787f, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: ba4b0c02348508848ad9402dc761787f, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: ba4b0c02348508848ad9402dc761787f, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: ba4b0c02348508848ad9402dc761787f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: ba4b0c02348508848ad9402dc761787f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: ba4b0c02348508848ad9402dc761787f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -7790125441131059400, guid: ba4b0c02348508848ad9402dc761787f, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 9b7d480d0f702f74bacd52635fe72a15, type: 2}
-    - target: {fileID: 919132149155446097, guid: ba4b0c02348508848ad9402dc761787f, type: 3}
-      propertyPath: m_Name
-      value: Wordsmith w title (Shop 4)
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: ba4b0c02348508848ad9402dc761787f, type: 3}
 --- !u!1 &1311058845
 GameObject:
   m_ObjectHideFlags: 0
@@ -60719,4 +60679,3 @@ SceneRoots:
   - {fileID: 1437124078}
   - {fileID: 1660578402}
   - {fileID: 1147041754}
-  - {fileID: 1307148015}

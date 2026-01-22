@@ -12,6 +12,10 @@ public class Gadget : MonoBehaviour
 
     [SerializeField] InputActionReference useAction;
 
+    public enum GadgetState { Idle, Holstered }
+    public GadgetState state = GadgetState.Idle;
+
+
     private void OnEnable()
     {
         useAction.action.performed += OnUse;
@@ -26,6 +30,7 @@ public class Gadget : MonoBehaviour
 
     private void OnUse(InputAction.CallbackContext ctx)
     {
+        if (state != GadgetState.Idle) return;
         Use();
     }
 
