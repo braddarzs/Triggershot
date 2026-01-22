@@ -1,11 +1,15 @@
 using UnityEngine;
 using System.Collections;
+using MoreMountains.Feedbacks;
 
 public class Grenade : MonoBehaviour
 {
     int damage;
     float range;
     float fuse;
+
+    [SerializeField] GameObject grenadeVisual;
+    [SerializeField] MMF_Player explosionFeedback;
 
     public void Init(int damage, float range, float fuse)
     {
@@ -24,6 +28,7 @@ public class Grenade : MonoBehaviour
 
     void Explode()
     {
+
         Collider[] hits = Physics.OverlapSphere(transform.position, range);
 
         foreach (Collider hit in hits)
@@ -33,9 +38,15 @@ public class Grenade : MonoBehaviour
                 healthComponent.ChangeHealth(-damage);
             }
         }
+        grenadeVisual.SetActive(false);
+        StartCoroutine(DestroyAfterFeedback());
+    }
 
-        // TODO: VFX / SFX here
+    private IEnumerator DestroyAfterFeedback()
+    {
+        yield return explosionFeedback.PlayFeedbacksCoroutine(transform.position,1f,false);
 
         Destroy(gameObject);
     }
+
 }

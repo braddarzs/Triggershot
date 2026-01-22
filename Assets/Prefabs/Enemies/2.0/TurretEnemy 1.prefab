@@ -1330,10 +1330,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 613f11b3b442df04ba98fc388b5a3178, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDeath
-  healthComponent: {fileID: 8534180809885770766}
-  intelPrefab: {fileID: 3448092165870284572, guid: e010cb762adee6a40912862823c35bee, type: 3}
-  intelChance: 0
-  intelReward: 1
   behaviourAgent: {fileID: 4597005150508613818}
   deathFeedback: {fileID: 2174170635892526914}
   canSpawnGlitch: 0
@@ -1351,6 +1347,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HealthComponent
   maxHealth: 100
   health: 100
+  OnDeath:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 3964846651827901632}
+        m_TargetAssemblyTypeName: EnemyDeath, Assembly-CSharp
+        m_MethodName: HandleDeath
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  OnHealthChange:
+    m_PersistentCalls:
+      m_Calls: []
   smallDamageFeedback: {fileID: 4129605778532669692}
   bigDamageFeedback: {fileID: 8172827079688723596}
   destroyOnDeath: 1

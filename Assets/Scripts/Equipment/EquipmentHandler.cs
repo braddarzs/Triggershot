@@ -4,9 +4,9 @@ using UnityEngine.InputSystem;
 public class EquipmentHandler : MonoBehaviour
 {
     [Header("Equipment References")]
-    public GameObject currentGun;
+    public GunHandler currentGun;
     public GameObject currentKnife;
-    public GameObject currentGadget;
+    public Gadget currentGadget;
     public GameObject currentEquipped;
 
     [Header("Input References")]
@@ -32,11 +32,11 @@ public class EquipmentHandler : MonoBehaviour
     {
         if(currentGun != null)
         {
-            currentEquipped = currentGun;
+            currentEquipped = currentGun.gameObject;
         }
         else if(currentKnife != null) 
         {
-            currentEquipped = currentKnife;
+            currentEquipped = currentKnife.gameObject;
         }
     }
 
@@ -46,7 +46,7 @@ public class EquipmentHandler : MonoBehaviour
         print("here");
         if (currentGun == null) return;
         UnequipEquipment();
-        EquipEquipment(currentGun);
+        EquipEquipment(currentGun.gameObject);
     }
 
     private void OnKnifeEquip(InputAction.CallbackContext ctx)
@@ -61,7 +61,7 @@ public class EquipmentHandler : MonoBehaviour
         if (currentGadget == null) return;
         print("here2");
         UnequipEquipment();
-        EquipEquipment(currentGadget);
+        EquipEquipment(currentGadget.gameObject);
     }
 
     private void UnequipEquipment()

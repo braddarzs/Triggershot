@@ -11,7 +11,7 @@ public class WeaponLoad : MonoBehaviour
     private void Awake()
     {
         int selectedWeaponID = ES3.Load<int>("WeaponID", 1);
-        int selectedGadgetID = ES3.Load<int>("GadgetID", 1);
+        int selectedGadgetID = ES3.Load<int>("GadgetID", 3);
 
         foreach (WeaponID weaponID in weaponIDs)
         {
@@ -19,7 +19,7 @@ public class WeaponLoad : MonoBehaviour
             {
                 GameObject instantiatedGun = Instantiate(weaponID.gameObject, weaponAnchor.transform.position, Quaternion.identity, weaponAnchor);
                 instantiatedGun.SetActive(true);
-                GetComponent<EquipmentHandler>().currentGun = instantiatedGun;
+                GetComponent<EquipmentHandler>().currentGun = instantiatedGun.GetComponent<GunHandler>();
             }
         }
 
@@ -29,7 +29,7 @@ public class WeaponLoad : MonoBehaviour
             {
                 GameObject instantiatedGadget = Instantiate(gadgetID.gameObject, weaponAnchor.transform.position, Quaternion.identity, weaponAnchor);
                 instantiatedGadget.SetActive(false);
-                GetComponent<EquipmentHandler>().currentGadget = instantiatedGadget;
+                GetComponent<EquipmentHandler>().currentGadget = instantiatedGadget.GetComponent<Gadget>();
             }
         }
     }

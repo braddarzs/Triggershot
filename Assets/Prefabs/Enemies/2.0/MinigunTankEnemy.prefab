@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 4460881634519821747}
   - component: {fileID: 6407857869654302879}
   - component: {fileID: 478139615637138608}
+  - component: {fileID: 6058951507577084623}
   m_Layer: 6
   m_Name: MinigunTankEnemy
   m_TagString: Enemy
@@ -79,6 +80,33 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HealthComponent
   maxHealth: 300
   health: 300
+  OnDeath:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 6058951507577084623}
+        m_TargetAssemblyTypeName: EnemyDrops, Assembly-CSharp
+        m_MethodName: SpawnDrop
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 122465380396440089}
+        m_TargetAssemblyTypeName: EnemyDeath, Assembly-CSharp
+        m_MethodName: HandleDeath
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   OnHealthChange:
     m_PersistentCalls:
       m_Calls:
@@ -110,10 +138,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 613f11b3b442df04ba98fc388b5a3178, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDeath
-  healthComponent: {fileID: 6550113580402861967}
-  intelPrefab: {fileID: 3448092165870284572, guid: e010cb762adee6a40912862823c35bee, type: 3}
-  intelChance: 0.5
-  intelReward: 1
   behaviourAgent: {fileID: 6407857869654302879}
   deathFeedback: {fileID: 4346885814336814036}
   canSpawnGlitch: 1
@@ -347,6 +371,22 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   aggrod: 0
+--- !u!114 &6058951507577084623
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 395215853402336877}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 800861acd167fb94d82a42f6d7b2e63c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  healthPackPrefab: {fileID: 3448092165870284572, guid: e010cb762adee6a40912862823c35bee, type: 3}
+  healthPackChance: 0.5
+  suppliesPrefab: {fileID: 8223613561682445166, guid: 780d0422d9b4ad943b1b65bb92ae6717, type: 3}
+  suppliesChance: 0.2
 --- !u!1 &2876001073816740909
 GameObject:
   m_ObjectHideFlags: 0

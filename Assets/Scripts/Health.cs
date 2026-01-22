@@ -11,7 +11,7 @@ public class HealthComponent : MonoBehaviour
     public virtual int Health => health;
     public virtual int MaxHealth => maxHealth;
 
-    public event Action OnDeath;
+    public UnityEvent OnDeath;
 
     public UnityEvent OnHealthChange;
 

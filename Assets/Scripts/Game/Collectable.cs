@@ -6,6 +6,7 @@ public class Collectable : MonoBehaviour
     [SerializeField] VolumeProfile visualEffects;
     [SerializeField] int visualEffectsPriority;
     [SerializeField] string upgradeType;
+    [SerializeField] string collectableID;
 
     private void OnTriggerEnter(Collider other)
     {
@@ -13,6 +14,8 @@ public class Collectable : MonoBehaviour
         {
             Events.GameEvents.AddVolume?.Invoke(visualEffects, visualEffectsPriority);
             Events.UpgradeEvents.TriggerUpgrade?.Invoke(upgradeType);
+
+            ES3.Save(collectableID, true);
 
             Events.GameEvents.CollectableRecieved?.Invoke();
 

@@ -8,7 +8,6 @@ public class WeaponSelect : MonoBehaviour
     [SerializeField] GameObject bg;
     [SerializeField] GameObject main;
     [SerializeField] TMP_Text bestTimeCount;
-    [SerializeField] TMP_Text mostCollectablesCount;
     private void OnEnable()
     {
         Events.UIEvents.LevelSelected += OnLevelSelect;
@@ -25,7 +24,6 @@ public class WeaponSelect : MonoBehaviour
         main.SetActive(true);
 
         bestTimeCount.text = CalculateTime(ES3.Load("C1_BestTime",0f));
-        mostCollectablesCount.text = ES3.Load<int>("C1_BestCollectables", 0).ToString();
 
         levelToLoad = level;
     }
@@ -37,15 +35,22 @@ public class WeaponSelect : MonoBehaviour
         int minutes = Mathf.FloorToInt(time / 60f);
         int seconds = Mathf.FloorToInt(time % 60f);
 
-        int milliseconds = Mathf.FloorToInt((time * 1000f) % 1000f);
+        //int milliseconds = Mathf.FloorToInt((time * 1000f) % 1000f);
 
-        return $"{minutes:00}:{seconds:00}.{milliseconds:000}";
+        return $"{minutes:00}M{seconds:00}S";
     }
 
     public void OnWeaponSelect(int weaponID)
     {
         ES3.Save("WeaponID",weaponID);
-        SceneManager.LoadScene(levelToLoad);
+    }
+    public void OnGadgetSelect(int gadgetID)
+    {
+        ES3.Save("GadgetID", gadgetID);
     }
 
+    public void StartGame()
+    {
+        SceneManager.LoadScene(levelToLoad);
+    }
 }

@@ -59,16 +59,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 824006ade594ace499c2d6e6d16418dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  currentGadgetCount: 3
-  maxGadgets: 3
-  cooldownLength: 3
+  currentGadgetCount: 999
+  maxGadgets: 999
+  cooldownLength: 0.5
   onCooldown: 0
   useAction: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   grenadePrefab: {fileID: 4654470774731279406, guid: 45df833f64900344c8acb7aee74a20e2, type: 3}
   explosiveDamage: 100
   explosiveRange: 5
-  grenadeSpeed: 7
-  fuseTime: 2.5
+  horizontalStrength: 15
+  verticalStrength: 0.5
+  fuseTime: 1
 --- !u!1 &6970372268606637226
 GameObject:
   m_ObjectHideFlags: 0
@@ -81,7 +82,7 @@ GameObject:
   - component: {fileID: 677207516786213940}
   - component: {fileID: 8294116982007631759}
   - component: {fileID: 5818471734256191217}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Visual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -97,7 +98,7 @@ Transform:
   m_GameObject: {fileID: 6970372268606637226}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0.338, y: 0.033, z: 0}
   m_LocalScale: {x: 0.25754, y: 0.25754, z: 0.25754}
   m_ConstrainProportionsScale: 0
   m_Children: []

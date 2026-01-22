@@ -6,33 +6,13 @@ using UnityEngine.AI;
 
 public class EnemyDeath : MonoBehaviour
 {
-    [SerializeField] HealthComponent healthComponent;
-    [SerializeField] GameObject intelPrefab;
-    [SerializeField] float intelChance;
-    [SerializeField] int intelReward;
     [SerializeField] BehaviorGraphAgent behaviourAgent;
     [SerializeField] MMF_Player deathFeedback;
     [SerializeField] bool canSpawnGlitch;
 
-    private void OnEnable()
-    {
-        healthComponent.OnDeath += HandleDeath;
-    }
 
-    private void OnDisable()
+    public void HandleDeath()
     {
-        healthComponent.OnDeath -= HandleDeath;
-    }
-
-    private void HandleDeath()
-    {
-        float roll = Random.Range(0f, 1f);
-        if(roll  <= intelChance)
-        {
-            GameObject intel = Instantiate(intelPrefab);
-            intel.GetComponent<Intel>().intelAmount = intelReward;
-            intel.transform.position = gameObject.transform.position;
-        }
 
         deathFeedback.PlayFeedbacks();
 
