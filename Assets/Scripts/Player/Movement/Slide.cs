@@ -14,7 +14,8 @@ public class Slide : MonoBehaviour
     [SerializeField] float slideSpeedRequired = 3f;
     [SerializeField] float slideCooldown = 2f;
 
-    public MMF_Player slideFeedback;
+    public MMF_Player startSlideFeedback;
+    public MMF_Player endSlideFeedback;
 
     Rigidbody rb;
     private CameraFOVChanger cameraFOVChanger;
@@ -47,8 +48,6 @@ public class Slide : MonoBehaviour
     {
         if (playerController.currentState == PlayerController.PlayerState.Sliding || playerController.currentState == PlayerController.PlayerState.Dashing ||  onCooldown)
             return;
-
-        slideFeedback.PlayFeedbacks();
 
         Vector3 horizontalVel = rb.linearVelocity;
         horizontalVel.y = 0f;
@@ -91,7 +90,7 @@ public class Slide : MonoBehaviour
     private IEnumerator StartSlide()
     {
         yield return new WaitForFixedUpdate();
-
+        startSlideFeedback.PlayFeedbacks();
 
         Vector3 v = rb.linearVelocity;
         v.y = 0f;
@@ -108,7 +107,8 @@ public class Slide : MonoBehaviour
         pendingSlide = false;
         if (playerController.currentState == PlayerController.PlayerState.Sliding)
         {
-            slideFeedback.PauseFeedbacks();
+            startSlideFeedback.StopFeedbacks();
+            endSlideFeedback.PlayFeedbacks();
 
             playerController.currentState = PlayerController.PlayerState.Idle;
         }
