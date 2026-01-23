@@ -11,7 +11,8 @@ public class Look : MonoBehaviour
     Vector2 lookInput;
     public InputActionReference lookAction;
     private PlayerController playerController;
-
+    [SerializeField] MovementSway movementSway;
+   
     private void Start()
     {
         playerController = GetComponent<PlayerController>();
@@ -32,7 +33,11 @@ public class Look : MonoBehaviour
     }
 
     public void OnLook(InputAction.CallbackContext ctx)
-        => lookInput = ctx.ReadValue<Vector2>();
+    {
+        lookInput = ctx.ReadValue<Vector2>();
+        movementSway.SetLookInput(lookInput);
+
+    }
 
     private void Update()
     {

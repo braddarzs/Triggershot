@@ -15,6 +15,7 @@ public class Move : MonoBehaviour
     bool isSprinting; 
 
     private PlayerController playerController;
+    [SerializeField] MovementSway movementSway;
 
     void Awake() => rb = GetComponent<Rigidbody>();
 
@@ -44,7 +45,10 @@ public class Move : MonoBehaviour
     }
 
     public void OnMove(InputAction.CallbackContext ctx)
-        => moveInput = ctx.ReadValue<Vector2>();
+    {
+        moveInput = ctx.ReadValue<Vector2>();
+        movementSway.SetMovementInput(moveInput);
+    }
 
     public void OnSprint(InputAction.CallbackContext ctx)
         => isSprinting = ctx.ReadValueAsButton();
