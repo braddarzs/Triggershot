@@ -20,6 +20,7 @@ public class WeaponSelect : MonoBehaviour
 
     private void OnLevelSelect(string level)
     {
+        print("here");
         bg.SetActive(true);
         main.SetActive(true);
 

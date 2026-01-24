@@ -16,14 +16,18 @@ public class EquipmentChoice : MonoBehaviour
     [HideInInspector]
     public Coroutine rotationRoutine;
 
+    private bool selected = false;
+
     public void EquipmentSelected()
     {
+        selected = true;
         backgroundImage.color = new Color(backgroundImage.color.r,backgroundImage.color.g,backgroundImage.color.b,1f);
         rotationRoutine = StartCoroutine(RotationRoutine());
     }
 
     public void EquipmentUnselected()
     {
+        selected = false;
         backgroundImage.color = new Color(backgroundImage.color.r, backgroundImage.color.g, backgroundImage.color.b, 0f);
         equipmentImage.rotation = defaultRotation;
         if (rotationRoutine != null)
