@@ -334,6 +334,7 @@ GameObject:
   - component: {fileID: 103547888}
   - component: {fileID: 103547887}
   - component: {fileID: 103547886}
+  - component: {fileID: 103547889}
   m_Layer: 5
   m_Name: PullDeviceChoice
   m_TagString: Untagged
@@ -419,6 +420,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1378927728}
+        m_TargetAssemblyTypeName: EquipmentChoiceHandler, Assembly-CSharp
+        m_MethodName: EquipmentSelected
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 103547889}
+          m_ObjectArgumentAssemblyTypeName: EquipmentChoice, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &103547887
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -457,6 +470,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 103547884}
   m_CullTransparentMesh: 1
+--- !u!114 &103547889
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 103547884}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 930d0b555bbe2b24cb37ee00d1a92b1b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  defaultRotation: {x: 0, y: 0, z: 0, w: 0}
+  secondRotation: {x: 0, y: 0, z: -0.104528464, w: 0.9945219}
+  timeBetweenRotation: 1
+  equipmentImage: {fileID: 806050823}
+  backgroundImage: {fileID: 103547887}
 --- !u!1 &130242996
 GameObject:
   m_ObjectHideFlags: 0
@@ -995,6 +1025,7 @@ GameObject:
   - component: {fileID: 397988620}
   - component: {fileID: 397988619}
   - component: {fileID: 397988618}
+  - component: {fileID: 397988621}
   m_Layer: 5
   m_Name: ShotgunChoice
   m_TagString: Untagged
@@ -1079,6 +1110,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 588230222}
+        m_TargetAssemblyTypeName: EquipmentChoiceHandler, Assembly-CSharp
+        m_MethodName: EquipmentSelected
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 397988621}
+          m_ObjectArgumentAssemblyTypeName: EquipmentChoice, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &397988619
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1117,6 +1160,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 397988616}
   m_CullTransparentMesh: 1
+--- !u!114 &397988621
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 397988616}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 930d0b555bbe2b24cb37ee00d1a92b1b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  defaultRotation: {x: 0, y: 0, z: 0.12186935, w: 0.99254614}
+  secondRotation: {x: 0, y: 0, z: 0.13052632, w: -0.9914448}
+  timeBetweenRotation: 1
+  equipmentImage: {fileID: 974576898}
+  backgroundImage: {fileID: 397988619}
 --- !u!1 &403378841
 GameObject:
   m_ObjectHideFlags: 0
@@ -1356,6 +1416,7 @@ GameObject:
   - component: {fileID: 421897437}
   - component: {fileID: 421897436}
   - component: {fileID: 421897435}
+  - component: {fileID: 421897438}
   m_Layer: 5
   m_Name: GrenadeLauncherChoice
   m_TagString: Untagged
@@ -1440,6 +1501,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 588230222}
+        m_TargetAssemblyTypeName: EquipmentChoiceHandler, Assembly-CSharp
+        m_MethodName: EquipmentSelected
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 421897438}
+          m_ObjectArgumentAssemblyTypeName: EquipmentChoice, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &421897436
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1478,6 +1551,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 421897433}
   m_CullTransparentMesh: 1
+--- !u!114 &421897438
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 421897433}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 930d0b555bbe2b24cb37ee00d1a92b1b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  defaultRotation: {x: 0, y: 0, z: 0.12186935, w: 0.99254614}
+  secondRotation: {x: 0, y: 0, z: 0.13052632, w: -0.9914448}
+  timeBetweenRotation: 1
+  equipmentImage: {fileID: 1896311159}
+  backgroundImage: {fileID: 421897436}
 --- !u!1 &458664803
 GameObject:
   m_ObjectHideFlags: 0
@@ -1770,6 +1860,7 @@ GameObject:
   - component: {fileID: 588230219}
   - component: {fileID: 588230221}
   - component: {fileID: 588230220}
+  - component: {fileID: 588230222}
   m_Layer: 5
   m_Name: WeaponPanel
   m_TagString: Untagged
@@ -1838,6 +1929,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 588230218}
   m_CullTransparentMesh: 1
+--- !u!114 &588230222
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 588230218}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9cc6e30b931a26f4aba7bcc22bc95fd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  equipmentChoices:
+  - {fileID: 1572514081}
+  - {fileID: 397988621}
+  - {fileID: 421897438}
+  - {fileID: 633391627}
 --- !u!1 &618791540
 GameObject:
   m_ObjectHideFlags: 0
@@ -2108,6 +2216,7 @@ GameObject:
   - component: {fileID: 633391626}
   - component: {fileID: 633391625}
   - component: {fileID: 633391624}
+  - component: {fileID: 633391627}
   m_Layer: 5
   m_Name: PistolAndKnifeChoice
   m_TagString: Untagged
@@ -2192,6 +2301,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 588230222}
+        m_TargetAssemblyTypeName: EquipmentChoiceHandler, Assembly-CSharp
+        m_MethodName: EquipmentSelected
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 633391627}
+          m_ObjectArgumentAssemblyTypeName: EquipmentChoice, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &633391625
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2230,6 +2351,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 633391622}
   m_CullTransparentMesh: 1
+--- !u!114 &633391627
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 633391622}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 930d0b555bbe2b24cb37ee00d1a92b1b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  defaultRotation: {x: 0, y: 0, z: 0.12186935, w: 0.99254614}
+  secondRotation: {x: 0, y: 0, z: 0.13052632, w: -0.9914448}
+  timeBetweenRotation: 1
+  equipmentImage: {fileID: 1776936393}
+  backgroundImage: {fileID: 633391625}
 --- !u!1 &682670111
 GameObject:
   m_ObjectHideFlags: 0
@@ -4077,6 +4215,7 @@ GameObject:
   - component: {fileID: 1378927725}
   - component: {fileID: 1378927727}
   - component: {fileID: 1378927726}
+  - component: {fileID: 1378927728}
   m_Layer: 5
   m_Name: GadgetPanel
   m_TagString: Untagged
@@ -4144,6 +4283,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1378927724}
   m_CullTransparentMesh: 1
+--- !u!114 &1378927728
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1378927724}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9cc6e30b931a26f4aba7bcc22bc95fd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  equipmentChoices:
+  - {fileID: 1388273145}
+  - {fileID: 103547889}
+  - {fileID: 2110881658}
 --- !u!1 &1388273140
 GameObject:
   m_ObjectHideFlags: 0
@@ -4156,6 +4311,7 @@ GameObject:
   - component: {fileID: 1388273144}
   - component: {fileID: 1388273143}
   - component: {fileID: 1388273142}
+  - component: {fileID: 1388273145}
   m_Layer: 5
   m_Name: GrenadeChoice
   m_TagString: Untagged
@@ -4241,6 +4397,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1378927728}
+        m_TargetAssemblyTypeName: EquipmentChoiceHandler, Assembly-CSharp
+        m_MethodName: EquipmentSelected
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 1388273145}
+          m_ObjectArgumentAssemblyTypeName: EquipmentChoice, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1388273143
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4279,6 +4447,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1388273140}
   m_CullTransparentMesh: 1
+--- !u!114 &1388273145
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1388273140}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 930d0b555bbe2b24cb37ee00d1a92b1b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  defaultRotation: {x: 0, y: 0, z: 0, w: 0}
+  secondRotation: {x: 0, y: 0, z: -0.104528464, w: 0.9945219}
+  timeBetweenRotation: 1
+  equipmentImage: {fileID: 1823315012}
+  backgroundImage: {fileID: 1388273143}
 --- !u!1 &1398299616
 GameObject:
   m_ObjectHideFlags: 0
@@ -4694,6 +4879,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 588230222}
+        m_TargetAssemblyTypeName: EquipmentChoiceHandler, Assembly-CSharp
+        m_MethodName: EquipmentSelected
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 1572514081}
+          m_ObjectArgumentAssemblyTypeName: EquipmentChoice, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1572514079
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4741,111 +4938,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 1572514076}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6da43522623d4704e979466dc7650b65, type: 3}
+  m_Script: {fileID: 11500000, guid: 930d0b555bbe2b24cb37ee00d1a92b1b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Feedbacks: []
-  InitializationMode: 2
-  AutoInitialization: 1
-  SafeMode: 3
-  Direction: 0
-  AutoChangeDirectionOnEnd: 0
-  AutoPlayOnStart: 0
-  AutoPlayOnEnable: 0
-  ForceTimescaleMode: 0
-  ForcedTimescaleMode: 1
-  DurationMultiplier: 1
-  TimescaleMultiplier: 1
-  RandomizeDuration: 0
-  RandomDurationMultiplier: {x: 0.5, y: 1.5}
-  DisplayFullDurationDetails: 0
-  PlayerTimescaleMode: 0
-  OnlyPlayIfWithinRange: 0
-  RangeCenter: {fileID: 0}
-  RangeDistance: 5
-  UseRangeFalloff: 0
-  RangeFalloff:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  RemapRangeFalloff: {x: 0, y: 1}
-  IgnoreRangeEvents: 0
-  CooldownDuration: 0
-  InitialDelay: 0
-  CanPlay: 1
-  CanPlayWhileAlreadyPlaying: 1
-  ChanceToPlay: 100
-  FeedbacksIntensity: 1
-  Events:
-    TriggerMMFeedbacksEvents: 0
-    TriggerUnityEvents: 1
-    OnPlay:
-      m_PersistentCalls:
-        m_Calls: []
-    OnPause:
-      m_PersistentCalls:
-        m_Calls: []
-    OnStop:
-      m_PersistentCalls:
-        m_Calls: []
-    OnResume:
-      m_PersistentCalls:
-        m_Calls: []
-    OnChangeDirection:
-      m_PersistentCalls:
-        m_Calls: []
-    OnComplete:
-      m_PersistentCalls:
-        m_Calls: []
-    OnRestoreInitialValues:
-      m_PersistentCalls:
-        m_Calls: []
-    OnSkipToTheEnd:
-      m_PersistentCalls:
-        m_Calls: []
-    OnInitializationComplete:
-      m_PersistentCalls:
-        m_Calls: []
-    OnEnable:
-      m_PersistentCalls:
-        m_Calls: []
-    OnDisable:
-      m_PersistentCalls:
-        m_Calls: []
-  DebugActive: 0
-  InScriptDrivenPause: 0
-  FeedbacksList: []
-  KeepPlayModeChanges: 0
-  PerformanceMode: 0
-  RestoreInitialValuesOnDisable: 0
-  StopFeedbacksOnDisable: 0
-  PlayCount: 0
-  MMF_ChannelMode: 0
-  MMF_Channel: 0
-  MMF_ChannelDefinition: {fileID: 0}
-  references:
-    version: 2
-    RefIds: []
+  defaultRotation: {x: 0, y: 0, z: 0.12186935, w: 0.99254614}
+  secondRotation: {x: 0, y: 0, z: 0.13052632, w: -0.9914448}
+  timeBetweenRotation: 1
+  equipmentImage: {fileID: 1661516790}
+  backgroundImage: {fileID: 1572514079}
 --- !u!1 &1577582207
 GameObject:
   m_ObjectHideFlags: 0
@@ -6809,6 +6909,7 @@ GameObject:
   - component: {fileID: 2110881657}
   - component: {fileID: 2110881656}
   - component: {fileID: 2110881655}
+  - component: {fileID: 2110881658}
   m_Layer: 5
   m_Name: MedkitChoice
   m_TagString: Untagged
@@ -6894,6 +6995,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1378927728}
+        m_TargetAssemblyTypeName: EquipmentChoiceHandler, Assembly-CSharp
+        m_MethodName: EquipmentSelected
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 2110881658}
+          m_ObjectArgumentAssemblyTypeName: EquipmentChoice, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &2110881656
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6932,6 +7045,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2110881653}
   m_CullTransparentMesh: 1
+--- !u!114 &2110881658
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2110881653}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 930d0b555bbe2b24cb37ee00d1a92b1b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  defaultRotation: {x: 0, y: 0, z: 0, w: 0}
+  secondRotation: {x: 0, y: 0, z: -0.104528464, w: 0.9945219}
+  timeBetweenRotation: 1
+  equipmentImage: {fileID: 751577971}
+  backgroundImage: {fileID: 2110881656}
 --- !u!1 &2122933706
 GameObject:
   m_ObjectHideFlags: 0
