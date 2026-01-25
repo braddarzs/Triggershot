@@ -1,8 +1,9 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class EquipmentChoice : MonoBehaviour
+public class EquipmentChoice : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     [Header("Rotation Values")]
     [SerializeField] Quaternion defaultRotation;
@@ -17,6 +18,17 @@ public class EquipmentChoice : MonoBehaviour
     public Coroutine rotationRoutine;
 
     private bool selected = false;
+
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        
+    }
+
 
     public void EquipmentSelected()
     {
