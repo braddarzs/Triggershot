@@ -1,11 +1,38 @@
+using MoreMountains.Feedbacks;
+using System.Collections;
 using UnityEngine;
 
 public class LevelSelect : MonoBehaviour
 {
-    public void LevelSelected(string level)
+    [SerializeField] WeaponSelect weaponSelect;
+    [SerializeField] GameObject fadeImageObject;
+    [SerializeField] MMF_Player fadeInFeedback;
+    [SerializeField] MMF_Player fadeOutFeedback;
+    [SerializeField] MMF_Player weaponSelectFeedback;
+
+
+    public void LevelSelected(string level, MMF_Player casePlayer)
     {
-        print("herewee");
-        Events.UIEvents.LevelSelected?.Invoke(level);
+        casePlayer.PlayFeedbacks();
+        StartCoroutine(WeaponSelectAnimation(level,casePlayer));
+
     }
+
+    private IEnumerator WeaponSelectAnimation(string level, MMF_Player casePlayer)
+    {
+        casePlayer.PlayFeedbacks();
+
+        fadeImageObject.SetActive(true);
+        yield return StartCoroutine(fadeInFeedback.PlayFeedbacksCoroutine(transform.position, 1f, false));
+
+        weaponSelectFeedback.PlayFeedbacks();
+
+        weaponSelect.Init(level);
+        yield return StartCoroutine(fadeOutFeedback.PlayFeedbacksCoroutine(transform.position, 1f, false));
+        fadeImageObject.SetActive(false);
+
+        gameObject.SetActive(false);
+    }
+
     
 }

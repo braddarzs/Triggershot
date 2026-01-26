@@ -13,15 +13,6 @@ public class WeaponSelect : MonoBehaviour
 
     [SerializeField] CollectablesHandler collectablesHandler;
     [SerializeField] MMF_Player[] onStartFeedback;
-    private void OnEnable()
-    {
-        Events.UIEvents.LevelSelected += Init;
-    }
-
-    private void OnDisable()
-    {
-        Events.UIEvents.LevelSelected -= Init;
-    }
 
     public void Init(string level)
     {
