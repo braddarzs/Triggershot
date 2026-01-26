@@ -27,7 +27,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 662341297933774591}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -127,25 +127,25 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: WeaponSelect, Assembly-CSharp
-        m_MethodName: OnGadgetSelect
-        m_Mode: 3
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 1
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: EquipmentChoiceHandler, Assembly-CSharp
         m_MethodName: EquipmentSelected
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 4277632872264923516}
           m_ObjectArgumentAssemblyTypeName: EquipmentChoice, Assembly-CSharp
-          m_IntArgument: 0
+          m_IntArgument: 1
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: WeaponSelect, Assembly-CSharp
+        m_MethodName: OnGadgetSelect
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 2
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -203,8 +203,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: -197.814, y: 30.081001}
-  m_SizeDelta: {x: 352.93, y: 69.5}
+  m_AnchoredPosition: {x: -159.45291, y: 37.7}
+  m_SizeDelta: {x: 318.9059, y: 69.5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8945037337020124390
 CanvasRenderer:
@@ -234,7 +234,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: grenade
+  m_text: 'Pull
+
+'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2d2a6e9a2a5dcfa4692ecfbdacf6c749, type: 2}
   m_sharedMaterial: {fileID: 6804270615018498651, guid: 2d2a6e9a2a5dcfa4692ecfbdacf6c749, type: 2}
@@ -337,10 +339,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 3811163287558017115}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -190.28992, y: -0.9000244}
-  m_SizeDelta: {x: -389.78, y: -19.565704}
+  m_AnchorMin: {x: 0, y: 0.5}
+  m_AnchorMax: {x: 1, y: 0.5}
+  m_AnchoredPosition: {x: -167.765, y: -0.9000244}
+  m_SizeDelta: {x: -335.53, y: 192.4343}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &10561191330060466
 CanvasRenderer:
@@ -414,8 +416,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: -197.81622, y: -52.63626}
-  m_SizeDelta: {x: 352.9355, y: 95.9345}
+  m_AnchoredPosition: {x: -159.45291, y: -46.10001}
+  m_SizeDelta: {x: 318.9059, y: 95.9345}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3843231165029900094
 CanvasRenderer:
@@ -445,7 +447,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '- deals area damage'
+  m_text: '- pULLS IN ENEMIES'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2d2a6e9a2a5dcfa4692ecfbdacf6c749, type: 2}
   m_sharedMaterial: {fileID: 6804270615018498651, guid: 2d2a6e9a2a5dcfa4692ecfbdacf6c749, type: 2}

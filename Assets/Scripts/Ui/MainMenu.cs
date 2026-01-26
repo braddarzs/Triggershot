@@ -1,26 +1,56 @@
+using MoreMountains.Feedbacks;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class MainMenu : MonoBehaviour
 {
-    public void Story()
+    [SerializeField] Image fadeImage;
+    [SerializeField] MMF_Player fadeFeedback;
+    [SerializeField] MenuTitle menuTitle;
+    bool isTransitioning;
+
+    private void Start()
     {
-        SceneManager.LoadScene("SelectScreen");
+        Init();
     }
 
-    public void Endless()
+    private void Init()
     {
-        SceneManager.LoadScene("Endless");
+        menuTitle.Init();
     }
 
-    public void Settings()
+    public void LoadScene(string sceneName)
     {
-        print("Settings");
-
+        if (isTransitioning) return;
+        StartCoroutine(LoadSceneRoutine(sceneName));
     }
 
-    public void Exit()
+    public void QuitGame()
     {
+        if (isTransitioning) return;
+        StartCoroutine(QuitRoutine());
+    }
+
+    IEnumerator LoadSceneRoutine(string sceneName)
+    {
+        isTransitioning = true;
+        yield return FadeOut();
+        SceneManager.LoadScene(sceneName);
+    }
+
+    IEnumerator QuitRoutine()
+    {
+        isTransitioning = true;
+        yield return FadeOut();
         Application.Quit();
+    }
+
+    IEnumerator FadeOut()
+    {
+        fadeImage.gameObject.SetActive(true);
+        fadeFeedback.PlayFeedbacks();
+        yield return StartCoroutine(fadeFeedback.PlayFeedbacksCoroutine(transform.position,1f,false));
     }
 }
