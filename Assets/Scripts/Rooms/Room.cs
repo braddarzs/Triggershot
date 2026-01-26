@@ -11,6 +11,8 @@ public class Room : MonoBehaviour
     private bool roomTriggered = false;
     private bool enemysSpawned = false;
     private bool roomComplete = false;
+
+    public bool triggerReward = true;
     [SerializeField] string upgradeType;
     [SerializeField] VolumeProfile visualEffect;
     [SerializeField] int visualEffectPriority;
@@ -66,6 +68,16 @@ public class Room : MonoBehaviour
         roomTriggered = true;
     }
 
+    public void WipeRoom()
+    {
+        triggerReward = false;
+        foreach(Transform child in mainEnemiesParent)
+        {
+            Destroy(child.gameObject);
+        }
+        TriggerRoom();
+    }
+
     public void SpawnEnemies()
     {
         if(enemysSpawned) return;
@@ -98,9 +110,12 @@ public class Room : MonoBehaviour
         {
             door.GetComponent<DoorHandler>().OpenDoor();
         }
+        if(triggerReward)
+        {
+            Events.UpgradeEvents.TriggerUpgrade?.Invoke(upgradeType);
+            Events.GameEvents.AddVolume?.Invoke(visualEffect, visualEffectPriority);
+        }
 
-        Events.UpgradeEvents.TriggerUpgrade?.Invoke(upgradeType);
-        Events.GameEvents.AddVolume?.Invoke(visualEffect, visualEffectPriority);
         if (finalRoom)
         {
             safe.GetComponent<EndSafe>().canTrigger = true;

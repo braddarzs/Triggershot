@@ -1,3 +1,4 @@
+using MoreMountains.Feedbacks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -9,25 +10,33 @@ public class WeaponSelect : MonoBehaviour
     [SerializeField] GameObject bg;
     [SerializeField] GameObject main;
     [SerializeField] TMP_Text bestTimeCount;
+
+    [SerializeField] CollectablesHandler collectablesHandler;
+    [SerializeField] MMF_Player[] onStartFeedback;
     private void OnEnable()
     {
-        Events.UIEvents.LevelSelected += OnLevelSelect;
+        Events.UIEvents.LevelSelected += Init;
     }
 
     private void OnDisable()
     {
-        Events.UIEvents.LevelSelected -= OnLevelSelect;
+        Events.UIEvents.LevelSelected -= Init;
     }
 
-    private void OnLevelSelect(string level)
+    public void Init(string level)
     {
-        print("here");
         bg.SetActive(true);
         main.SetActive(true);
 
-        bestTimeCount.text = CalculateTime(ES3.Load("C1_BestTime",0f));
+        bestTimeCount.text = CalculateTime(ES3.Load("C1_BestTime", 0f));
 
         levelToLoad = level;
+
+        collectablesHandler.Init();
+        foreach (MMF_Player feedbacks in onStartFeedback)
+        {
+            feedbacks.PlayFeedbacks();
+        }
     }
 
     private string CalculateTime(float time)

@@ -23,14 +23,14 @@ public class EquipmentHandler : MonoBehaviour
     {
         gunEquip.action.performed += OnGunEquip;
         gadgetEquip.action.performed += OnGadgetEquip;
-        knifeEquip.action.performed += OnKnifeEquip;
+        //knifeEquip.action.performed += OnKnifeEquip;
     }
 
     private void OnDisable()
     {
         gunEquip.action.performed -= OnGunEquip;
         gadgetEquip.action.performed -= OnGadgetEquip;
-        knifeEquip.action.performed -= OnKnifeEquip;
+        //knifeEquip.action.performed -= OnKnifeEquip;
     }
 
     private void Start()

@@ -1,3 +1,4 @@
+using DG.Tweening;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -10,6 +11,13 @@ public class EquipmentChoice : MonoBehaviour, IPointerEnterHandler, IPointerExit
     [SerializeField] Quaternion secondRotation;
     [SerializeField] float timeBetweenRotation;
 
+    [Header("Hover Values")]
+    [SerializeField] float hoverScale = 1.1f;
+    [SerializeField] float hoverDuration = 0.15f;
+    Vector3 defaultHoverScale;
+    Tween hoverTween;
+
+
     [Header("References")]
     [SerializeField] Transform equipmentImage;
     [SerializeField] Image backgroundImage;
@@ -19,14 +27,22 @@ public class EquipmentChoice : MonoBehaviour, IPointerEnterHandler, IPointerExit
 
     private bool selected = false;
 
+    private void Start()
+    {
+        defaultHoverScale = transform.localScale;
+    }
+
     public void OnPointerEnter(PointerEventData eventData)
     {
-        
+        if (selected) return;
+        hoverTween?.Kill();
+        hoverTween = transform.DOScale(defaultHoverScale * hoverScale, hoverDuration).SetEase(Ease.OutBack).SetUpdate(true);
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
-        
+        hoverTween?.Kill();
+        hoverTween = transform.DOScale(defaultHoverScale, hoverDuration).SetEase(Ease.OutQuad).SetUpdate(true);
     }
 
 
@@ -35,6 +51,8 @@ public class EquipmentChoice : MonoBehaviour, IPointerEnterHandler, IPointerExit
         selected = true;
         backgroundImage.color = new Color(backgroundImage.color.r,backgroundImage.color.g,backgroundImage.color.b,1f);
         rotationRoutine = StartCoroutine(RotationRoutine());
+
+        OnPointerExit(null);
     }
 
     public void EquipmentUnselected()

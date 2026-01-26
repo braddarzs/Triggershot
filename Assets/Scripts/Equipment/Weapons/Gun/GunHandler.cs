@@ -29,21 +29,14 @@ public class GunHandler : MonoBehaviour
     public MMF_Player shootFeedback;
     public MMF_Player reloadFeedback;
 
-    [HideInInspector]
+    [Header("Gun Stats")]
     public int damage;
-    [HideInInspector]
     public int bulletsPerShot;
-    [HideInInspector]
     public Vector2 spread;
-    [HideInInspector]
     public int magazineSize;
-    [HideInInspector]
     public float reloadTime;
-    [HideInInspector]
     public float shotCooldown;
-    [HideInInspector]
     public bool automatic;
-    [HideInInspector]
 
     private Coroutine autoFireRoutine;
 

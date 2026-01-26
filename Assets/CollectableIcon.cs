@@ -1,3 +1,4 @@
+using MoreMountains.Feedbacks;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,15 +8,24 @@ public class CollectableIcon : MonoBehaviour
     [SerializeField] Sprite collectedCollectableSprite;
     [SerializeField] string collectibeID;
 
+    [SerializeField] MMF_Player collectedFeedback;
+    [SerializeField] MMF_Player nonCollectedFeedback;
     private Image image;
 
-    private void Start()
-    {   
+
+    public void CollectableReveal()
+    {
+
         image = GetComponent<Image>();
 
-        if(ES3.Load<bool>(collectibeID,false))
+        if (ES3.Load<bool>(collectibeID, false))
         {
-            image.sprite = collectedCollectableSprite;       
+            collectedFeedback.PlayFeedbacks();
+            image.sprite = collectedCollectableSprite;
+        }
+        else
+        {
+            nonCollectedFeedback.PlayFeedbacks();
         }
     }
 
