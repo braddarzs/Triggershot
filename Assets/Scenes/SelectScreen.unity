@@ -1676,6 +1676,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 2061752105}
   - {fileID: 130242997}
   - {fileID: 1967681514}
   - {fileID: 1060048515}
@@ -2023,7 +2024,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 307136449}
-  - {fileID: 2061752105}
   m_Father: {fileID: 682670115}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -3437,7 +3437,7 @@ MonoBehaviour:
         Space: 2
         RandomizeRemap: 0
         MovementMode: 0
-        AnimatePositionDuration: 0.4
+        AnimatePositionDuration: 1
         AnimatePositionSpeed: 1
         AnimatePositionTween:
           MMTweenDefinitionType: 1
@@ -3626,9 +3626,9 @@ MonoBehaviour:
           EnumConditions: 0000000000000000000000000000000000000000000000000000000000000000
         AllowAdditivePlays: 0
         RelativePosition: 1
-        DeterminePositionsOnPlay: 1
+        DeterminePositionsOnPlay: 0
         InitialPosition: {x: 0, y: 150, z: 0}
-        DestinationPosition: {x: 1, y: 500, z: 1}
+        DestinationPosition: {x: 1, y: 700, z: 1}
         InitialPositionTransform: {fileID: 0}
         DestinationPositionTransform: {fileID: 0}
         AnimatePositionCurveX:
@@ -8427,11 +8427,11 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 458664804}
+  m_Father: {fileID: 307136449}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 3, y: -153.5}
+  m_AnchoredPosition: {x: 22.00002, y: 314.58887}
   m_SizeDelta: {x: 1236.2, y: 163.5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2061752106
@@ -8763,7 +8763,7 @@ MonoBehaviour:
         Space: 2
         RandomizeRemap: 0
         MovementMode: 0
-        AnimatePositionDuration: 0.2
+        AnimatePositionDuration: 1
         AnimatePositionSpeed: 1
         AnimatePositionTween:
           MMTweenDefinitionType: 1
