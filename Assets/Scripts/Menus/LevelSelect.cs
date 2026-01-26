@@ -4,12 +4,26 @@ using UnityEngine;
 
 public class LevelSelect : MonoBehaviour
 {
+    [Header("References")]
     [SerializeField] WeaponSelect weaponSelect;
     [SerializeField] GameObject fadeImageObject;
+
+
+    [Header("To Initialize")]
+
+    [SerializeField] MenuTitle menuTitle;
+
+
+    [Header("Feedbacks")]
+
     [SerializeField] MMF_Player fadeInFeedback;
     [SerializeField] MMF_Player fadeOutFeedback;
     [SerializeField] MMF_Player weaponSelectFeedback;
 
+    private void Start()
+    {
+        menuTitle.Init();
+    }
 
     public void LevelSelected(string level, MMF_Player casePlayer)
     {

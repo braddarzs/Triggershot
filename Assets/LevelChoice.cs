@@ -10,13 +10,11 @@ public class LevelChoice : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     [SerializeField] LevelSelect levelSelect;
     public void OnPointerEnter(PointerEventData eventData)
     {
-        hoverExitFeedback.StopFeedbacks();
         hoverEnterFeedback.PlayFeedbacks();
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
-        hoverEnterFeedback.StopFeedbacks();
         hoverExitFeedback.PlayFeedbacks();
     }
 

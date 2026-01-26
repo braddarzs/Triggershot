@@ -1,4 +1,5 @@
 using MoreMountains.Feedbacks;
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -7,12 +8,22 @@ using UnityEngine.SceneManagement;
 public class WeaponSelect : MonoBehaviour
 {
     private string levelToLoad = string.Empty;
+
+    [Header("References")]
+
     [SerializeField] GameObject bg;
     [SerializeField] GameObject main;
     [SerializeField] TMP_Text bestTimeCount;
-
+    [SerializeField] GameObject startButton;
     [SerializeField] CollectablesHandler collectablesHandler;
+    [SerializeField] GameObject fadeImageObject;
+
+    [Header("Feedbacks")]
     [SerializeField] MMF_Player[] onStartFeedback;
+    [SerializeField] MMF_Player fadeInFeedback;
+
+    private bool weaponSelected = false;
+    private bool gadgetSelected = false;
 
     public void Init(string level)
     {
@@ -44,15 +55,35 @@ public class WeaponSelect : MonoBehaviour
 
     public void OnWeaponSelect(int weaponID)
     {
+        weaponSelected = true;
         ES3.Save("WeaponID",weaponID);
+        CheckIfCanStart();
     }
     public void OnGadgetSelect(int gadgetID)
     {
+        gadgetSelected = true;
         ES3.Save("GadgetID", gadgetID);
+        CheckIfCanStart();
+    }
+
+    private void CheckIfCanStart()
+    {
+        if(gadgetSelected && weaponSelected && !startButton.activeSelf)
+        {
+            startButton.SetActive(true);
+        }
     }
 
     public void StartGame()
     {
+        StartCoroutine(StartGameRoutine());
+    }
+
+    private IEnumerator StartGameRoutine()
+    {
+        fadeImageObject.SetActive(true);
+        fadeInFeedback.PlayFeedbacks();
+        yield return StartCoroutine(fadeInFeedback.PlayFeedbacksCoroutine(transform.position, 1f, false));
         SceneManager.LoadScene(levelToLoad);
     }
 }

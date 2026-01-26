@@ -1,4 +1,5 @@
 using DG.Tweening;
+using MoreMountains.Feedbacks;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -21,6 +22,7 @@ public class EquipmentChoice : MonoBehaviour, IPointerEnterHandler, IPointerExit
     [Header("References")]
     [SerializeField] Transform equipmentImage;
     [SerializeField] Image backgroundImage;
+    [SerializeField] MMF_Player hoverEnterFeedback;
 
     [HideInInspector]
     public Coroutine rotationRoutine;
@@ -35,6 +37,7 @@ public class EquipmentChoice : MonoBehaviour, IPointerEnterHandler, IPointerExit
     public void OnPointerEnter(PointerEventData eventData)
     {
         if (selected) return;
+        hoverEnterFeedback.PlayFeedbacks();
         hoverTween?.Kill();
         hoverTween = transform.DOScale(defaultHoverScale * hoverScale, hoverDuration).SetEase(Ease.OutBack).SetUpdate(true);
     }
