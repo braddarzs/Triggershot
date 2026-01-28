@@ -7,6 +7,8 @@ public class PauseMenu : Menu
     public InputActionReference EscapeAction;
     [SerializeField] GameObject settingsMenu;
 
+    [SerializeField] MenuTitle pauseTitle;
+
     private void OnEnable()
     {
         EscapeAction.action.performed += OpenMenu;
@@ -20,6 +22,8 @@ public class PauseMenu : Menu
     public override void OnOpen()
     {
         Time.timeScale = 0f;
+
+        pauseTitle.Init();
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;

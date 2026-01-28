@@ -10,6 +10,7 @@ public class MenuTitle : MonoBehaviour
     [SerializeField] float maxShakeCooldown;
     public void Init()
     {
+        StopAllCoroutines();
         StartCoroutine(ShakeRoutine());
     }
 
@@ -17,7 +18,7 @@ public class MenuTitle : MonoBehaviour
     {
         while(true)
         {
-            yield return new WaitForSeconds(Random.Range(minShakeCooldown,maxShakeCooldown));
+            yield return new WaitForSecondsRealtime(Random.Range(minShakeCooldown,maxShakeCooldown));
             shakeFeedback.PlayFeedbacks();
             yield return StartCoroutine(shakeFeedback.PlayFeedbacksCoroutine(transform.position, 1f, false));
 
