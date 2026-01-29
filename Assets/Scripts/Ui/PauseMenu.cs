@@ -5,18 +5,18 @@ using UnityEngine.SceneManagement;
 public class PauseMenu : Menu
 {
     public InputActionReference EscapeAction;
-    [SerializeField] GameObject settingsMenu;
+    [SerializeField] Menu settingsMenu;
 
     [SerializeField] MenuTitle pauseTitle;
 
     private void OnEnable()
     {
-        EscapeAction.action.performed += OpenMenu;
+        EscapeAction.action.performed += OpenMenuCtx;
     }
 
     private void OnDisable()
     {
-        EscapeAction.action.performed -= OpenMenu;
+        EscapeAction.action.performed -= OpenMenuCtx;
     }
 
     public override void OnOpen()
@@ -51,8 +51,8 @@ public class PauseMenu : Menu
 
     public void Settings()
     {
-        settingsMenu.SetActive(true);
-        gameObject.SetActive(false);
+        OpenMenu();
+        settingsMenu.OpenMenu();
     }
 
     public void ExitToMenu()

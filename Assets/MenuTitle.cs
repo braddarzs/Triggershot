@@ -20,7 +20,7 @@ public class MenuTitle : MonoBehaviour
         {
             yield return new WaitForSecondsRealtime(Random.Range(minShakeCooldown,maxShakeCooldown));
             shakeFeedback.PlayFeedbacks();
-            yield return StartCoroutine(shakeFeedback.PlayFeedbacksCoroutine(transform.position, 1f, false));
+            //yield return StartCoroutine(shakeFeedback.PlayFeedbacksCoroutine(transform.position, 1f, false));
 
         }
     }

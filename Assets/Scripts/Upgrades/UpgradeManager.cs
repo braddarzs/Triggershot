@@ -8,17 +8,14 @@ using MoreMountains.Feedbacks;
 public class UpgradeManager : MonoBehaviour
 {
     [SerializeField] Transform briefcaseSpawnpoint;
-    [SerializeField] GameObject playerUI;
     [SerializeField] GameObject briefcasePrefab;
-    [SerializeField] GameObject upgradesPanelPrefab;
-    [SerializeField] GameObject upgradePrefab;
     [SerializeField] SO_UpgradesData[] allWeaponUpgradesData;
     [SerializeField] SO_UpgradesData currentWeaponUpgradesData;
     [SerializeField] SO_UpgradesData currentPlayerUpgradesData;
     [SerializeField] SO_UpgradesData currentUpgradesData;
     [SerializeField] MMF_Player upgradeFeedback;
 
-    private GameObject currentUpgradesPanel = null;
+    public UpgradeScreen upgradeScreen;
     public List<SO_UpgradeData> currentUpgrades = new List<SO_UpgradeData>();
 
     private void OnEnable()
@@ -74,46 +71,10 @@ public class UpgradeManager : MonoBehaviour
         else if (type == "Player") currentUpgradesData = currentPlayerUpgradesData;
         else currentUpgradesData = currentWeaponUpgradesData;
 
-        currentUpgradesPanel = Instantiate(upgradesPanelPrefab, playerUI.transform);
-        SetupUpgradePanel(currentUpgradesPanel);
-        Time.timeScale = 0f;
+
+        upgradeScreen.OpenMenu();
         SO_UpgradeData[] upgrades = GenerateUpgrades();
-        AnimateUpgradePanel(currentUpgradesPanel, upgrades);
-        ShowCursorAndPause();
-    }
-
-    private void SetupUpgradePanel(GameObject upgradesPanel)
-    {
-        CanvasGroup cg = upgradesPanel.GetComponent<CanvasGroup>();
-        if (cg == null) cg = upgradesPanel.AddComponent<CanvasGroup>();
-        cg.alpha = 0f;
-        upgradesPanel.transform.localScale = Vector3.one * 0.8f;
-    }
-
-    private void AnimateUpgradePanel(GameObject upgradesPanel, SO_UpgradeData[] upgrades)
-    {
-        CanvasGroup cg = upgradesPanel.GetComponent<CanvasGroup>();
-        Sequence seq = DOTween.Sequence().SetUpdate(true);
-        seq.Append(cg.DOFade(1f, 0.3f));
-        seq.Join(upgradesPanel.transform.DOScale(1f, 0.3f).SetEase(Ease.OutBack));
-
-        foreach (SO_UpgradeData data in upgrades)
-        {
-            if (data == null) continue;
-            GameObject upgradeItem = Instantiate(upgradePrefab, upgradesPanel.transform);
-            upgradeItem.transform.localScale = Vector3.zero;
-            upgradeItem.GetComponent<UpgradePanel>().SetupPanel(data);
-            seq.Append(upgradeItem.transform.DOScale(1f, 0.2f).SetEase(Ease.OutBack));
-        }
-        seq.Play();
-    }
-
-    private void ShowCursorAndPause()
-    {
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
-        Events.GameEvents.GamePaused?.Invoke();
-        Events.SoundEvents.AdjustMusic?.Invoke(null, 0.85f);
+        upgradeScreen.SetupUpgrades(upgrades);
     }
 
     private SO_UpgradeData[] GenerateUpgrades()
@@ -197,28 +158,9 @@ public class UpgradeManager : MonoBehaviour
     {
         currentUpgrades.Add(upgrade);
         upgrade.ApplyUpgrade();
-        CloseUpgradesPanel();
+        upgradeScreen.OpenMenu();
 
         upgradeFeedback.PlayFeedbacks();
-
-        ResumeGame();
-    }
-
-    private void CloseUpgradesPanel()
-    {
-        Destroy(currentUpgradesPanel);
-        currentUpgradesPanel = null;
-    }
-
-
-
-    private void ResumeGame()
-    {
-        Time.timeScale = 1f;
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
-        Events.GameEvents.GameResumed?.Invoke();
-        Events.SoundEvents.AdjustMusic?.Invoke(null, 1f);
     }
 
 }

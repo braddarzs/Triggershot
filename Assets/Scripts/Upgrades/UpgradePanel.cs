@@ -6,9 +6,8 @@ using UnityEngine.UI;
 public class UpgradePanel : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     public SO_UpgradeData upgrade;
-    [SerializeField] TMP_Text upgradeName;
     [SerializeField] TMP_Text upgradeDescription;
-    [SerializeField] TMP_Text upgradeRarity;
+    //[SerializeField] TMP_Text upgradeRarity;
     [SerializeField] Image upgradeImage;
     [SerializeField] Image bg;
 
@@ -29,11 +28,10 @@ public class UpgradePanel : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
 
     public void SetupPanel(SO_UpgradeData upgradeData)
     {
-        upgradeName.text = upgradeData.upgradeName;
         upgradeDescription.text = upgradeData.upgradeDescription;
         upgradeImage.sprite = upgradeData.upgradeImage;
-        upgradeRarity.text = upgradeData.upgradeRarity.ToString();
-        upgradeRarity.color = GetRarityColour(upgradeData);
+        //upgradeRarity.text = upgradeData.upgradeRarity.ToString();
+        //upgradeRarity.color = GetRarityColour(upgradeData);
         upgrade = upgradeData;
     }
 

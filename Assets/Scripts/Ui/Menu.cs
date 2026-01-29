@@ -7,7 +7,13 @@ public class Menu : MonoBehaviour
     public bool menuOpen = false;
     public GameObject mainCanvas;
 
-    public virtual void OpenMenu(InputAction.CallbackContext ctx)
+
+    public virtual void OpenMenuCtx(InputAction.CallbackContext ctx)
+    {
+        OpenMenu();
+    }
+
+    public virtual void OpenMenu()
     {
         if (Events.UIEvents.ActivateMenu?.Invoke(mainCanvas) == true && !menuOpen)
         {

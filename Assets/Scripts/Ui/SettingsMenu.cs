@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-public class SettingsMenu : MonoBehaviour
+public class SettingsMenu : Menu
 {
     public InputActionReference EscapeAction;
     [SerializeField] Look playerLook;
@@ -26,6 +26,27 @@ public class SettingsMenu : MonoBehaviour
         EscapeAction.action.performed -= ExitButton;
     }
 
+    public override void OnOpen()
+    {
+        Time.timeScale = 0f;
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        Events.GameEvents.GamePaused?.Invoke();
+    }
+
+    public override void OnClose()
+    {
+        Time.timeScale = 1f;
+
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+
+        Events.GameEvents.GameResumed?.Invoke();
+    }
+
+
     private void Start()
     {
         sensitivitySlider.value = .5f;
@@ -38,12 +59,13 @@ public class SettingsMenu : MonoBehaviour
 
     public void ExitButton(InputAction.CallbackContext ctx)
     {
-        Exit();
+        if (!menuOpen) return;
+        OpenMenu();
     }
 
     public void Exit()
     {
-        pauseMenu.gameObject.SetActive(true);
-        gameObject.SetActive(false);
+        OpenMenu();
+        pauseMenu.OpenMenu();
     }
 }
