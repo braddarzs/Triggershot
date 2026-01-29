@@ -71,10 +71,9 @@ public class UpgradeManager : MonoBehaviour
         else if (type == "Player") currentUpgradesData = currentPlayerUpgradesData;
         else currentUpgradesData = currentWeaponUpgradesData;
 
-
-        upgradeScreen.OpenMenu();
         SO_UpgradeData[] upgrades = GenerateUpgrades();
-        upgradeScreen.SetupUpgrades(upgrades);
+
+        upgradeScreen.SetupUpgrades(upgrades,currentUpgrades.Count);
     }
 
     private SO_UpgradeData[] GenerateUpgrades()
@@ -158,7 +157,6 @@ public class UpgradeManager : MonoBehaviour
     {
         currentUpgrades.Add(upgrade);
         upgrade.ApplyUpgrade();
-        upgradeScreen.OpenMenu();
 
         upgradeFeedback.PlayFeedbacks();
     }

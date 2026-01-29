@@ -1,9 +1,33 @@
+using MoreMountains.Feedbacks;
+using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class UpgradeScreen : Menu
 {
 
     [SerializeField] UpgradePanel[] upgradeChoicesPanel;
+    [SerializeField] Image brainImage;
+
+    [SerializeField] Sprite[] brainDegredationSprites;
+
+    [Header("Feedbacks")]
+    [SerializeField] MMF_Player brainFeedback;
+    [SerializeField] MMF_Player screenOpenFeedback;
+    [SerializeField] MMF_Player screenCloseFeedback;
+
+
+    private int brainSpriteIndex = 0;
+
+    private void OnEnable()
+    {
+        Events.UpgradeEvents.UpgradeChosen += UpgradeSelected;
+    }
+
+    private void OnDisable()
+    {
+        Events.UpgradeEvents.UpgradeChosen -= UpgradeSelected;
+    }
 
     public override void OnOpen()
     {
@@ -21,13 +45,53 @@ public class UpgradeScreen : Menu
         Events.GameEvents.GameResumed?.Invoke();
     }
 
-    public void SetupUpgrades(SO_UpgradeData[] upgrades)
+    private IEnumerator ScreenOpenRoutine(SO_UpgradeData[] upgrades, int upgradesTaken)
     {
-        for(int i = 0; i < upgradeChoicesPanel.Length; i++)
+        OpenMenu();
+        int upgradesTakenClamp = Mathf.Clamp(upgradesTaken, 0, 4);
+        brainSpriteIndex = upgradesTakenClamp;
+        brainImage.sprite = brainDegredationSprites[brainSpriteIndex];
+
+        for (int i = 0; i < upgradeChoicesPanel.Length; i++)
         {
+            upgradeChoicesPanel[i].gameObject.transform.Find("Panel").localScale = Vector3.zero;
+        }
+
+        screenOpenFeedback.PlayFeedbacks();
+
+        for (int i = 0; i < upgradeChoicesPanel.Length; i++)
+        {
+            yield return new WaitForSecondsRealtime(.5f);
             upgradeChoicesPanel[i].SetupPanel(upgrades[i]);
         }
     }
 
+    public void SetupUpgrades(SO_UpgradeData[] upgrades,int upgradesTaken)
+    {
+        StartCoroutine(ScreenOpenRoutine(upgrades,upgradesTaken));
+
+    }
+
+    private IEnumerator UpdateScreenExitRoutine()
+    {
+        MMF_ImageSprite imageSprite = brainFeedback.GetFeedbackOfType<MMF_ImageSprite>();
+        int brainDegredationSpriteIndexClamp = Mathf.Clamp(brainSpriteIndex + 1, 0, 4);
+        imageSprite.NewSprite = brainDegredationSprites[brainDegredationSpriteIndexClamp];
+
+        brainFeedback.PlayFeedbacks();
+        yield return new WaitForSecondsRealtime(.75f);
+
+        screenCloseFeedback.PlayFeedbacks();
+        yield return new WaitForSecondsRealtime(1f);
+
+        OpenMenu();
+
+    }
+
+    public void UpgradeSelected(SO_UpgradeData upgrade)
+    {
+        StartCoroutine(UpdateScreenExitRoutine());
+
+    }
 
 }

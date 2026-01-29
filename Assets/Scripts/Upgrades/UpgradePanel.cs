@@ -1,3 +1,5 @@
+using MoreMountains.Feedbacks;
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -10,6 +12,15 @@ public class UpgradePanel : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
     //[SerializeField] TMP_Text upgradeRarity;
     [SerializeField] Image upgradeImage;
     [SerializeField] Image bg;
+
+    [Header("Feedbacks")]
+
+    [SerializeField] MMF_Player hoverEnterFeedback;
+    [SerializeField] MMF_Player hoverExitFeedback;
+    [SerializeField] MMF_Player selectedFeedback;
+    [SerializeField] MMF_Player commonFeedback;
+    [SerializeField] MMF_Player rareFeedback;
+    [SerializeField] MMF_Player legendaryFeedback;
 
     private Color GetRarityColour(SO_UpgradeData upgradeData)
     {
@@ -25,6 +36,19 @@ public class UpgradePanel : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
         }
     }
 
+    private MMF_Player GetRarityAnimation(SO_UpgradeData upgradeData)
+    {
+        switch (upgradeData.upgradeRarity)
+        {
+            case Rarity.Common: return commonFeedback;
+
+            case Rarity.Rare: return rareFeedback;
+
+            case Rarity.Legendary: return legendaryFeedback;
+
+            default: return commonFeedback;
+        }
+    }
 
     public void SetupPanel(SO_UpgradeData upgradeData)
     {
@@ -32,20 +56,22 @@ public class UpgradePanel : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
         upgradeImage.sprite = upgradeData.upgradeImage;
         //upgradeRarity.text = upgradeData.upgradeRarity.ToString();
         //upgradeRarity.color = GetRarityColour(upgradeData);
+        MMF_Player rarityFeedback = GetRarityAnimation(upgradeData);
+        rareFeedback.PlayFeedbacks();
+
         upgrade = upgradeData;
     }
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        Debug.Log("Mouse entered!");
-        gameObject.transform.localScale = new Vector3(1.1f,1.1f,1.1f);
+        hoverEnterFeedback.PlayFeedbacks();
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
-        Debug.Log("Mouse exited!");
-        gameObject.transform.localScale = gameObject.transform.localScale = Vector3.one;
+        hoverExitFeedback.PlayFeedbacks();
     }
+
 
     public void UpgradeSelected()
     {
