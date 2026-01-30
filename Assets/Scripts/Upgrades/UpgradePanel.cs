@@ -11,6 +11,8 @@ public class UpgradePanel : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
     [SerializeField] TMP_Text upgradeDescription;
     //[SerializeField] TMP_Text upgradeRarity;
     [SerializeField] Image upgradeImage;
+    [SerializeField] Image upgradeBackgroundImage;
+    [SerializeField] UpgradeBackgroundIcon upgradeBackgroundIcon;
     [SerializeField] Image bg;
 
     [Header("Feedbacks")]
@@ -54,10 +56,9 @@ public class UpgradePanel : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
     {
         upgradeDescription.text = upgradeData.upgradeDescription;
         upgradeImage.sprite = upgradeData.upgradeImage;
-        //upgradeRarity.text = upgradeData.upgradeRarity.ToString();
-        //upgradeRarity.color = GetRarityColour(upgradeData);
+        upgradeBackgroundIcon.Init(upgradeData);
         MMF_Player rarityFeedback = GetRarityAnimation(upgradeData);
-        rareFeedback.PlayFeedbacks();
+        rarityFeedback.PlayFeedbacks();
 
         upgrade = upgradeData;
     }
