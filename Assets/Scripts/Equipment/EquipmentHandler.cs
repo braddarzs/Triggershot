@@ -83,8 +83,10 @@ public class EquipmentHandler : MonoBehaviour
                 currentGadget.state = Gadget.GadgetState.Holstered;
             }
 
-
-            currentEquipped.gameObject.transform.position = holster.transform.position;
+            
+            
+            currentEquipped.transform.parent = holster.transform;
+            currentEquipped.transform.localPosition = holster.transform.localPosition;
         }
         //animation in future
     }
@@ -100,7 +102,7 @@ public class EquipmentHandler : MonoBehaviour
             currentGadget.state = Gadget.GadgetState.Idle;
         }
 
-        equipmentToEquip.gameObject.transform.position = anchor.transform.position;
+        equipmentToEquip.gameObject.transform.parent = anchor.transform;
         currentEquipped = equipmentToEquip;
         //animation in future
     }

@@ -24,6 +24,8 @@ public class UpgradePanel : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
     [SerializeField] MMF_Player rareFeedback;
     [SerializeField] MMF_Player legendaryFeedback;
 
+    public bool canHover = false;
+
     private Color GetRarityColour(SO_UpgradeData upgradeData)
     {
         switch (upgradeData.upgradeRarity)
@@ -65,11 +67,14 @@ public class UpgradePanel : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
 
     public void OnPointerEnter(PointerEventData eventData)
     {
+        if (!canHover) return;
         hoverEnterFeedback.PlayFeedbacks();
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
+        if (!canHover) return;
+
         hoverExitFeedback.PlayFeedbacks();
     }
 

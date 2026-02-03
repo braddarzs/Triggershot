@@ -1,5 +1,7 @@
 using MoreMountains.Feedbacks;
 using System.Collections;
+using System.Drawing;
+using Unity.AppUI.UI;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -64,6 +66,12 @@ public class UpgradeScreen : Menu
             yield return new WaitForSecondsRealtime(.5f);
             upgradeChoicesPanel[i].SetupPanel(upgrades[i]);
         }
+
+        yield return new WaitForSecondsRealtime(.5f);
+        for (int i = 0; i < upgradeChoicesPanel.Length; i++)
+        {
+            upgradeChoicesPanel[i].canHover = true;
+        }
     }
 
     public void SetupUpgrades(SO_UpgradeData[] upgrades,int upgradesTaken)
@@ -82,7 +90,7 @@ public class UpgradeScreen : Menu
         yield return new WaitForSecondsRealtime(.75f);
 
         screenCloseFeedback.PlayFeedbacks();
-        yield return new WaitForSecondsRealtime(1f);
+        yield return new WaitForSecondsRealtime(.5f);
 
         OpenMenu();
 
