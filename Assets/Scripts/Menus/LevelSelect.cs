@@ -1,12 +1,16 @@
 using MoreMountains.Feedbacks;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Playables;
+using UnityEngine.Video;
 
 public class LevelSelect : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] WeaponSelect weaponSelect;
     [SerializeField] GameObject fadeImageObject;
+
+    [SerializeField] IntroVideo introVideo;
 
 
     [Header("To Initialize")]
@@ -22,7 +26,10 @@ public class LevelSelect : MonoBehaviour
 
     private void Start()
     {
+        introVideo.PlayVideo();
+
         menuTitle.Init();
+
     }
 
     public void LevelSelected(string level, MMF_Player casePlayer)
@@ -34,6 +41,7 @@ public class LevelSelect : MonoBehaviour
 
     private IEnumerator WeaponSelectAnimation(string level, MMF_Player casePlayer)
     {
+
         casePlayer.PlayFeedbacks();
 
         fadeImageObject.SetActive(true);
