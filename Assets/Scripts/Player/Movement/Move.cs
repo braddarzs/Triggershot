@@ -7,6 +7,7 @@ public class Move : MonoBehaviour
     public float moveSpeed = 6f;
     //public float sprintMultiplier = 1.7f;
     public float acceleration = 20f;
+    public float deceleration = 6f;
 
     public InputActionReference moveAction;
    // public InputActionReference sprintAction;
@@ -56,18 +57,21 @@ public class Move : MonoBehaviour
     private void FixedUpdate()
     {
         if (playerController.currentState == PlayerController.PlayerState.Sliding) return;
-        Vector3 forward = transform.forward;
-        Vector3 right = transform.right;
 
-        Vector3 inputDir = (forward * moveInput.y + right * moveInput.x).normalized;
-        float speed = moveSpeed; // * (isSprinting ? sprintMultiplier : 1f);
+        Vector3 forwardDirection = transform.forward;
+        Vector3 rightDirection = transform.right;
+        Vector3 inputDirection = (forwardDirection * moveInput.y + rightDirection * moveInput.x).normalized;
 
-        Vector3 targetVel = inputDir * speed;
-        Vector3 currentXZ = new Vector3(rb.linearVelocity.x, 0, rb.linearVelocity.z);
+        Vector3 currentVelocity = rb.linearVelocity;
+        currentVelocity = new Vector3(currentVelocity.x, 0f, currentVelocity.z);
+        Vector3 desiredVelocity = inputDirection * moveSpeed;
+        Vector3 delta = desiredVelocity - currentVelocity;
 
-        Vector3 newXZ = Vector3.MoveTowards(currentXZ, targetVel, acceleration * Time.fixedDeltaTime);
-        rb.linearVelocity = new Vector3(newXZ.x, rb.linearVelocity.y, newXZ.z);
-        rb.linearDamping = inputDir.magnitude > 0.1f ? 0f : 5f;
+        float currentAcceleration = inputDirection.magnitude > 0.01f ? acceleration : acceleration * 0.4f;
+        Vector3 accelerationStep = Vector3.ClampMagnitude(delta,acceleration * Time.fixedDeltaTime);
+
+        rb.linearVelocity += new Vector3(accelerationStep.x, 0f, accelerationStep.z);
+        rb.linearDamping = 0f;
     }
 
     bool IsGrounded()

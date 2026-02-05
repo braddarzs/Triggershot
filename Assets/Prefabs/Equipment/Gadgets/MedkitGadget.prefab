@@ -59,7 +59,7 @@ Transform:
   m_GameObject: {fileID: 6533774050542686832}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 123.771, y: -1.979, z: 26.534}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -78,7 +78,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b6c28ecf56ae3c4b84b7a69e11ab47b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ID: 2
+  ID: 3
 --- !u!114 &1152486401780692827
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -96,6 +96,7 @@ MonoBehaviour:
   cooldownLength: 1
   onCooldown: 0
   useAction: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  state: 0
   medkitHeal: 20
 --- !u!1001 &6949763276947949676
 PrefabInstance:
@@ -115,7 +116,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 64f1d073409936041b37312696992910, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.5380001
+      value: 0.633
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 64f1d073409936041b37312696992910, type: 3}
       propertyPath: m_LocalRotation.w

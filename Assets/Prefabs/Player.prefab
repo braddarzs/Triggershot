@@ -3545,6 +3545,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Jump
   verticalJumpForce: 10
   horizontalJumpForce: 15
+  verticalSlideJumpForce: 6.5
+  horizontalSlideJumpForce: 6.5
   jumpAction: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!114 &4842178809315116591
 MonoBehaviour:
@@ -3596,6 +3598,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerLook
   cameraTransform: {fileID: 8179693299990542861}
   sensitivity: 0.15
+  recoilFollowSpeed: 13
+  recoilReturnSpeed: 20
+  isFiring: 0
+  recoilTweenTime: 0.08
   lookAction: {fileID: -5630151704836100654, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   movementSway: {fileID: 4017168418514177780}
 --- !u!114 &210034546144513271
@@ -3612,6 +3618,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Move
   moveSpeed: 7
   acceleration: 50
+  deceleration: 6
   moveAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   movementSway: {fileID: 4017168418514177780}
 --- !u!114 &7064424713261798429

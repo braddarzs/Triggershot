@@ -10,6 +10,9 @@ public class Jump : MonoBehaviour
     public float verticalJumpForce = 6.5f;
     public float horizontalJumpForce = 6.5f;
 
+    public float verticalSlideJumpForce = 6.5f;
+    public float horizontalSlideJumpForce = 6.5f;
+
     Rigidbody rb;
     bool jumpQueued;
     private bool dashJumpQueued;
@@ -91,7 +94,7 @@ public class Jump : MonoBehaviour
         Vector3 v = rb.linearVelocity;
         v.y = 0f;
         rb.linearVelocity = v;
-        rb.linearVelocity += (Vector3.up * verticalJumpForce + transform.forward * horizontalJumpForce);
+        rb.linearVelocity += (Vector3.up * verticalSlideJumpForce + transform.forward * horizontalSlideJumpForce);
         dashJumpQueued = false;
 
         jumpStarting = true;

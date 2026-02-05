@@ -6,6 +6,9 @@ public class SO_GunStats : ScriptableObject
     public int damage = 10;
     public int bulletsPerShot = 1;
     public Vector2 Spread = Vector2.zero;
+    public Vector2 scopedSpread = Vector2.zero;
+    public Vector2 recoil = Vector2.zero;
+    public Vector2 scopedRecoil = Vector2.zero;
 
     public int magazineSize = 30;
     public float reloadTime = 1f;

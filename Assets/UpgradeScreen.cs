@@ -18,7 +18,6 @@ public class UpgradeScreen : Menu
     [SerializeField] MMF_Player screenOpenFeedback;
     [SerializeField] MMF_Player screenCloseFeedback;
 
-
     private int brainSpriteIndex = 0;
 
     private void OnEnable()
@@ -80,7 +79,7 @@ public class UpgradeScreen : Menu
 
     }
 
-    private IEnumerator UpdateScreenExitRoutine()
+    private IEnumerator UpgradeScreenExitRoutine()
     {
         MMF_ImageSprite imageSprite = brainFeedback.GetFeedbackOfType<MMF_ImageSprite>();
         int brainDegredationSpriteIndexClamp = Mathf.Clamp(brainSpriteIndex + 1, 0, 4);
@@ -90,15 +89,14 @@ public class UpgradeScreen : Menu
         yield return new WaitForSecondsRealtime(.75f);
 
         screenCloseFeedback.PlayFeedbacks();
-        yield return new WaitForSecondsRealtime(.5f);
+        yield return new WaitForSecondsRealtime(.25f);
 
         OpenMenu();
-
     }
 
     public void UpgradeSelected(SO_UpgradeData upgrade)
     {
-        StartCoroutine(UpdateScreenExitRoutine());
+        StartCoroutine(UpgradeScreenExitRoutine());
 
     }
 

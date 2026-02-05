@@ -25,6 +25,7 @@ public class UpgradePanel : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
     [SerializeField] MMF_Player legendaryFeedback;
 
     public bool canHover = false;
+    private bool upgradeChosen = false;
 
     private Color GetRarityColour(SO_UpgradeData upgradeData)
     {
@@ -56,6 +57,7 @@ public class UpgradePanel : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
 
     public void SetupPanel(SO_UpgradeData upgradeData)
     {
+        upgradeChosen = false;
         upgradeDescription.text = upgradeData.upgradeDescription;
         upgradeImage.sprite = upgradeData.upgradeImage;
         upgradeBackgroundIcon.Init(upgradeData);
@@ -81,6 +83,8 @@ public class UpgradePanel : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
 
     public void UpgradeSelected()
     {
+        if (upgradeChosen) return;
+        upgradeChosen = true;
         Events.UpgradeEvents.UpgradeChosen?.Invoke(upgrade);
     }
 }

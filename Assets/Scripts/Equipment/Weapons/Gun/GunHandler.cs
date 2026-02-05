@@ -1,4 +1,5 @@
 using MoreMountains.Feedbacks;
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -12,18 +13,24 @@ public class GunHandler : MonoBehaviour
     public InputActionReference fireAction;
     public InputActionReference reloadAction;
     public InputActionReference AimAction;
-    [Header("GameObject references")]
+
+    [Header("References")]
     public GameObject gun;
     public GameObject bulletOrigin;
     [SerializeField] Camera mainCamera;
     [SerializeField] Animator animator;
-   
+    private Look look;
+
     [Header("Bullet")]
     [SerializeField] BulletHandler bulletHandler;
 
     [Header("Gun Runtime Stats")]
     private bool isShotCooldown = false;
     public int shotsInMagazine = 0;
+
+    private float minAimCollisionDistance = 10f;
+    private float maxAimCollisionDistance = 100f;
+
 
     [Header("Feedback")]
     public MMF_Player shootFeedback;
@@ -33,6 +40,9 @@ public class GunHandler : MonoBehaviour
     public int damage;
     public int bulletsPerShot;
     public Vector2 spread;
+    public Vector2 scopedSpread;
+    public Vector2 recoil;
+    public Vector2 scopedRecoil;
     public int magazineSize;
     public float reloadTime;
     public float shotCooldown;
@@ -46,10 +56,14 @@ public class GunHandler : MonoBehaviour
     private void Awake()
     {
         mainCamera = Camera.main;
+        look = transform.root.GetComponent<Look>();
 
         damage = gunStats.damage;
         bulletsPerShot = gunStats.bulletsPerShot;
         spread = gunStats.Spread;
+        scopedSpread = gunStats.scopedSpread;
+        recoil = gunStats.recoil;
+        scopedRecoil = gunStats.scopedRecoil;
         magazineSize = gunStats.magazineSize;
         reloadTime = gunStats.reloadTime;
         shotCooldown = gunStats.shotCooldown;
@@ -138,7 +152,7 @@ public class GunHandler : MonoBehaviour
         else
         {
             state = GunState.Aiming;
-            Camera.main.fieldOfView = 60;
+            Camera.main.fieldOfView = 75;
         }
     }
 
@@ -157,6 +171,7 @@ public class GunHandler : MonoBehaviour
 
         if (autoFireRoutine != null)
         {
+            look.isFiring = false;
             animator.SetBool("Shooting", false);
             StopCoroutine(autoFireRoutine);
         }
@@ -164,6 +179,7 @@ public class GunHandler : MonoBehaviour
 
     private IEnumerator AutoFire()
     {
+        look.isFiring = true;
         animator.SetBool("Shooting", true);
         while (state != GunState.Holstered)
         {
@@ -179,25 +195,48 @@ public class GunHandler : MonoBehaviour
         }
     }
 
+    void ApplyRecoil()
+    {
+        Vector2 kick = (state == GunState.Aiming) ? scopedRecoil : recoil;
+
+        look.AddRecoil(-kick.x,UnityEngine.Random.Range(-kick.y, kick.y));
+    }
+
     private void Shoot()
     {
+        
         if (state == GunState.Holstered) return;
         StartCoroutine(ShotCooldown());
 
         shootFeedback.PlayFeedbacks();
 
+        ApplyRecoil();
+
         for (int i = 0; i < bulletsPerShot; i++)
-        { 
+        {
 
             Vector3 screenCenter = new Vector3(Screen.width / 2f, Screen.height / 2f, 0f);
+            
+            
             Ray ray = mainCamera.ScreenPointToRay(screenCenter);
             Vector3 shootDirection = ray.direction;
 
-            Vector3 targetPoint = ray.GetPoint(20f);
+            Vector3 aimPoint;
+            if (Physics.Raycast(ray, out RaycastHit hit, 1000f))
+            {
+                aimPoint = hit.point;
+                float distanceFromCamera = Vector3.Distance(mainCamera.transform.position, aimPoint);
 
-            shootDirection = (targetPoint - bulletOrigin.transform.position).normalized;
+                if (distanceFromCamera < minAimCollisionDistance)
+                {
+                    aimPoint = ray.GetPoint(maxAimCollisionDistance);
+                }
 
-            shootDirection = ApplySpread(shootDirection);
+            }
+            else aimPoint = ray.GetPoint(maxAimCollisionDistance);
+
+            shootDirection = (aimPoint - bulletOrigin.transform.position).normalized;
+            shootDirection = (state == GunState.Aiming) ? ApplySpread(shootDirection, scopedSpread) : ApplySpread(shootDirection, spread);
 
             GameObject bullet = bulletHandler.SetupBullet(bulletOrigin.transform,shootDirection,true);
 
@@ -210,12 +249,12 @@ public class GunHandler : MonoBehaviour
     }
 
 
-    private Vector3 ApplySpread(Vector3 direction)
+    private Vector3 ApplySpread(Vector3 direction, Vector2 spread)
     {
         if (spread == Vector2.zero) return direction;
 
-        float spreadX = Random.Range(-spread.x, spread.x);
-        float spreadY = Random.Range(-spread.y, spread.y);
+        float spreadX = UnityEngine.Random.Range(-spread.x, spread.x);
+        float spreadY = UnityEngine.Random.Range(-spread.y, spread.y);
         Quaternion spreadRotation = Quaternion.Euler(spreadY, spreadX, 0);
         return spreadRotation * direction;
     }
@@ -239,4 +278,22 @@ public class GunHandler : MonoBehaviour
         Events.PlayerEvents.UpdateBullets?.Invoke(shotsInMagazine, magazineSize);
         state = GunState.Idle;
     }
+
+    /*
+    private void LateUpdate()
+    {
+        // Smooth towards target recoil
+        currentRecoil = Vector2.Lerp(
+            currentRecoil,
+            targetRecoil,
+            recoilSnapSpeed * Time.deltaTime
+        );
+
+
+        // Apply ONLY the delta
+        mainCamera.transform.localRotation *=
+            Quaternion.Euler(-currentRecoil.x, currentRecoil.y, 0f);
+
+    }
+    */
 }
