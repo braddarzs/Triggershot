@@ -5967,6 +5967,9 @@ MonoBehaviour:
   damage: 0
   bulletsPerShot: 0
   spread: {x: 0, y: 0}
+  scopedSpread: {x: 0, y: 0}
+  recoil: {x: 0, y: 0}
+  scopedRecoil: {x: 0, y: 0}
   magazineSize: 0
   reloadTime: 0
   shotCooldown: 0
@@ -6195,6 +6198,18 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: -5246820219401043257, guid: 66bb00cbd5d57624482211d77631ea76, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -5246820219401043257, guid: 66bb00cbd5d57624482211d77631ea76, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 84a88748ef4dffc46a1fffe6d6de2da2, type: 2}
+    - target: {fileID: -5246820219401043257, guid: 66bb00cbd5d57624482211d77631ea76, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 84a88748ef4dffc46a1fffe6d6de2da2, type: 2}
     - target: {fileID: -5075143742027724981, guid: 66bb00cbd5d57624482211d77631ea76, type: 3}
       propertyPath: m_Layer
       value: 8
