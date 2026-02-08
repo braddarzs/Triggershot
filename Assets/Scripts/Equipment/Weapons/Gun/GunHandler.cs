@@ -127,14 +127,13 @@ public class GunHandler : MonoBehaviour
         }
         else if (!isShotCooldown && shotsInMagazine <= 0 && state != GunState.Reloading)
         {
-            StartCoroutine(ShotCooldown());
+            StartCoroutine(Reload());
         }
     }
 
     private void OnReload(InputAction.CallbackContext ctx)
     {
         if (shotsInMagazine >= magazineSize || state != GunState.Idle) return;
-        animator.SetTrigger("Reload");
         StartCoroutine(Reload());
     }
 
@@ -187,7 +186,7 @@ public class GunHandler : MonoBehaviour
             }
             else if (!isShotCooldown && shotsInMagazine <= 0 && state != GunState.Reloading)
             {
-                Events.SoundEvents.PlaySound?.Invoke(gunStats.blankSound, gameObject, transform.position, true, 1f, 1f, 1f);
+                StartCoroutine(Reload());
             }
             yield return new WaitForSeconds(0.01f);
         }
@@ -267,6 +266,8 @@ public class GunHandler : MonoBehaviour
     private IEnumerator Reload()
     {
         if (state == GunState.Holstered) yield break;
+
+        animator.SetTrigger("Reload");
         state = GunState.Reloading;
 
         reloadFeedback.PlayFeedbacks();

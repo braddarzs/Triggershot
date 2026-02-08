@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using UnityEngine;
 
 public class InititizeScene : MonoBehaviour
@@ -5,7 +7,6 @@ public class InititizeScene : MonoBehaviour
     [SerializeField] bool unfreezeGame;
 
     [SerializeField] bool unlockCursor;
-
 
     private void Awake()
     {
@@ -17,6 +18,54 @@ public class InititizeScene : MonoBehaviour
         if(unlockCursor)
         {
             Cursor.lockState = CursorLockMode.None;
+        }
+    }
+
+    private IEnumerator Start()
+    {
+        yield return new WaitForSeconds(1f);
+        int difficulty = ES3.Load<int>("Difficulty",2);
+
+        HealthComponent playerHealth = GameManager.Instance.playerController.gameObject.GetComponent<HealthComponent>();
+
+        switch(difficulty)
+        {
+            case 1:
+                foreach (GameObject enemy in GameManager.Instance.enemies)
+                {
+                    HealthComponent enemyHealth = enemy.GetComponent<HealthComponent>();
+                    enemyHealth.ChangeMaxHealth(Mathf.RoundToInt(-enemyHealth.Health * 0.25f));
+                    enemyHealth.ChangeHealth(Mathf.RoundToInt(-enemyHealth.Health * 0.25f));
+                }
+                playerHealth.ChangeMaxHealth(50);
+                playerHealth.ChangeHealth(50);
+                foreach(GameObject enemy in GameManager.Instance.difficulty2Enemies)
+                {
+                    Destroy(enemy);
+                }
+                foreach (GameObject enemy in GameManager.Instance.difficulty3Enemies)
+                {
+                    Destroy(enemy);
+                }
+                break;
+
+            case 2:
+                foreach (GameObject enemy in GameManager.Instance.difficulty3Enemies)
+                {
+                    Destroy(enemy);
+                }
+                break;
+
+            case 3:
+                foreach (GameObject enemy in GameManager.Instance.enemies)
+                {
+                    HealthComponent enemyHealth = enemy.GetComponent<HealthComponent>();
+                    enemyHealth.ChangeMaxHealth(Mathf.RoundToInt(enemyHealth.Health * 0.5f));
+                    enemyHealth.ChangeHealth(Mathf.RoundToInt(enemyHealth.Health * 0.5f));
+                }
+                playerHealth.ChangeMaxHealth(-75);
+                playerHealth.ChangeHealth(-75);
+                break;
         }
     }
 }

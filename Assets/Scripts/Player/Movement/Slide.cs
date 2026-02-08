@@ -23,6 +23,9 @@ public class Slide : MonoBehaviour
     private bool onCooldown;
     private bool pendingSlide;
 
+    [SerializeField] float slideSteerStrength = 8f;
+    [SerializeField] float slideMaxSpeed = 12f;
+
     private void Start()
     {
         playerController = GetComponent<PlayerController>();
@@ -76,15 +79,35 @@ public class Slide : MonoBehaviour
             }
         }
 
-        if (playerController.currentState != PlayerController.PlayerState.Sliding) return;
-
-        Vector3 horizontalVel2 = rb.linearVelocity;
-        horizontalVel2.y = 0f;
-
-        if (horizontalVel2.magnitude < slideCancelSpeed)
+        if (playerController.currentState == PlayerController.PlayerState.Sliding)
         {
-            EndSlide();
+            HandleSlideSteering();
+
+            Vector3 horizontalVel2 = rb.linearVelocity;
+            horizontalVel2.y = 0f;
+
+            if (horizontalVel2.magnitude < slideCancelSpeed)
+            {
+                EndSlide();
+            }
         }
+    }
+
+    private void HandleSlideSteering()
+    {
+        Vector3 horizontalVel = rb.linearVelocity;
+        horizontalVel.y = 0f;
+        float speed = horizontalVel.magnitude;
+
+        Vector3 targetDir = transform.forward;
+
+        Vector3 currentDir = horizontalVel.normalized;
+
+        Vector3 newDir = Vector3.Lerp(currentDir, targetDir, slideSteerStrength * Time.deltaTime).normalized;
+
+        Vector3 newHorizontal = newDir * Mathf.Min(speed, slideMaxSpeed);
+
+        rb.linearVelocity = new Vector3(newHorizontal.x, 0f, newHorizontal.z);
     }
 
     private IEnumerator StartSlide()

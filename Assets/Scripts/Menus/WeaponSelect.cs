@@ -24,6 +24,7 @@ public class WeaponSelect : MonoBehaviour
 
     private bool weaponSelected = false;
     private bool gadgetSelected = false;
+    private bool difficultySelected = false;
 
     public void Init(string level)
     {
@@ -66,9 +67,16 @@ public class WeaponSelect : MonoBehaviour
         CheckIfCanStart();
     }
 
+    public void OnDifficultySelect(int difficulty)
+    {
+        difficultySelected = true;
+        ES3.Save("Difficulty", difficulty);
+        CheckIfCanStart();
+    }
+
     private void CheckIfCanStart()
     {
-        if(gadgetSelected && weaponSelected && !startButton.activeSelf)
+        if(gadgetSelected && weaponSelected && difficultySelected && !startButton.activeSelf)
         {
             startButton.SetActive(true);
         }
