@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6f19894f97600214e90bbd1482ead44a, type: 3}
-  m_Name: PistolBullet
+  m_Name: SMGBullet
   m_EditorClassIdentifier: 
   bulletPrefab: {fileID: 772558291871935504, guid: a7a037815eede224eaffacb111803468, type: 3}
-  baseDamage: 35
+  baseDamage: 6
   useGravity: 0
   gravityScale: 0
-  projectileSpeed: 7.5
+  projectileSpeed: 70
   bulletLifetime: 2
   hitMask:
     serializedVersion: 2
@@ -24,4 +24,6 @@ MonoBehaviour:
   explosionRange: 0
   explosionDamage: 0
   pierceMax: 0
+  splitMax: 0
+  splitAngle: 20
   bulletTracerConfig: {fileID: 11400000, guid: 8b47c55d0c7dc0a42b49b8b5feb4aa5d, type: 2}

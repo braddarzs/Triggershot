@@ -37,7 +37,6 @@ public class GunHandler : MonoBehaviour
     public MMF_Player reloadFeedback;
 
     [Header("Gun Stats")]
-    public int damage;
     public int bulletsPerShot;
     public Vector2 spread;
     public Vector2 scopedSpread;
@@ -58,9 +57,8 @@ public class GunHandler : MonoBehaviour
         mainCamera = Camera.main;
         look = transform.root.GetComponent<Look>();
 
-        damage = gunStats.damage;
         bulletsPerShot = gunStats.bulletsPerShot;
-        spread = gunStats.Spread;
+        spread = gunStats.spread;
         scopedSpread = gunStats.scopedSpread;
         recoil = gunStats.recoil;
         scopedRecoil = gunStats.scopedRecoil;
@@ -279,21 +277,4 @@ public class GunHandler : MonoBehaviour
         state = GunState.Idle;
     }
 
-    /*
-    private void LateUpdate()
-    {
-        // Smooth towards target recoil
-        currentRecoil = Vector2.Lerp(
-            currentRecoil,
-            targetRecoil,
-            recoilSnapSpeed * Time.deltaTime
-        );
-
-
-        // Apply ONLY the delta
-        mainCamera.transform.localRotation *=
-            Quaternion.Euler(-currentRecoil.x, currentRecoil.y, 0f);
-
-    }
-    */
 }

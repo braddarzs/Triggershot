@@ -1,16 +1,21 @@
 using UnityEngine;
 using UnityEngine.Rendering;
+using static UnityEngine.Rendering.DebugUI;
 
 [CreateAssetMenu(menuName = "Upgrades/Damage/DamageUpgrade")]
 public class SO_DamageUpgrade : SO_UpgradeData
 {
-    public int damageIncrease;
+    [Header("Values")]
+    [Tooltip("e.g 1.2 = 120%")]
+    public float damageMultipler;
     public override void ApplyUpgrade()
     {
         GameObject gun = GameObject.FindGameObjectWithTag("Weapon");
-        GunHandler gunHandler = gun.GetComponent<GunHandler>();
+        BulletHandler bulletHandler = gun.GetComponent<BulletHandler>();
 
-        gunHandler.damage = gunHandler.damage += damageIncrease;
+        float newDamage = bulletHandler.baseDamage * damageMultipler;
+
+       bulletHandler.baseDamage = Mathf.RoundToInt(newDamage);
 
     }
 }

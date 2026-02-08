@@ -3545,8 +3545,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Jump
   verticalJumpForce: 10
   horizontalJumpForce: 15
-  verticalSlideJumpForce: 6.5
-  horizontalSlideJumpForce: 6.5
+  verticalSlideJumpForce: 8
+  horizontalSlideJumpForce: 25
   jumpAction: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!114 &4842178809315116591
 MonoBehaviour:
@@ -3564,7 +3564,7 @@ MonoBehaviour:
   slideForce: 20
   slideCancelSpeed: 1.5
   slideSpeedRequired: 3
-  slideCooldown: 1
+  slideCooldown: 0
   startSlideFeedback: {fileID: 9034328239228869291}
   endSlideFeedback: {fileID: 1917154459978842274}
 --- !u!114 &4000967843892366821
@@ -3601,7 +3601,6 @@ MonoBehaviour:
   recoilFollowSpeed: 13
   recoilReturnSpeed: 20
   isFiring: 0
-  recoilTweenTime: 0.08
   lookAction: {fileID: -5630151704836100654, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   movementSway: {fileID: 4017168418514177780}
 --- !u!114 &210034546144513271

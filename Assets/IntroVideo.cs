@@ -18,6 +18,7 @@ public class IntroVideo : MonoBehaviour
     {
         skipAction.action.performed += OnSkipVideo;
         videoPlayer.loopPointReached += OnVideoFinished;
+        skipAction.action.Enable();
 
     }
 
@@ -25,6 +26,7 @@ public class IntroVideo : MonoBehaviour
     {
         skipAction.action.performed -= OnSkipVideo;
         videoPlayer.loopPointReached -= OnVideoFinished;
+        skipAction.action.Disable();
     }
 
     private void OnSkipVideo(InputAction.CallbackContext ctx)

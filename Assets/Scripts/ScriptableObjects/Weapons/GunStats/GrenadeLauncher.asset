@@ -12,13 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d091341c57209e44a5060e0c9a605d5, type: 3}
   m_Name: GrenadeLauncher
   m_EditorClassIdentifier: Assembly-CSharp::SO_GunStats
-  damage: 50
   bulletsPerShot: 1
-  Spread: {x: 0, y: 0}
-  magazineSize: 5
-  reloadTime: 3
-  shotCooldown: 2
+  shotCooldown: 0
   automatic: 0
-  reloadSound: {fileID: 8300000, guid: 145b94677194737418e7757a70cb5edd, type: 3}
+  spread: {x: 0, y: 0}
+  scopedSpread: {x: 0, y: 0}
+  recoil: {x: 0, y: 0}
+  scopedRecoil: {x: 0, y: 0}
+  magazineSize: 1
+  reloadTime: 2
   shotSound: {fileID: 8300000, guid: d955829d1ab3c054ea0bb9430c375890, type: 3}
+  reloadSound: {fileID: 8300000, guid: 145b94677194737418e7757a70cb5edd, type: 3}
   blankSound: {fileID: 8300000, guid: 2b8f23cf25a0b7a4bb08c44909622478, type: 3}

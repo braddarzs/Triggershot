@@ -27,9 +27,8 @@ public class EnemyGun : MonoBehaviour
     [SerializeField] BulletHandler bulletHandler;
     private void Awake()
     {
-        damage = gunStats.damage;
         bulletsPerShot = gunStats.bulletsPerShot;
-        spread = gunStats.Spread;
+        spread = gunStats.spread;
         magazineSize = gunStats.magazineSize;
         reloadTime = gunStats.reloadTime;
         shotCooldown = gunStats.shotCooldown;

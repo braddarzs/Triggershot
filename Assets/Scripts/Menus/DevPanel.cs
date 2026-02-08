@@ -43,12 +43,13 @@ public class DevPanel : MonoBehaviour
     public void InfiniteDamage()
     {
         GunHandler gunHandler = GameObject.FindGameObjectWithTag("Weapon").GetComponent<GunHandler>();
+        BulletHandler bulletHandler = GameObject.FindGameObjectWithTag("Weapon").GetComponent<BulletHandler>();
 
         infiniteDamageState = !infiniteDamageState;
 
         if(!infiniteDamageState)
         {
-            gunHandler.damage += 999999;
+            bulletHandler.baseDamage += 999999;
             gunHandler.shotCooldown -= 99f;
             gunHandler.magazineSize += 99999999;
             gunHandler.reloadTime -= 99f;
@@ -60,7 +61,7 @@ public class DevPanel : MonoBehaviour
         }
         else
         {
-            gunHandler.damage -= 999999;
+            bulletHandler.baseDamage -= 999999;
             gunHandler.shotCooldown += 99f;
             gunHandler.magazineSize -= 99999999;
             gunHandler.shotsInMagazine = gunHandler.magazineSize;

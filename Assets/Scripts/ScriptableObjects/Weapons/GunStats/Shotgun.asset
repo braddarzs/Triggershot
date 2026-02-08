@@ -12,16 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d091341c57209e44a5060e0c9a605d5, type: 3}
   m_Name: Shotgun
   m_EditorClassIdentifier: Assembly-CSharp::SO_GunStats
-  damage: 7
-  bulletsPerShot: 10
-  Spread: {x: 5, y: 5}
-  scopedSpread: {x: 0, y: 0}
+  bulletsPerShot: 8
+  shotCooldown: 1
+  automatic: 1
+  spread: {x: 5, y: 5}
+  scopedSpread: {x: 5, y: 5}
   recoil: {x: 0, y: 0}
   scopedRecoil: {x: 0, y: 0}
   magazineSize: 5
   reloadTime: 2
-  shotCooldown: 1
-  automatic: 0
-  reloadSound: {fileID: 8300000, guid: 145b94677194737418e7757a70cb5edd, type: 3}
   shotSound: {fileID: 8300000, guid: d955829d1ab3c054ea0bb9430c375890, type: 3}
+  reloadSound: {fileID: 8300000, guid: 145b94677194737418e7757a70cb5edd, type: 3}
   blankSound: {fileID: 8300000, guid: 2b8f23cf25a0b7a4bb08c44909622478, type: 3}
