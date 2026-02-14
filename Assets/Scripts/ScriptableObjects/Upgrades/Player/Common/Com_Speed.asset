@@ -14,9 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   upgradeName: Increase Speed
   upgradeDescription: Increase your speed by < size = 150 %>< color =#ff0000><b>
-    slightly </size ></b></color>.
+    slightly </size ></b></color>. But bleed!
   upgradeImage: {fileID: 21300000, guid: e3decea097d4264448f8f23720a9cd33, type: 3}
   upgradeRarity: 0
   upgradeGroup: 4
   repeatable: 1
-  speedIncrementIncrease: 0.3
+  speedMultiplierIncrease: 0
+  damagePerTick: 1
+  timePerTick: 5
+  DotDuration: 9999

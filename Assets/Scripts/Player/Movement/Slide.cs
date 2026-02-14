@@ -10,9 +10,9 @@ public class Slide : MonoBehaviour
 
     [Header("Slide Values")]
     public float slideForce = 10f;
-    [SerializeField] float slideCancelSpeed = 1.5f;
-    [SerializeField] float slideSpeedRequired = 3f;
-    [SerializeField] float slideCooldown = 2f;
+    public float slideCancelSpeed = 1.5f;
+    public float slideSpeedRequired = 3f;
+    public float slideCooldown = 2f;
 
     public MMF_Player startSlideFeedback;
     public MMF_Player endSlideFeedback;
@@ -23,8 +23,8 @@ public class Slide : MonoBehaviour
     private bool onCooldown;
     private bool pendingSlide;
 
-    [SerializeField] float slideSteerStrength = 8f;
-    [SerializeField] float slideMaxSpeed = 12f;
+    public float slideSteerStrength = 8f;
+    public float slideMaxSpeed = 12f;
 
     private void Start()
     {

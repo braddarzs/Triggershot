@@ -12,3 +12,4 @@ public class SO_Heal : SO_UpgradeData
         playerHealth.ChangeHealth((playerHealth.MaxHealth / 2));
     }
 }
+

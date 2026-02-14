@@ -90644,7 +90644,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 7433276475712485732}
+    m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 69468687723570266, guid: bb6aea677474e644ca3858272ec82ffe, type: 3}
       propertyPath: m_AnchorMax.y
@@ -90976,11 +90976,6 @@ PrefabInstance:
 --- !u!224 &2071660795 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5804439257932888384, guid: bb6aea677474e644ca3858272ec82ffe, type: 3}
-  m_PrefabInstance: {fileID: 2071660794}
-  m_PrefabAsset: {fileID: 0}
---- !u!224 &2071660796 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 3304232232584242157, guid: bb6aea677474e644ca3858272ec82ffe, type: 3}
   m_PrefabInstance: {fileID: 2071660794}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2078543951
@@ -96024,9 +96019,6 @@ PrefabInstance:
       addedObject: {fileID: 141305789}
     - targetCorrespondingSourceObject: {fileID: 323055933869892932, guid: 12aae9d085d65114da43771531a97c9a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2071660796}
-    - targetCorrespondingSourceObject: {fileID: 323055933869892932, guid: 12aae9d085d65114da43771531a97c9a, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 52764656}
     - targetCorrespondingSourceObject: {fileID: 323055933869892932, guid: 12aae9d085d65114da43771531a97c9a, type: 3}
       insertIndex: -1
@@ -96861,13 +96853,29 @@ PrefabInstance:
       propertyPath: slideCooldown
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4842178809315116591, guid: dd94c86a8d0204a43850b143cc06d6f5, type: 3}
+      propertyPath: slideSteerStrength
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5006967914170726766, guid: dd94c86a8d0204a43850b143cc06d6f5, type: 3}
+      propertyPath: Channel
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5302810008459900587, guid: dd94c86a8d0204a43850b143cc06d6f5, type: 3}
+      propertyPath: sensitivity
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821173380807414680, guid: dd94c86a8d0204a43850b143cc06d6f5, type: 3}
+      propertyPath: Channel
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6613241505055882535, guid: dd94c86a8d0204a43850b143cc06d6f5, type: 3}
       propertyPath: deathFeedback
       value: 
       objectReference: {fileID: 1856203213}
     - target: {fileID: 6975880451013101678, guid: dd94c86a8d0204a43850b143cc06d6f5, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -0.099
       objectReference: {fileID: 0}
     - target: {fileID: 6975880451013101678, guid: dd94c86a8d0204a43850b143cc06d6f5, type: 3}
       propertyPath: m_LocalPosition.y
@@ -96875,7 +96883,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6975880451013101678, guid: dd94c86a8d0204a43850b143cc06d6f5, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: -1.187
       objectReference: {fileID: 0}
     - target: {fileID: 7064424713261798429, guid: dd94c86a8d0204a43850b143cc06d6f5, type: 3}
       propertyPath: health
@@ -96896,6 +96904,9 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1856203212}
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4691952543310101745, guid: dd94c86a8d0204a43850b143cc06d6f5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6980165377861859116}
     - targetCorrespondingSourceObject: {fileID: 5009507585941390000, guid: dd94c86a8d0204a43850b143cc06d6f5, type: 3}
       insertIndex: -1
       addedObject: {fileID: 682409843}
@@ -96911,6 +96922,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 27d5be693cfa9c941bfd7fd2ef18a76a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+--- !u!114 &6980165377861859116
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4691952544270869617}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f480b621c4855c4aa8e1971955ec7f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &7196236546255217185
 GameObject:
   m_ObjectHideFlags: 0
@@ -97146,6 +97169,7 @@ Transform:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 2071660794}
   - {fileID: 2147058223}
   - {fileID: 4860864817020261867}
   - {fileID: 6980165377861859098}

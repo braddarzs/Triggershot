@@ -10,13 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 19eea69cd050f4b4c98238c1232195cf, type: 3}
-  m_Name: Rare_Slide
+  m_Name: Common_Slide
   m_EditorClassIdentifier: 
   upgradeName: Slide Further
-  upgradeDescription: Slide  < size = 150 %>< color =#ff0000><b> slightly </size
-    ></b></color> further and faster.
+  upgradeDescription: Slide < size = 50 %>< color =#1d9130><b> 50% </size ></b></color>
+    further and faster. But, you have < size = 50 %>< color =#ff0000><b> 50% </size
+    ></b></color> less control over your slide.
   upgradeImage: {fileID: 21300000, guid: ce301ea987bc4f8459e670687d09b6a3, type: 3}
   upgradeRarity: 1
-  upgradeGroup: 1
+  upgradeGroup: 5
   repeatable: 1
-  slideIncrementIncrease: 5
+  slideSpeedMultiplierIncrease: 1.5
+  slideControlMultiplierIncrease: 0.5

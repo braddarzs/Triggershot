@@ -202,6 +202,7 @@ MonoBehaviour:
   - rid: 6622775478433874186
   - rid: 6622775478433874187
   - rid: 6622775478433874188
+  - rid: 3318408867126181963
   KeepPlayModeChanges: 0
   PerformanceMode: 0
   RestoreInitialValuesOnDisable: 0
@@ -213,6 +214,88 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: 3318408867126181963
+      type: {class: MMF_CameraShake, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
+      data:
+        Active: 1
+        UniqueID: -454037396
+        Label: Camera Shake
+        OriginalLabel: Camera Shake
+        ChannelMode: 0
+        Channel: 1
+        MMChannelDefinition: {fileID: 0}
+        Chance: 100
+        Timing:
+          TimescaleMode: 0
+          ExcludeFromHoldingPauses: 0
+          ContributeToTotalDuration: 1
+          InitialDelay: 0
+          CooldownDuration: 0
+          InterruptsOnStop: 1
+          NumberOfRepeats: 0
+          RepeatForever: 0
+          DelayBetweenRepeats: 1
+          PlayCount: 0
+          LimitPlayCount: 0
+          MaxPlayCount: 3
+          SetPlayCountToZeroOnReset: 0
+          MMFeedbacksDirectionCondition: 0
+          PlayDirection: 0
+          ConstantIntensity: 0
+          UseIntensityInterval: 0
+          IntensityIntervalMin: 0
+          IntensityIntervalMax: 0
+          Sequence: {fileID: 0}
+          TrackID: 0
+          Quantized: 0
+          TargetBPM: 120
+        AutomatedTargetAcquisition:
+          Mode: 0
+          ChildIndex: 0
+        RandomizeOutput: 0
+        RandomMultiplier: {x: 0.8, y: 1}
+        RandomizeDuration: 0
+        RandomDurationMultiplier: {x: 0.5, y: 2}
+        UseRange: 0
+        RangeDistance: 5
+        UseRangeFalloff: 0
+        RangeFalloff:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 1
+            value: 0
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        RemapRangeFalloff: {x: 0, y: 1}
+        AutomaticShakerSetupButton:
+          ButtonText: Automatic Shaker Setup
+        Owner: {fileID: 2916998207161835582}
+        DebugActive: 0
+        RepeatUntilStopped: 0
+        CameraShakeProperties:
+          Duration: 0.1
+          Amplitude: 0.2
+          Frequency: 40
+          AmplitudeX: 0
+          AmplitudeY: 0
+          AmplitudeZ: 0
     - rid: 6622775478433874186
       type: {class: MMF_MMSoundManagerSound, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
       data:
@@ -6061,54 +6144,6 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f0497566e4b9cad489d4446c0c0ab9e6, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 6.1049995
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f0497566e4b9cad489d4446c0c0ab9e6, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 6.1049995
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f0497566e4b9cad489d4446c0c0ab9e6, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 6.1049995
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f0497566e4b9cad489d4446c0c0ab9e6, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.368
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f0497566e4b9cad489d4446c0c0ab9e6, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.13370001
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f0497566e4b9cad489d4446c0c0ab9e6, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 1.203
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f0497566e4b9cad489d4446c0c0ab9e6, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7071072
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f0497566e4b9cad489d4446c0c0ab9e6, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f0497566e4b9cad489d4446c0c0ab9e6, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0.7071064
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f0497566e4b9cad489d4446c0c0ab9e6, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f0497566e4b9cad489d4446c0c0ab9e6, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f0497566e4b9cad489d4446c0c0ab9e6, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 90
-      objectReference: {fileID: 0}
     - target: {fileID: -7778743633189928998, guid: f0497566e4b9cad489d4446c0c0ab9e6, type: 3}
       propertyPath: m_Layer
       value: 8
@@ -6137,10 +6172,6 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
-    - target: {fileID: -5539764629200458662, guid: f0497566e4b9cad489d4446c0c0ab9e6, type: 3}
-      propertyPath: m_Layer
-      value: 8
-      objectReference: {fileID: 0}
     - target: {fileID: -4614981765710537489, guid: f0497566e4b9cad489d4446c0c0ab9e6, type: 3}
       propertyPath: m_Layer
       value: 8
@@ -6162,14 +6193,6 @@ PrefabInstance:
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 144124565508107906, guid: f0497566e4b9cad489d4446c0c0ab9e6, type: 3}
-      propertyPath: m_Layer
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: f0497566e4b9cad489d4446c0c0ab9e6, type: 3}
-      propertyPath: m_Name
-      value: pistolrig
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: f0497566e4b9cad489d4446c0c0ab9e6, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
@@ -6225,13 +6248,69 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: c23dac6e785211c46bc97d9483720522, type: 2}
+    - target: {fileID: -8679921383154817045, guid: 3199d3387a45755439e69c9381549659, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 6.1049995
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3199d3387a45755439e69c9381549659, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 6.1049995
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3199d3387a45755439e69c9381549659, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 6.1049995
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3199d3387a45755439e69c9381549659, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.368
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3199d3387a45755439e69c9381549659, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.234
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3199d3387a45755439e69c9381549659, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 1.072
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3199d3387a45755439e69c9381549659, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3199d3387a45755439e69c9381549659, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3199d3387a45755439e69c9381549659, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3199d3387a45755439e69c9381549659, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3199d3387a45755439e69c9381549659, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: -5539764629200458662, guid: 3199d3387a45755439e69c9381549659, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 3199d3387a45755439e69c9381549659, type: 3}
+      propertyPath: m_Name
+      value: smg
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 3199d3387a45755439e69c9381549659, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: f0497566e4b9cad489d4446c0c0ab9e6, type: 3}
+  m_SourcePrefab: {fileID: 100100000, guid: 3199d3387a45755439e69c9381549659, type: 3}
 --- !u!4 &9098564877208213477 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f0497566e4b9cad489d4446c0c0ab9e6, type: 3}
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3199d3387a45755439e69c9381549659, type: 3}
   m_PrefabInstance: {fileID: 8776990046275907598}
   m_PrefabAsset: {fileID: 0}

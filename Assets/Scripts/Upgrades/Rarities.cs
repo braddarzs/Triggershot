@@ -13,7 +13,9 @@ public enum UpgradeGroup
     Firerate,
     Magazine,
     Speed,
+    Slide,
     Health,
+    Heal,
     Bullet
 }
 
