@@ -2,43 +2,24 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class Gadget : MonoBehaviour
+public class Gadget : MonoBehaviour, IAbility
 {
-    public int currentGadgetCount;
-    public int maxGadgets;
-
     public float cooldownLength;
     public bool onCooldown;
 
-    [SerializeField] InputActionReference useAction;
+    public float GetAbilityCooldown() => cooldownLength;
 
-    public enum GadgetState { Idle, Holstered }
-    public GadgetState state = GadgetState.Idle;
-
-
-    private void OnEnable()
+    public void UseAbility()
     {
-        useAction.action.performed += OnUse;
-        useAction.action.Enable();
+        Ability();
     }
 
-    private void OnDisable()
+    public virtual void Ability()
     {
-        useAction.action.performed -= OnUse;
-        useAction.action.Disable();
+
     }
 
-    private void OnUse(InputAction.CallbackContext ctx)
-    {
-        if (state != GadgetState.Idle) return;
-        Use();
-    }
-
-    public virtual void Use()
-    {
-    }
-
-    public IEnumerator CooldownRoutine()
+    public IEnumerator AbilityCooldownRoutine()
     {
         onCooldown = true;
         yield return new WaitForSeconds(cooldownLength);

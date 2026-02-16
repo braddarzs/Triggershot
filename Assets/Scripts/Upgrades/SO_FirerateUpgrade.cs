@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 [CreateAssetMenu(menuName = "Upgrades/Firerate/FirerateUpgrade")]
 public class SO_FirerateUpgrade : SO_UpgradeData
@@ -13,5 +14,21 @@ public class SO_FirerateUpgrade : SO_UpgradeData
 
         gunHandler.shotCooldown = gunHandler.shotCooldown *= firerateMultiplier;
 
+
+        GameObject globalVolume = GameObject.FindGameObjectWithTag("GlobalVolume");
+
+        if (globalVolume.TryGetComponent<Volume>(out Volume volume))
+        {
+            VolumeProfile profile = volume.profile;
+
+            if (profile.TryGet<DepthOfField>(out DepthOfField depthOfField))
+            {
+                depthOfField.active = true;
+
+                depthOfField.focusDistance.value = 11.43f;
+
+                depthOfField.aperture.value = 5.6f;
+            }
+        }
     }
 }

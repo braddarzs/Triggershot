@@ -7,11 +7,9 @@ public class MedkitGadget : Gadget
 
     [SerializeField] int medkitHeal;
  
-    public override void Use()
+    public override void Ability()
     {
-        if (currentGadgetCount <= 0 || onCooldown) return;
-
-        currentGadgetCount--;
+        if (onCooldown) return;
 
         PlayerController playerController = GameManager.Instance.playerController;
         if(playerController != null )
@@ -19,7 +17,7 @@ public class MedkitGadget : Gadget
             playerController.gameObject.GetComponent<HealthComponent>().ChangeHealth(medkitHeal);
         }
 
-        StartCoroutine(CooldownRoutine());
+        StartCoroutine(AbilityCooldownRoutine());
     }
 }
 

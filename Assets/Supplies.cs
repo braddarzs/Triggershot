@@ -32,9 +32,8 @@ public class Supplies : MonoBehaviour
         print(other.transform.tag);
         if (other.transform.CompareTag("Player") && !collected)
         {
-            Gadget gadget = other.transform.GetComponent<EquipmentHandler>().currentGadget;
 
-            if (gadget.currentGadgetCount < gadget.maxGadgets) gadget.currentGadgetCount++;
+           // if (gadget.currentGadgetCount < gadget.maxGadgets) gadget.currentGadgetCount++;
 
             collected = true;
 
