@@ -13,11 +13,9 @@ public class PullGadget : Gadget
     [SerializeField] float pullRange = 1f;
     [SerializeField] float pullDuration = 1f;
 
-    public override void Use()
+    public override void Ability()
     {
-        if (pullPrefab == null || currentGadgetCount <= 0 || onCooldown) return;
-
-        currentGadgetCount--;
+        if (pullPrefab == null || onCooldown) return;
 
         GameObject pull = Instantiate(
             pullPrefab,
@@ -47,6 +45,6 @@ public class PullGadget : Gadget
             pullScript.Init(pullStrength, pullRange,pullDuration);
         }
 
-        StartCoroutine(CooldownRoutine());
+        StartCoroutine(AbilityCooldownRoutine());
     }
 }

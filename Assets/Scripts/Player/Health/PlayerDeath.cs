@@ -22,7 +22,6 @@ public class PlayerDeath : MonoBehaviour
         transform.GetComponent<Dash>().enabled = false;
         transform.GetComponent<Jump>().enabled = false;
         transform.GetComponent<EquipmentHandler>().currentGun.gameObject.SetActive(false);
-        transform.GetComponent<EquipmentHandler>().currentGadget.gameObject.SetActive(false);
 
         yield return StartCoroutine(deathFeedback.PlayFeedbacksCoroutine(transform.position));
 

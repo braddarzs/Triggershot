@@ -16,29 +16,18 @@ public class BulletHandler : MonoBehaviour
     [Header("Stats")]
     public SO_BulletStats bulletStats;
 
-    [HideInInspector]
     public GameObject bulletPrefab;
-    [HideInInspector]
+
     public int baseDamage;
-    [HideInInspector]
     public float explosionRange = 0f;
-    [HideInInspector]
     public int explosionDamage;
-    [HideInInspector]
     public int pierceMax;
-    [HideInInspector]
     public int splitMax;
-    [HideInInspector]
     public float splitAngle;
-    [HideInInspector]
     public float projectileSpeed;
-    [HideInInspector]
     public float bulletLifetime;
-    [HideInInspector]
     public float bulletGravity;
-    [HideInInspector]
     public bool useGravity;
-    [HideInInspector]
     public LayerMask hitMask;
 
     [HideInInspector]

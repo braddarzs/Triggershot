@@ -7,7 +7,7 @@ public class WeaponLoad : MonoBehaviour
     public WeaponID[] weaponIDs;
     public GadgetID[] gadgetIDs;
     [SerializeField] Transform weaponAnchor;
-    [SerializeField] Transform holster;
+    [SerializeField] Transform abilitiesParent;
     private void Awake()
     {
         int selectedWeaponID = ES3.Load<int>("WeaponID", 1);
@@ -22,18 +22,15 @@ public class WeaponLoad : MonoBehaviour
                 GetComponent<EquipmentHandler>().currentGun = instantiatedGun.GetComponent<GunHandler>();
             }
         }
-
         foreach (GadgetID gadgetID in gadgetIDs)
         {
             if (gadgetID.ID == selectedGadgetID)
             {
-                GameObject instantiatedGadget = Instantiate(gadgetID.gameObject, holster.transform.position, Quaternion.identity, holster);
+                GameObject instantiatedGadget = Instantiate(gadgetID.gameObject, abilitiesParent.transform.position, Quaternion.identity, abilitiesParent);
                 Gadget gadget = instantiatedGadget.GetComponent<Gadget>();
-
-                gadget.state = Gadget.GadgetState.Holstered;
-
+                Abilities abilitiesScript = abilitiesParent.GetComponent<Abilities>();
+                abilitiesScript.abilities[0] = gadget;
                 instantiatedGadget.SetActive(true);
-                GetComponent<EquipmentHandler>().currentGadget = gadget;
             }
         }
     }

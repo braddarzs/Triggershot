@@ -12,12 +12,9 @@ public class GrenadeGadget : Gadget
     [SerializeField] float verticalStrength = 15f;
     [SerializeField] float fuseTime = 1f;
 
-
-    public override void Use()
+    public override void Ability()
     {
-        if (grenadePrefab == null || currentGadgetCount <= 0 || onCooldown) return;
-
-        currentGadgetCount--;
+        if (grenadePrefab == null || onCooldown) return;
 
         GameObject grenade = Instantiate(
             grenadePrefab,
@@ -47,6 +44,6 @@ public class GrenadeGadget : Gadget
             grenadeScript.Init(explosiveDamage, explosiveRange, fuseTime);
         }
 
-        StartCoroutine(CooldownRoutine());
+        StartCoroutine(AbilityCooldownRoutine());
     }
 }
