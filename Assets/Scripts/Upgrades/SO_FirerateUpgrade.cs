@@ -12,7 +12,7 @@ public class SO_FirerateUpgrade : SO_UpgradeData
         GameObject gun = GameObject.FindGameObjectWithTag("Weapon");
         GunHandler gunHandler = gun.GetComponent<GunHandler>();
 
-        gunHandler.shotCooldown = gunHandler.shotCooldown *= firerateMultiplier;
+        //gunHandler.shotCooldown = gunHandler.shotCooldown *= firerateMultiplier;
 
 
         GameObject globalVolume = GameObject.FindGameObjectWithTag("GlobalVolume");

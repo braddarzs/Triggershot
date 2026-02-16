@@ -10,7 +10,7 @@ public class SO_SplitShotUpgrade : SO_UpgradeData
         GameObject gun = GameObject.FindGameObjectWithTag("Weapon");
         BulletHandler bulletHandler = gun.GetComponent<BulletHandler>();
 
-        bulletHandler.splitMax += splitAmount;
+        //bulletHandler.splitMax += splitAmount;
 
     }
 }

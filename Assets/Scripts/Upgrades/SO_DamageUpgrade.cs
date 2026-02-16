@@ -14,11 +14,11 @@ public class SO_DamageUpgrade : SO_UpgradeData
         GameObject gun = GameObject.FindGameObjectWithTag("Weapon");
         BulletHandler bulletHandler = gun.GetComponent<BulletHandler>();
 
-        float newDamage = bulletHandler.baseDamage * damageMultipler;
+        //float newDamage = bulletHandler.baseDamage * damageMultipler;
 
-        bulletHandler.baseDamage = Mathf.RoundToInt(newDamage);
+        //bulletHandler.baseDamage = Mathf.RoundToInt(newDamage);
 
-        Debug.Log(newDamage);
+        //Debug.Log(newDamage);
 
 
         GameObject globalVolume = GameObject.FindGameObjectWithTag("GlobalVolume");

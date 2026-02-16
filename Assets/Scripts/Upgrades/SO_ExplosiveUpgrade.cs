@@ -11,8 +11,8 @@ public class SO_ExplosiveUpgrade : SO_UpgradeData
         GameObject gun = GameObject.FindGameObjectWithTag("Weapon");
         BulletHandler bulletHandler = gun.GetComponent<BulletHandler>();
 
-        bulletHandler.explosionRange += explosionRangeIncrease;
-        bulletHandler.explosionDamage += explosionDamageIncrease;
+        //bulletHandler.explosionRange += explosionRangeIncrease;
+        //bulletHandler.explosionDamage += explosionDamageIncrease;
 
     }
 }
