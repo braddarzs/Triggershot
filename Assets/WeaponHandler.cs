@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class WeaponHandler : MonoBehaviour
 {
-    [Header("Bullet Settings")]
+    [Header("Bullet Stats")]
     public float FinalCritMultiplier
     {
         get
@@ -12,14 +12,8 @@ public class WeaponHandler : MonoBehaviour
             float value = baseWeaponStats.critMultiplier;
 
             foreach (var buff in activeBuffs)
-            {
-                if (buff.critMultiplier == 0) continue;
-
-                if (buff.isMultiplicative)
-                    value *= buff.critMultiplier;
-                else
-                    value += buff.critMultiplier;
-            }
+                if (buff is SO_WeaponBuff weaponBuff)
+                    value = statsHandler.ApplyModifier(value, weaponBuff.critMultiplier);
 
             return value;
         }
@@ -31,33 +25,21 @@ public class WeaponHandler : MonoBehaviour
             float value = baseWeaponStats.critChance;
 
             foreach (var buff in activeBuffs)
-            {
-                if (buff.critChance == 0) continue;
-
-                if (buff.isMultiplicative)
-                    value *= buff.critChance;
-                else
-                    value += buff.critChance;
-            }
+                if (buff is SO_WeaponBuff weaponBuff)
+                    value = statsHandler.ApplyModifier(value, weaponBuff.critChance);
 
             return value;
         }
     }
-    public int FinalDamage
+    public float FinalDamage
     {
         get
         {
-            int value = baseWeaponStats.baseDamage;
+            float value = baseWeaponStats.baseDamage;
 
             foreach (var buff in activeBuffs)
-            {
-                if (buff.baseDamage == 0) continue;
-
-                if (buff.isMultiplicative)
-                    value = Mathf.RoundToInt(value * buff.baseDamage);
-                else
-                    value += buff.baseDamage;
-            }
+                if (buff is SO_WeaponBuff weaponBuff)
+                    value = statsHandler.ApplyModifier(value, weaponBuff.baseDamage);
 
             return value;
         }
@@ -69,14 +51,8 @@ public class WeaponHandler : MonoBehaviour
             float value = baseWeaponStats.bulletGravity;
 
             foreach (var buff in activeBuffs)
-            {
-                if (buff.bulletGravity == 0) continue;
-
-                if (buff.isMultiplicative)
-                    value *= buff.bulletGravity;
-                else
-                    value += buff.bulletGravity;
-            }
+                if (buff is SO_WeaponBuff weaponBuff)
+                    value = statsHandler.ApplyModifier(value, weaponBuff.bulletGravity);
 
             return value;
         }
@@ -88,14 +64,8 @@ public class WeaponHandler : MonoBehaviour
             float value = baseWeaponStats.projectileSpeed;
 
             foreach (var buff in activeBuffs)
-            {
-                if (buff.projectileSpeed == 0) continue;
-
-                if (buff.isMultiplicative)
-                    value *= buff.projectileSpeed;
-                else
-                    value += buff.projectileSpeed;
-            }
+                if (buff is SO_WeaponBuff weaponBuff)
+                    value = statsHandler.ApplyModifier(value, weaponBuff.projectileSpeed);
 
             return value;
         }
@@ -107,46 +77,25 @@ public class WeaponHandler : MonoBehaviour
             float value = baseWeaponStats.bulletLifetime;
 
             foreach (var buff in activeBuffs)
-            {
-                if (buff.bulletLifetime == 0) continue;
-
-                if (buff.isMultiplicative)
-                    value *= buff.bulletLifetime;
-                else
-                    value += buff.bulletLifetime;
-            }
+                if (buff is SO_WeaponBuff weaponBuff)
+                    value = statsHandler.ApplyModifier(value, weaponBuff.bulletLifetime);
 
             return value;
         }
     }
 
-    public float explosionRange = 0f;
-    public int explosionDamage;
-
-    public int pierceMax = 0;
-    public int splitMax = 0;
-    public float splitAngle = 20f;
-
     public SO_BulletTracer bulletTracerConfig;
 
-    [Header("Weapon Settings")]
-
-    [Header("Gun Stats")]
-    public int FinalBulletsPerShot
+    [Header("Weapon Stats")]
+    public float FinalBulletsPerShot
     {
         get
         {
-            int value = baseWeaponStats.bulletsPerShot;
+            float value = baseWeaponStats.bulletsPerShot;
 
             foreach (var buff in activeBuffs)
-            {
-                if (buff.bulletsPerShot == 0) continue;
-
-                if (buff.isMultiplicative)
-                    value = Mathf.RoundToInt(value * buff.bulletsPerShot);
-                else
-                    value += buff.bulletsPerShot;
-            }
+                if (buff is SO_WeaponBuff weaponBuff)
+                    value = statsHandler.ApplyModifier(value, weaponBuff.bulletsPerShot);
 
             return value;
         }
@@ -158,14 +107,8 @@ public class WeaponHandler : MonoBehaviour
             Vector2 value = baseWeaponStats.spread;
 
             foreach (var buff in activeBuffs)
-            {
-                if (buff.spread == Vector2.zero) continue;
-
-                if (buff.isMultiplicative)
-                    value *= buff.spread;
-                else
-                    value += buff.spread;
-            }
+                if (buff is SO_WeaponBuff weaponBuff)
+                    value = statsHandler.ApplyModifier(value, weaponBuff.spread);
 
             return value;
         }
@@ -177,14 +120,8 @@ public class WeaponHandler : MonoBehaviour
             Vector2 value = baseWeaponStats.scopedSpread;
 
             foreach (var buff in activeBuffs)
-            {
-                if (buff.scopedSpread == Vector2.zero) continue;
-
-                if (buff.isMultiplicative)
-                    value *= buff.scopedSpread;
-                else
-                    value += buff.scopedSpread;
-            }
+                if (buff is SO_WeaponBuff weaponBuff)
+                    value = statsHandler.ApplyModifier(value, weaponBuff.scopedSpread);
 
             return value;
         }
@@ -196,14 +133,8 @@ public class WeaponHandler : MonoBehaviour
             Vector2 value = baseWeaponStats.recoil;
 
             foreach (var buff in activeBuffs)
-            {
-                if (buff.recoil == Vector2.zero) continue;
-
-                if (buff.isMultiplicative)
-                    value *= buff.recoil;
-                else
-                    value += buff.recoil;
-            }
+                if (buff is SO_WeaponBuff weaponBuff)
+                    value = statsHandler.ApplyModifier(value, weaponBuff.recoil);
 
             return value;
         }
@@ -215,33 +146,21 @@ public class WeaponHandler : MonoBehaviour
             Vector2 value = baseWeaponStats.scopedRecoil;
 
             foreach (var buff in activeBuffs)
-            {
-                if (buff.scopedRecoil == Vector2.zero) continue;
-
-                if (buff.isMultiplicative)
-                    value *= buff.scopedRecoil;
-                else
-                    value += buff.scopedRecoil;
-            }
+                if (buff is SO_WeaponBuff weaponBuff)
+                    value = statsHandler.ApplyModifier(value, weaponBuff.scopedRecoil);
 
             return value;
         }
     }
-    public int FinalMagazineSize
+    public float FinalMagazineSize
     {
         get
         {
-            int value = baseWeaponStats.magazineSize;
+            float value = baseWeaponStats.magazineSize;
 
             foreach (var buff in activeBuffs)
-            {
-                if (buff.magazineSize == 0) continue;
-
-                if (buff.isMultiplicative)
-                    value = Mathf.RoundToInt(value * buff.magazineSize);
-                else
-                    value += buff.magazineSize;
-            }
+                if (buff is SO_WeaponBuff weaponBuff)
+                    value = statsHandler.ApplyModifier(value, weaponBuff.magazineSize);
 
             return value;
         }
@@ -253,14 +172,8 @@ public class WeaponHandler : MonoBehaviour
             float value = baseWeaponStats.reloadTime;
 
             foreach (var buff in activeBuffs)
-            {
-                if (buff.reloadTime == 0) continue;
-
-                if (buff.isMultiplicative)
-                    value *= buff.reloadTime;
-                else
-                    value += buff.reloadTime;
-            }
+                if (buff is SO_WeaponBuff weaponBuff)
+                    value = statsHandler.ApplyModifier(value, weaponBuff.reloadTime);
 
             return value;
         }
@@ -272,14 +185,75 @@ public class WeaponHandler : MonoBehaviour
             float value = baseWeaponStats.shotCooldown;
 
             foreach (var buff in activeBuffs)
-            {
-                if (buff.shotCooldown == 0) continue;
+                if (buff is SO_WeaponBuff weaponBuff)
+                    value = statsHandler.ApplyModifier(value, weaponBuff.shotCooldown);
 
-                if (buff.isMultiplicative)
-                    value *= buff.shotCooldown;
-                else
-                    value += buff.shotCooldown;
-            }
+            return value;
+        }
+    }
+
+    [Header("Upgrade Stats")]
+    public float FinalExplosionRange
+    {
+        get
+        {
+            float value = baseWeaponStats.explosionRange;
+
+            foreach (var buff in activeBuffs)
+                if (buff is SO_WeaponBuff weaponBuff)
+                    value = statsHandler.ApplyModifier(value, weaponBuff.explosionRange);
+
+            return value;
+        }
+    }
+    public float FinalExplosionDamage
+    {
+        get
+        {
+            float value = baseWeaponStats.explosionDamage;
+
+            foreach (var buff in activeBuffs)
+                if (buff is SO_WeaponBuff weaponBuff)
+                    value = statsHandler.ApplyModifier(value, weaponBuff.explosionDamage);
+
+            return value;
+        }
+    }
+    public float FinalPierceMax
+    {
+        get
+        {
+            float value = baseWeaponStats.pierceMax;
+
+            foreach (var buff in activeBuffs)
+                if (buff is SO_WeaponBuff weaponBuff)
+                    value = statsHandler.ApplyModifier(value, weaponBuff.pierceMax);
+
+            return value;
+        }
+    }
+    public float FinalSplitMax
+    {
+        get
+        {
+            float value = baseWeaponStats.splitMax;
+
+            foreach (var buff in activeBuffs)
+                if (buff is SO_WeaponBuff weaponBuff)
+                    value = statsHandler.ApplyModifier(value, weaponBuff.splitMax);
+
+            return value;
+        }
+    }
+    public float FinalSplitAngle
+    {
+        get
+        {
+            float value = baseWeaponStats.splitAngle;
+
+            foreach (var buff in activeBuffs)
+                if (buff is SO_WeaponBuff weaponBuff)
+                    value = statsHandler.ApplyModifier(value, weaponBuff.splitAngle);
 
             return value;
         }
@@ -287,29 +261,15 @@ public class WeaponHandler : MonoBehaviour
 
     public bool automatic;
 
-    public SO_WeaponBuff baseWeaponStats;
+    public SO_WeaponStats baseWeaponStats;
 
-    public List<SO_WeaponBuff> activeBuffs = new List<SO_WeaponBuff>();
+    public List<SO_Buff> activeBuffs = new List<SO_Buff>();
 
-    public void ApplyBuff(SO_WeaponBuff weaponBuff)
+    public StatsHandler statsHandler;
+
+    private void Start()
     {
-        activeBuffs.Add(weaponBuff);
-
-        if(weaponBuff.temporaryDuration > 0)
-        {
-            StartCoroutine(RemoveBuffAfterDuration(weaponBuff,weaponBuff.temporaryDuration));
-        }
+        statsHandler = GetComponent<StatsHandler>();
     }
-
-    public void RemoveBuff(SO_WeaponBuff weaponBuff)
-    {
-        activeBuffs.Remove(weaponBuff);
-    }
-
-    private IEnumerator RemoveBuffAfterDuration(SO_WeaponBuff weaponBuff,float duration)
-    {
-        yield return new WaitForSeconds(duration);
-        activeBuffs.Remove(weaponBuff);
-    } 
 
 }

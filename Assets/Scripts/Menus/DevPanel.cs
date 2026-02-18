@@ -49,11 +49,11 @@ public class DevPanel : MonoBehaviour
         
         if(!infiniteDamageState)
         {
-            weaponHandler.ApplyBuff(infiniteDamageBuff);
+            weaponHandler.statsHandler.ApplyBuff(weaponHandler.activeBuffs,infiniteDamageBuff);
         }
         else
         {
-            weaponHandler.RemoveBuff(infiniteDamageBuff);
+            weaponHandler.statsHandler.RemoveBuff(weaponHandler.activeBuffs,infiniteDamageBuff);
         }
         
     }

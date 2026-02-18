@@ -7,21 +7,18 @@ using static PlayerController;
 [RequireComponent(typeof(Rigidbody))]
 public class Jump : MonoBehaviour
 {
-    public float verticalJumpForce = 6.5f;
-    public float horizontalJumpForce = 6.5f;
-
-    public float verticalSlideJumpForce = 6.5f;
-    public float horizontalSlideJumpForce = 6.5f;
 
     Rigidbody rb;
     bool jumpQueued;
     private bool dashJumpQueued;
     public InputActionReference jumpAction;
     private PlayerController playerController;
+    private PlayerStatsHandler playerStatsHandler;
     private bool jumpStarting;
     private void Start()
     {
         playerController = GetComponent<PlayerController>();
+        playerStatsHandler = GetComponent<PlayerStatsHandler>();
     }
 
     void Awake() => rb = GetComponent<Rigidbody>();
@@ -78,7 +75,7 @@ public class Jump : MonoBehaviour
         Vector3 v = rb.linearVelocity;
         v.y = 0f;
         rb.linearVelocity = v;
-        rb.linearVelocity += Vector3.up * verticalJumpForce;
+        rb.linearVelocity += Vector3.up * playerStatsHandler.FinalVerticalJump;
         jumpQueued = false;
 
         jumpStarting = true;
@@ -94,7 +91,7 @@ public class Jump : MonoBehaviour
         Vector3 v = rb.linearVelocity;
         v.y = 0f;
         rb.linearVelocity = v;
-        rb.linearVelocity += (Vector3.up * verticalSlideJumpForce + transform.forward * horizontalSlideJumpForce);
+        rb.linearVelocity += (Vector3.up * playerStatsHandler.FinalVerticalSlideJump + transform.forward * playerStatsHandler.FinalHorizontalSlideJump);
         dashJumpQueued = false;
 
         jumpStarting = true;

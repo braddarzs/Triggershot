@@ -5962,6 +5962,7 @@ GameObject:
   - component: {fileID: 1072206585309574265}
   - component: {fileID: 6117912692704467551}
   - component: {fileID: 5659565303855251192}
+  - component: {fileID: 5721070502100991269}
   - component: {fileID: 3620480886175847203}
   - component: {fileID: 8921669545407282185}
   - component: {fileID: -4572362192032688052}
@@ -6036,6 +6037,18 @@ MonoBehaviour:
   WeaponHandler: {fileID: 3620480886175847203}
   bulletPrefab: {fileID: 772558291871935504, guid: a7a037815eede224eaffacb111803468, type: 3}
   bulletTracerConfig: {fileID: 0}
+--- !u!114 &5721070502100991269
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8581644132354972976}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a2315c1e631b5d478f65a57edeadc52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &3620480886175847203
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6048,15 +6061,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 068170dc21bb50d4389ea2d1bddc306b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  explosionRange: 0
-  explosionDamage: 0
-  pierceMax: 0
-  splitMax: 0
-  splitAngle: 20
   bulletTracerConfig: {fileID: 11400000, guid: 8b47c55d0c7dc0a42b49b8b5feb4aa5d, type: 2}
   automatic: 0
-  baseWeaponStats: {fileID: 11400000, guid: 36343a35edba08a438d183a6d099554b, type: 2}
+  baseWeaponStats: {fileID: 11400000, guid: 7b2834f24818df7449f5d23f7ee60093, type: 2}
   activeBuffs: []
+  statsHandler: {fileID: 5721070502100991269}
 --- !u!82 &8921669545407282185
 AudioSource:
   m_ObjectHideFlags: 0

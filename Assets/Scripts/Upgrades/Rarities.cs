@@ -18,4 +18,18 @@ public enum UpgradeGroup
     Heal,
     Bullet
 }
+public enum UpgradeType
+{
+    Dash,
+    Slide,
+    Health,
+    Heal,
+    Speed,
+    Damage,
+    Firerate,
+    Magazine,
+    Pierce,
+    Explosion
+}
+
 

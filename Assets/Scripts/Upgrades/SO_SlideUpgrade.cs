@@ -9,14 +9,18 @@ public class SO_SlideUpgrade : SO_UpgradeData
     public float slideSpeedMultiplierIncrease;
 
     public float slideControlMultiplierIncrease;
+
+    public SO_PlayerBuff slideBuff;
     public override void ApplyUpgrade()
     {
         GameObject player = GameObject.FindGameObjectWithTag("Player");
-        Slide playerSlide = player.GetComponent<Slide>();
+        PlayerStatsHandler playerStatsHandler = player.GetComponent<PlayerStatsHandler>();
 
-        playerSlide.slideForce *= slideSpeedMultiplierIncrease;
+        /*
+        playerStatsHandler.slideForce *= slideSpeedMultiplierIncrease;
         playerSlide.slideMaxSpeed *= slideSpeedMultiplierIncrease;
         playerSlide.slideSteerStrength *= slideControlMultiplierIncrease;
+        */
 
     }
 

@@ -222,7 +222,7 @@ public class GunHandler : MonoBehaviour
         }
 
         shotsInMagazine--;
-        Events.PlayerEvents.UpdateBullets?.Invoke(shotsInMagazine, WeaponHandler.FinalMagazineSize);
+        Events.PlayerEvents.UpdateBullets?.Invoke(shotsInMagazine, Convert.ToInt32(WeaponHandler.FinalMagazineSize));
         Events.SoundEvents.PlaySound?.Invoke(gunStats.shotSound, gameObject, transform.position, false, .4f, 1f, 1f);
     }
 
@@ -254,8 +254,8 @@ public class GunHandler : MonoBehaviour
         reloadFeedback.PlayFeedbacks();
 
         yield return new WaitForSeconds(WeaponHandler.FinalReloadTime);
-        shotsInMagazine = WeaponHandler.FinalMagazineSize;
-        Events.PlayerEvents.UpdateBullets?.Invoke(shotsInMagazine, WeaponHandler.FinalMagazineSize);
+        shotsInMagazine = Convert.ToInt32(WeaponHandler.FinalMagazineSize);
+        Events.PlayerEvents.UpdateBullets?.Invoke(shotsInMagazine, Convert.ToInt32(WeaponHandler.FinalMagazineSize));
         state = GunState.Idle;
     }
 

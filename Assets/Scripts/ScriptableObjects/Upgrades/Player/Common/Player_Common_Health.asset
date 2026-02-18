@@ -10,13 +10,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a544247fda6e61a428c7c07aad294a9b, type: 3}
-  m_Name: Rare_HealthUpgrade
+  m_Name: Player_Common_Health
   m_EditorClassIdentifier: 
-  upgradeName: Big Max Health
+  upgradeName: Fortify
   upgradeDescription: Increase your max health by < size = 150 %>< color =#ff0000><b>
-    50 </size ></b></color> hitpoints.
+    50 </size ></b></color> hitpoints and heal for that much. But, move 50% slower
   upgradeImage: {fileID: 21300000, guid: ce301ea987bc4f8459e670687d09b6a3, type: 3}
-  upgradeRarity: 1
-  upgradeGroup: 5
+  upgradeRarity: 0
+  upgradeTypesToDisable: 
+  upgradeGroup: 6
+  upgradeType: 2
   repeatable: 1
   maxHealthIncrease: 50
+  buff: {fileID: 11400000, guid: eea0451c732b9174e91d1d97808783f4, type: 2}

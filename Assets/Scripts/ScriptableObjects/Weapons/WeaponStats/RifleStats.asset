@@ -9,14 +9,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f3d69b6e0dd5405479d807205c2278f4, type: 3}
+  m_Script: {fileID: 11500000, guid: 25a11c8b7c713454a82c98328ccfe979, type: 3}
   m_Name: RifleStats
   m_EditorClassIdentifier: 
-  isSettingsInit: 0
-  temporaryDuration: 0
-  isMultiplicative: 0
-  critMultiplier: 1
-  critChance: 0
+  critMultiplier: 1.5
+  critChance: 0.2
   baseDamage: 50
   projectileSpeed: 70
   bulletLifetime: 2
@@ -33,3 +30,8 @@ MonoBehaviour:
   magazineSize: 8
   reloadTime: 2
   shotCooldown: 0.5
+  explosionRange: 0
+  explosionDamage: 0
+  pierceMax: 1
+  splitMax: 0
+  splitAngle: 20

@@ -17,6 +17,7 @@ public class UpgradeManager : MonoBehaviour
 
     public UpgradeScreen upgradeScreen;
     public List<SO_UpgradeData> currentUpgrades = new List<SO_UpgradeData>();
+    private HashSet<UpgradeType> disabledTypes = new HashSet<UpgradeType>();
 
     private void OnEnable()
     {
@@ -119,37 +120,35 @@ public class UpgradeManager : MonoBehaviour
         return null;
     }
 
-    private SO_UpgradeData ChooseUniqueUpgrade(UpgradeTable table, HashSet<UpgradeGroup> usedGroups)
+    private SO_UpgradeData ChooseUniqueUpgrade(
+    UpgradeTable table,
+    HashSet<UpgradeGroup> usedGroups)
     {
         List<int> availableIndexes = new List<int>();
-        for (int i = 0; i < table.Upgrades.Length; i++) availableIndexes.Add(i);
+        for (int i = 0; i < table.Upgrades.Length; i++)
+            availableIndexes.Add(i);
 
         while (availableIndexes.Count > 0)
         {
             int randomIndex = Random.Range(0, availableIndexes.Count);
             int upgradeIndex = availableIndexes[randomIndex];
             availableIndexes.RemoveAt(randomIndex);
+
             SO_UpgradeData candidate = table.Upgrades[upgradeIndex];
 
-            if(!candidate.repeatable)
-            {
-                bool alreadyOwned = false;
-                foreach (SO_UpgradeData upgrade in currentUpgrades)
-                {
-                    if (upgrade == candidate)
-                    {
-                        alreadyOwned = true;
-                        break;
-                    }
-                } if (alreadyOwned) continue;
-            }
+            if (disabledTypes.Contains(candidate.upgradeType))
+                continue;
 
-            if (!usedGroups.Contains(candidate.upgradeGroup))
-            {
-                usedGroups.Add(candidate.upgradeGroup);
-                return candidate;
-            }
+            if (!candidate.repeatable && currentUpgrades.Contains(candidate))
+                continue;
+
+            if (usedGroups.Contains(candidate.upgradeGroup))
+                continue;
+
+            usedGroups.Add(candidate.upgradeGroup);
+            return candidate;
         }
+
         return null;
     }
 
@@ -157,6 +156,13 @@ public class UpgradeManager : MonoBehaviour
     {
         currentUpgrades.Add(upgrade);
         upgrade.ApplyUpgrade();
+
+        if (upgrade.upgradeTypesToDisable != null)
+        {
+            foreach (var type in upgrade.upgradeTypesToDisable)
+                disabledTypes.Add(type);
+        }
+
 
         upgradeFeedback.PlayFeedbacks();
     }

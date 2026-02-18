@@ -7,19 +7,13 @@ using static UnityEngine.Rendering.DebugUI;
 public class SO_DamageUpgrade : SO_UpgradeData
 {
     [Header("Values")]
-    [Tooltip("e.g 1.2 = 120%")]
-    public float damageMultipler;
+    public SO_WeaponBuff buff;
     public override void ApplyUpgrade()
     {
         GameObject gun = GameObject.FindGameObjectWithTag("Weapon");
-        BulletHandler bulletHandler = gun.GetComponent<BulletHandler>();
+        WeaponHandler weaponHandler = gun.GetComponent<WeaponHandler>();
 
-        //float newDamage = bulletHandler.baseDamage * damageMultipler;
-
-        //bulletHandler.baseDamage = Mathf.RoundToInt(newDamage);
-
-        //Debug.Log(newDamage);
-
+        weaponHandler.statsHandler.ApplyBuff(weaponHandler.activeBuffs, buff);
 
         GameObject globalVolume = GameObject.FindGameObjectWithTag("GlobalVolume");
 
