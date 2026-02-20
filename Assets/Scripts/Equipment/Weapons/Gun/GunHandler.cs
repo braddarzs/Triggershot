@@ -32,6 +32,8 @@ public class GunHandler : MonoBehaviour
     private float minAimCollisionDistance = 10f;
     private float maxAimCollisionDistance = 100f;
 
+    public Action OnFired;
+
 
     [Header("Feedback")]
     public MMF_Player shootFeedback;
@@ -185,7 +187,7 @@ public class GunHandler : MonoBehaviour
         
         if (state == GunState.Holstered) return;
         StartCoroutine(ShotCooldown());
-
+        OnFired.Invoke();
         shootFeedback.PlayFeedbacks();
 
         ApplyRecoil();
