@@ -1,4 +1,6 @@
 
+using UnityEditor;
+
 public enum Rarity
 {
     Common,
@@ -29,7 +31,8 @@ public enum UpgradeType
     Firerate,
     Magazine,
     Pierce,
-    Explosion
+    Explosion,
+    Turtle
 }
 
 
