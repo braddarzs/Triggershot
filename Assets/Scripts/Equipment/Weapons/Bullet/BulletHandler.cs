@@ -1,3 +1,4 @@
+using MoreMountains.Feedbacks;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -18,14 +19,15 @@ public class BulletHandler : MonoBehaviour
     [SerializeField] WeaponHandler WeaponHandler;
 
     public GameObject bulletPrefab;
+    [SerializeField] SO_WeaponEventsChannel weaponEventsChannel;
+    [SerializeField] MMF_Player damageNumbersFeedback;
 
     [HideInInspector]
     public SO_BulletTracer bulletTracerConfig;
 
     public List<Action<Transform,Vector3, GameObject>> OnBulletSpawned = new List<Action<Transform, Vector3, GameObject>>();
 
-    public List<Func<GameObject, GameObject, Vector3, Vector3, bool>> OnBulletCollision =
-    new List<Func<GameObject, GameObject, Vector3, Vector3, bool>>();
+    public List<Func<GameObject, GameObject, Vector3, Vector3, bool>> OnBulletCollision = new List<Func<GameObject, GameObject, Vector3, Vector3, bool>>();
 
     private void Awake()
     {
@@ -142,10 +144,16 @@ public class BulletHandler : MonoBehaviour
             ParticleManager.SpawnParticles(bloodParticles, objectCollided, hitPoint, Quaternion.LookRotation(-normal), false, 3f);
 
             int finalDamage = Convert.ToInt32(WeaponHandler.FinalDamage);
-            if (Random.Range(0,1) <= WeaponHandler.FinalCritChance)
+            bool isCrit = Random.value <= WeaponHandler.FinalCritChance;
+
+            if (isCrit)
             {
-                int damage = Mathf.FloorToInt(finalDamage * WeaponHandler.FinalCritMultiplier);
+                finalDamage = Mathf.FloorToInt(finalDamage * WeaponHandler.FinalCritMultiplier);
             }
+
+            weaponEventsChannel?.OnBulletHit?.Invoke(isCrit);
+
+            damageNumbersFeedback?.PlayFeedbacks(hitPoint, finalDamage);
             objectHealth.ChangeHealth(-finalDamage, hitPoint);
         }
 

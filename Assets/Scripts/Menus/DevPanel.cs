@@ -60,7 +60,7 @@ public class DevPanel : MonoBehaviour
 
     public void PromptUpgrade()
     {
-        Events.UpgradeEvents.TriggerUpgrade?.Invoke("Player");
+        Events.UpgradeEvents.TriggerUpgrade?.Invoke("Weapon");
         devPanel.SetActive(false);
     }
 

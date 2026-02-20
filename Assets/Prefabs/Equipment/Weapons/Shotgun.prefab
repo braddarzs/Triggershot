@@ -6043,19 +6043,13 @@ MonoBehaviour:
   bulletOrigin: {fileID: 184965794869600182}
   mainCamera: {fileID: 0}
   animator: {fileID: -3647366387337690074}
+  crosshair: {fileID: 11400000, guid: e76e3dbcb8ab45447835fc037ef89559, type: 2}
   bulletHandler: {fileID: -8089403496628895353}
+  WeaponHandler: {fileID: 0}
   shotsInMagazine: 0
+  weaponEvents: {fileID: 11400000, guid: 7eeb1dffd7e9d1640be23e960c1ceece, type: 2}
   shootFeedback: {fileID: 2631749250022699772}
   reloadFeedback: {fileID: 1557610061780567805}
-  bulletsPerShot: 0
-  spread: {x: 0, y: 0}
-  scopedSpread: {x: 0, y: 0}
-  recoil: {x: 0, y: 0}
-  scopedRecoil: {x: 0, y: 0}
-  magazineSize: 0
-  reloadTime: 0
-  shotCooldown: 0
-  automatic: 0
   state: 1
 --- !u!114 &-8089403496628895353
 MonoBehaviour:
@@ -6073,21 +6067,8 @@ MonoBehaviour:
   missBulletSound: {fileID: 8300000, guid: 503b41e5f2b61dc4fb927a853bc71918, type: 3}
   hitBulletSound: {fileID: 8300000, guid: 4944bb09dc1bca24cacba0cc4489615f, type: 3}
   explosionParticles: {fileID: 3575726492309335703, guid: 4f9feee4f956ed744a7e21c207abad5a, type: 3}
-  bulletStats: {fileID: 11400000, guid: 6c8f3bceb6fc4b94d8493c38c061020c, type: 2}
+  WeaponHandler: {fileID: 0}
   bulletPrefab: {fileID: 0}
-  baseDamage: 0
-  explosionRange: 0
-  explosionDamage: 0
-  pierceMax: 0
-  splitMax: 0
-  splitAngle: 0
-  projectileSpeed: 0
-  bulletLifetime: 0
-  bulletGravity: 0
-  useGravity: 0
-  hitMask:
-    serializedVersion: 2
-    m_Bits: 0
   bulletTracerConfig: {fileID: 0}
 --- !u!114 &7603155875321700564
 MonoBehaviour:

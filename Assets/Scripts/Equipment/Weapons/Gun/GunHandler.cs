@@ -19,6 +19,7 @@ public class GunHandler : MonoBehaviour
     public GameObject bulletOrigin;
     [SerializeField] Camera mainCamera;
     [SerializeField] Animator animator;
+    [SerializeField] SO_Crosshair crosshair;
     private Look look;
 
     [Header("Bullet")]
@@ -33,7 +34,7 @@ public class GunHandler : MonoBehaviour
     private float maxAimCollisionDistance = 100f;
 
     public Action OnFired;
-
+    public SO_WeaponEventsChannel weaponEvents;
 
     [Header("Feedback")]
     public MMF_Player shootFeedback;
@@ -99,6 +100,7 @@ public class GunHandler : MonoBehaviour
     {
         reloadAction.action.Enable();
         fireAction.action.Enable();
+        weaponEvents.OnWeaponInitialized?.Invoke(crosshair);
     }
 
     private void OnFire(InputAction.CallbackContext ctx)
@@ -187,7 +189,7 @@ public class GunHandler : MonoBehaviour
         
         if (state == GunState.Holstered) return;
         StartCoroutine(ShotCooldown());
-        OnFired.Invoke();
+        OnFired?.Invoke();
         shootFeedback.PlayFeedbacks();
 
         ApplyRecoil();

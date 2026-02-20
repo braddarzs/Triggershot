@@ -32,7 +32,8 @@ public enum UpgradeType
     Magazine,
     Pierce,
     Explosion,
-    Turtle
+    Turtle,
+    Crit
 }
 
 
