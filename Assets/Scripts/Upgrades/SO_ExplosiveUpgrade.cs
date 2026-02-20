@@ -4,15 +4,13 @@ using UnityEngine.Rendering;
 [CreateAssetMenu(menuName = "Upgrades/Bullets/Explosion")]
 public class SO_ExplosiveUpgrade : SO_UpgradeData
 {
-    [SerializeField] float explosionRangeIncrease;
-    [SerializeField] int explosionDamageIncrease;
+    public SO_Buff buff;
     public override void ApplyUpgrade()
     {
         GameObject gun = GameObject.FindGameObjectWithTag("Weapon");
-        BulletHandler bulletHandler = gun.GetComponent<BulletHandler>();
+        WeaponHandler weaponHandler = gun.GetComponent<WeaponHandler>();
 
-        bulletHandler.explosionRange += explosionRangeIncrease;
-        bulletHandler.explosionDamage += explosionDamageIncrease;
+        weaponHandler.statsHandler.ApplyBuff(weaponHandler.activeBuffs, buff);
 
     }
 }

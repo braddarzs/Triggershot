@@ -10,7 +10,7 @@ public class SO_PiercingUpgrade : SO_UpgradeData
         GameObject gun = GameObject.FindGameObjectWithTag("Weapon");
         BulletHandler bulletHandler = gun.GetComponent<BulletHandler>();
 
-        bulletHandler.pierceMax += pieceTargetsIncrease;
+       // bulletHandler.pierceMax += pieceTargetsIncrease;
 
     }
 }

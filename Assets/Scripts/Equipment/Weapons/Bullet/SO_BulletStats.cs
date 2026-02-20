@@ -5,6 +5,8 @@ public class SO_BulletStats : ScriptableObject
 {
     public GameObject bulletPrefab;
 
+    public float critMultiplier;
+    public float critChance;
     public int baseDamage;
     public bool useGravity;
     public float gravityScale;

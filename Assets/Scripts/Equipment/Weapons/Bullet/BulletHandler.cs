@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 using static ES3;
+using Random = UnityEngine.Random;
 
 public class BulletHandler : MonoBehaviour
 {
@@ -14,21 +15,9 @@ public class BulletHandler : MonoBehaviour
     [SerializeField] GameObject explosionParticles;
 
     [Header("Stats")]
-    public SO_BulletStats bulletStats;
+    [SerializeField] WeaponHandler WeaponHandler;
 
     public GameObject bulletPrefab;
-
-    public int baseDamage;
-    public float explosionRange = 0f;
-    public int explosionDamage;
-    public int pierceMax;
-    public int splitMax;
-    public float splitAngle;
-    public float projectileSpeed;
-    public float bulletLifetime;
-    public float bulletGravity;
-    public bool useGravity;
-    public LayerMask hitMask;
 
     [HideInInspector]
     public SO_BulletTracer bulletTracerConfig;
@@ -40,20 +29,6 @@ public class BulletHandler : MonoBehaviour
 
     private void Awake()
     {
-        bulletPrefab = bulletStats.bulletPrefab;
-        baseDamage = bulletStats.baseDamage;
-        explosionRange = bulletStats.explosionRange;
-        explosionDamage = bulletStats.explosionDamage;
-        pierceMax = bulletStats.pierceMax;
-        splitMax = bulletStats.splitMax;
-        splitAngle = bulletStats.splitAngle;
-        bulletTracerConfig = bulletStats.bulletTracerConfig;
-        projectileSpeed = bulletStats.projectileSpeed;
-        bulletLifetime = bulletStats.bulletLifetime;
-        bulletGravity = bulletStats.gravityScale;
-        useGravity = bulletStats.useGravity;
-        hitMask = bulletStats.hitMask;
-
         OnBulletCollision.Add(HandleCollisionExplosion);
         OnBulletCollision.Add(HandleCollisionPierce);
         OnBulletSpawned.Add(HandleSpawnedSplitShot);
@@ -88,22 +63,22 @@ public class BulletHandler : MonoBehaviour
 
     public IEnumerator SimulateBullet(GameObject bullet, Vector3 direction)
     {
-        Vector3 velocity = direction * projectileSpeed;
+        Vector3 velocity = direction * WeaponHandler.FinalProjectileSpeed;
         Vector3 position = bullet.transform.position;
 
-        float lifetime = bulletLifetime;
+        float lifetime = WeaponHandler.FinalBulletLifetime;
 
         while (lifetime > 0f)
         {
             float delta = Time.deltaTime;
             lifetime -= delta;
 
-            if (useGravity)
-                velocity += Vector3.down * bulletGravity * delta;
+            if (WeaponHandler.baseWeaponStats.useGravity)
+                velocity += Vector3.down * WeaponHandler.FinalGravityScale * delta;
 
             Vector3 nextPos = position + velocity * delta;
 
-            if (Physics.Raycast(position, (nextPos - position).normalized, out RaycastHit hit, Vector3.Distance(position, nextPos), hitMask, QueryTriggerInteraction.Ignore))
+            if (Physics.Raycast(position, (nextPos - position).normalized, out RaycastHit hit, Vector3.Distance(position, nextPos), WeaponHandler.baseWeaponStats.hitMask, QueryTriggerInteraction.Ignore))
             {
                 HandleCollision(bullet, hit.transform.gameObject, hit.point, hit.normal);
             }
@@ -121,7 +96,7 @@ public class BulletHandler : MonoBehaviour
 
     private void HandleSpawnedSplitShot(Transform bulletOrigin, Vector3 shootDirection, GameObject bullet)
     {
-        if (splitMax <= 0 || bullet.GetComponent<BulletCondition>().canSplit == false) return; 
+        if (WeaponHandler.FinalSplitMax <= 0 || bullet.GetComponent<BulletCondition>().canSplit == false) return; 
         StartCoroutine(SplitShotRoutine(bulletOrigin, shootDirection,bullet));
     }
 
@@ -132,12 +107,12 @@ public class BulletHandler : MonoBehaviour
         if (bullet == null)
             yield break;
 
-        float angleStep = (splitMax > 1) ? splitAngle / (splitMax - 1) : 0f;
-        float startAngle = -splitAngle * 0.5f;
+        float angleStep = (WeaponHandler.FinalSplitMax > 1) ? WeaponHandler.FinalSplitAngle / (WeaponHandler.FinalSplitMax - 1) : 0f;
+        float startAngle = -WeaponHandler.FinalSplitAngle * 0.5f;
 
         Vector3 baseDir = shootDirection.normalized;
 
-        for (int i = 0; i < splitMax; i++)
+        for (int i = 0; i < WeaponHandler.FinalSplitMax; i++)
         {
             float angle = startAngle + angleStep * i;
 
@@ -165,7 +140,13 @@ public class BulletHandler : MonoBehaviour
         if (objectHealth != null)
         {
             ParticleManager.SpawnParticles(bloodParticles, objectCollided, hitPoint, Quaternion.LookRotation(-normal), false, 3f);
-            objectHealth.ChangeHealth(-baseDamage, hitPoint);
+
+            int finalDamage = Convert.ToInt32(WeaponHandler.FinalDamage);
+            if (Random.Range(0,1) <= WeaponHandler.FinalCritChance)
+            {
+                int damage = Mathf.FloorToInt(finalDamage * WeaponHandler.FinalCritMultiplier);
+            }
+            objectHealth.ChangeHealth(-finalDamage, hitPoint);
         }
 
         bool destroyBullet = true;
@@ -186,9 +167,9 @@ public class BulletHandler : MonoBehaviour
 
     private bool HandleCollisionExplosion(GameObject bullet, GameObject objectCollided, Vector3 hitPoint, Vector3 normal)
     {
-        if (explosionRange <= 0f) return true;
+        if (WeaponHandler.FinalExplosionRange <= 0f) return true;
 
-        Collider[] objectsHit = Physics.OverlapSphere(hitPoint, explosionRange, hitMask);
+        Collider[] objectsHit = Physics.OverlapSphere(hitPoint, WeaponHandler.FinalExplosionRange, WeaponHandler.baseWeaponStats.hitMask);
 
         ParticleManager.SpawnParticles(explosionParticles, objectCollided, hitPoint, Quaternion.LookRotation(Vector3.zero), false, 1f);
 
@@ -199,7 +180,7 @@ public class BulletHandler : MonoBehaviour
             {
 
                 Events.SoundEvents.PlaySound?.Invoke(hitBulletSound, objectCollided, hitPoint, true, 1f, 0.8f, 1f);
-                health.ChangeHealth(-explosionDamage,hitPoint);
+                health.ChangeHealth(-Convert.ToInt32(WeaponHandler.FinalExplosionDamage), hitPoint);
             }
         }
 
@@ -208,12 +189,12 @@ public class BulletHandler : MonoBehaviour
 
     private bool HandleCollisionPierce(GameObject bullet, GameObject objectCollided, Vector3 hitPoint, Vector3 normal)
     {
-        if (pierceMax <= 0) return true;
+        if (WeaponHandler.FinalSplitMax <= 0) return true;
 
         BulletCondition bulletCondition = bullet.GetComponent<BulletCondition>();
         HealthComponent objectHealth = objectCollided.GetComponent<HealthComponent>();
 
-        if (pierceMax <= bulletCondition.targetsPierced || objectHealth == null)
+        if (WeaponHandler.FinalPierceMax <= bulletCondition.targetsPierced || objectHealth == null)
         {
             return true;
         }

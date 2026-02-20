@@ -9,7 +9,6 @@ public class Slide : MonoBehaviour
     public InputActionReference slideAction;
 
     [Header("Slide Values")]
-    public float slideForce = 10f;
     public float slideCancelSpeed = 1.5f;
     public float slideSpeedRequired = 3f;
     public float slideCooldown = 2f;
@@ -20,15 +19,16 @@ public class Slide : MonoBehaviour
     Rigidbody rb;
     private CameraFOVChanger cameraFOVChanger;
     private PlayerController playerController;
+    private PlayerStatsHandler playerStatsHandler;
     private bool onCooldown;
     private bool pendingSlide;
 
-    public float slideSteerStrength = 8f;
     public float slideMaxSpeed = 12f;
 
     private void Start()
     {
         playerController = GetComponent<PlayerController>();
+        playerStatsHandler = GetComponent<PlayerStatsHandler>();
         cameraFOVChanger = GetComponent<CameraFOVChanger>();
         rb = GetComponent<Rigidbody>();
     }
@@ -103,7 +103,7 @@ public class Slide : MonoBehaviour
 
         Vector3 currentDir = horizontalVel.normalized;
 
-        Vector3 newDir = Vector3.Lerp(currentDir, targetDir, slideSteerStrength * Time.deltaTime).normalized;
+        Vector3 newDir = Vector3.Lerp(currentDir, targetDir, playerStatsHandler.FinalSlideSteer * Time.deltaTime).normalized;
 
         Vector3 newHorizontal = newDir * Mathf.Min(speed, slideMaxSpeed);
 
@@ -118,7 +118,7 @@ public class Slide : MonoBehaviour
         Vector3 v = rb.linearVelocity;
         v.y = 0f;
         rb.linearVelocity = v;
-        rb.linearVelocity += transform.forward * slideForce;
+        rb.linearVelocity += transform.forward * playerStatsHandler.FinalSlideForce;
 
         StartCoroutine(Cooldown());
         yield return new WaitForSeconds(0.1f);

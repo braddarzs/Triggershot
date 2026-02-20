@@ -5962,6 +5962,8 @@ GameObject:
   - component: {fileID: 1072206585309574265}
   - component: {fileID: 6117912692704467551}
   - component: {fileID: 5659565303855251192}
+  - component: {fileID: 5721070502100991269}
+  - component: {fileID: 3620480886175847203}
   - component: {fileID: 8921669545407282185}
   - component: {fileID: -4572362192032688052}
   - component: {fileID: 4288618913833863574}
@@ -6011,18 +6013,10 @@ MonoBehaviour:
   mainCamera: {fileID: 0}
   animator: {fileID: 4288618913833863574}
   bulletHandler: {fileID: 5659565303855251192}
+  WeaponHandler: {fileID: 3620480886175847203}
   shotsInMagazine: 0
   shootFeedback: {fileID: 4514211494398971515}
   reloadFeedback: {fileID: 6244269659074534955}
-  bulletsPerShot: 0
-  spread: {x: 0, y: 0}
-  scopedSpread: {x: 0, y: 0}
-  recoil: {x: 0, y: 0}
-  scopedRecoil: {x: 0, y: 0}
-  magazineSize: 0
-  reloadTime: 0
-  shotCooldown: 0
-  automatic: 0
   state: 1
 --- !u!114 &5659565303855251192
 MonoBehaviour:
@@ -6040,22 +6034,38 @@ MonoBehaviour:
   missBulletSound: {fileID: 8300000, guid: 503b41e5f2b61dc4fb927a853bc71918, type: 3}
   hitBulletSound: {fileID: 8300000, guid: 4944bb09dc1bca24cacba0cc4489615f, type: 3}
   explosionParticles: {fileID: 3575726492309335703, guid: 4f9feee4f956ed744a7e21c207abad5a, type: 3}
-  bulletStats: {fileID: 11400000, guid: a41861d2f92b92f4e870758e1a8325fd, type: 2}
-  bulletPrefab: {fileID: 0}
-  baseDamage: 0
-  explosionRange: 0
-  explosionDamage: 0
-  pierceMax: 0
-  splitMax: 0
-  splitAngle: 0
-  projectileSpeed: 0
-  bulletLifetime: 0
-  bulletGravity: 0
-  useGravity: 0
-  hitMask:
-    serializedVersion: 2
-    m_Bits: 0
+  WeaponHandler: {fileID: 3620480886175847203}
+  bulletPrefab: {fileID: 772558291871935504, guid: a7a037815eede224eaffacb111803468, type: 3}
   bulletTracerConfig: {fileID: 0}
+--- !u!114 &5721070502100991269
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8581644132354972976}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a2315c1e631b5d478f65a57edeadc52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &3620480886175847203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8581644132354972976}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 068170dc21bb50d4389ea2d1bddc306b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bulletTracerConfig: {fileID: 11400000, guid: 8b47c55d0c7dc0a42b49b8b5feb4aa5d, type: 2}
+  automatic: 0
+  baseWeaponStats: {fileID: 11400000, guid: 7b2834f24818df7449f5d23f7ee60093, type: 2}
+  activeBuffs: []
+  statsHandler: {fileID: 5721070502100991269}
 --- !u!82 &8921669545407282185
 AudioSource:
   m_ObjectHideFlags: 0

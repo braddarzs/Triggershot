@@ -4,7 +4,6 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(Rigidbody))]
 public class Move : MonoBehaviour
 {
-    public float moveSpeed = 6f;
     //public float sprintMultiplier = 1.7f;
     public float acceleration = 20f;
     public float deceleration = 6f;
@@ -16,6 +15,7 @@ public class Move : MonoBehaviour
     bool isSprinting; 
 
     private PlayerController playerController;
+    public PlayerStatsHandler playerStatsHandler;
     [SerializeField] MovementSway movementSway;
 
     void Awake() => rb = GetComponent<Rigidbody>();
@@ -23,6 +23,7 @@ public class Move : MonoBehaviour
     private void Start()
     {
         playerController = GetComponent<PlayerController>();
+        playerStatsHandler = GetComponent<PlayerStatsHandler>();
     }
 
     private void OnEnable()
@@ -64,7 +65,7 @@ public class Move : MonoBehaviour
 
         Vector3 currentVelocity = rb.linearVelocity;
         currentVelocity = new Vector3(currentVelocity.x, 0f, currentVelocity.z);
-        Vector3 desiredVelocity = inputDirection * moveSpeed;
+        Vector3 desiredVelocity = inputDirection * playerStatsHandler.FinalMoveSpeed;
         Vector3 delta = desiredVelocity - currentVelocity;
 
         float currentAcceleration = inputDirection.magnitude > 0.01f ? acceleration : acceleration * 0.4f;

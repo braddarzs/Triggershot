@@ -1,45 +1,23 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UIElements;
-using static UnityEngine.Android.AndroidGame;
 
 public class EnemyGun : MonoBehaviour
 {
     public SO_GunStats gunStats;
 
     public int shotsInMagazine = 0;
-    [HideInInspector]
-    public int damage;
-    [HideInInspector]
-    public int bulletsPerShot;
-    [HideInInspector]
-    public Vector2 spread;
-    [HideInInspector]
-    public int magazineSize;
-    [HideInInspector]
-    public float reloadTime;
-    [HideInInspector]
-    public float shotCooldown;
-    [HideInInspector]
 
     [Header("Bullet Simulation Settings")]
     [SerializeField] GameObject bulletOrigin;
     [SerializeField] BulletHandler bulletHandler;
-    private void Awake()
-    {
-        bulletsPerShot = gunStats.bulletsPerShot;
-        spread = gunStats.spread;
-        magazineSize = gunStats.magazineSize;
-        reloadTime = gunStats.reloadTime;
-        shotCooldown = gunStats.shotCooldown;
-        shotsInMagazine = magazineSize;
-    }
 
     [SerializeField] GameObject bulletPrefab;
+    [SerializeField] WeaponHandler weaponHandler;
 
     public void Shoot(Transform playerTransform)
     {
-        for(int i=0; i<bulletsPerShot; i++)
+        for(int i=0; i<weaponHandler.FinalBulletsPerShot; i++)
         {
             Vector3 direction = (playerTransform.position - bulletOrigin.transform.position).normalized;
 
@@ -53,10 +31,10 @@ public class EnemyGun : MonoBehaviour
 
     private Vector3 ApplySpread(Vector3 direction)
     {
-        if (spread == Vector2.zero) return direction;
+        if (weaponHandler.FinalSpread == Vector2.zero) return direction;
 
-        float spreadX = Random.Range(-spread.x, spread.x);
-        float spreadY = Random.Range(-spread.y, spread.y);
+        float spreadX = Random.Range(-weaponHandler.FinalSpread.x, weaponHandler.FinalSpread.x);
+        float spreadY = Random.Range(-weaponHandler.FinalSpread.y, weaponHandler.FinalSpread.y);
         Quaternion spreadRotation = Quaternion.Euler(spreadY, spreadX, 0);
         return spreadRotation * direction;
     }

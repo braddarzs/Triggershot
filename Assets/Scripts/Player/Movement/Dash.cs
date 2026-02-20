@@ -10,12 +10,11 @@ public class Dash : MonoBehaviour
     public InputActionReference dashAction;
 
     [Header("Dash Values")]
-    public float dashCooldown;
-    [SerializeField] float dashStrength = 1.0f;
 
     public MMF_Player dashFeedback;
 
     private PlayerController playerController;
+    private PlayerStatsHandler playerStatsHandler;
     private CameraFOVChanger cameraFOVChanger;
     private OverlayEffect overlayEffect;
     Rigidbody rb;
@@ -25,6 +24,7 @@ public class Dash : MonoBehaviour
     private void Start()
     {
         playerController = GetComponent<PlayerController>();
+        playerStatsHandler = GetComponent<PlayerStatsHandler>();
         cameraFOVChanger = GetComponent<CameraFOVChanger>();
         overlayEffect = GetComponent<OverlayEffect>();
         rb = GetComponent<Rigidbody>();
@@ -62,7 +62,7 @@ public class Dash : MonoBehaviour
         dashFeedback.PlayFeedbacks();
         Vector3 localDir = (transform.right * moveInput.x) + (transform.forward * moveInput.y);
         Vector3 dashDir = localDir.normalized;
-        rb.linearVelocity += dashDir * dashStrength;
+        rb.linearVelocity += dashDir * playerStatsHandler.FinalDashStrength;
         StartCoroutine(DashCooldown());
 
     }
@@ -70,7 +70,7 @@ public class Dash : MonoBehaviour
     private IEnumerator DashCooldown()
     {
         onCooldown = true;
-        yield return new WaitForSeconds(dashCooldown);
+        yield return new WaitForSeconds(playerStatsHandler.FinalDashCooldown);
         onCooldown = false;
     }
 }

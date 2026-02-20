@@ -23,6 +23,7 @@ public class GunHandler : MonoBehaviour
 
     [Header("Bullet")]
     [SerializeField] BulletHandler bulletHandler;
+    [SerializeField] WeaponHandler WeaponHandler;
 
     [Header("Gun Runtime Stats")]
     private bool isShotCooldown = false;
@@ -31,21 +32,14 @@ public class GunHandler : MonoBehaviour
     private float minAimCollisionDistance = 10f;
     private float maxAimCollisionDistance = 100f;
 
+    public Action OnFired;
+
 
     [Header("Feedback")]
     public MMF_Player shootFeedback;
     public MMF_Player reloadFeedback;
 
     [Header("Gun Stats")]
-    public int bulletsPerShot;
-    public Vector2 spread;
-    public Vector2 scopedSpread;
-    public Vector2 recoil;
-    public Vector2 scopedRecoil;
-    public int magazineSize;
-    public float reloadTime;
-    public float shotCooldown;
-    public bool automatic;
 
     private Coroutine autoFireRoutine;
 
@@ -56,22 +50,11 @@ public class GunHandler : MonoBehaviour
     {
         mainCamera = Camera.main;
         look = transform.root.GetComponent<Look>();
-
-        bulletsPerShot = gunStats.bulletsPerShot;
-        spread = gunStats.spread;
-        scopedSpread = gunStats.scopedSpread;
-        recoil = gunStats.recoil;
-        scopedRecoil = gunStats.scopedRecoil;
-        magazineSize = gunStats.magazineSize;
-        reloadTime = gunStats.reloadTime;
-        shotCooldown = gunStats.shotCooldown;
-        automatic = gunStats.automatic;
-        shotsInMagazine = magazineSize;
     }
 
     private void OnEnable()
     {
-        if (automatic)
+        if (WeaponHandler.automatic)
         {
             fireAction.action.started += StartAutoFire;
             fireAction.action.canceled += StopAutoFire;
@@ -91,7 +74,7 @@ public class GunHandler : MonoBehaviour
 
     private void OnDisable()
     {
-        if (automatic)
+        if (WeaponHandler.automatic)
         {
             fireAction.action.started -= StartAutoFire;
             fireAction.action.canceled -= StopAutoFire;
@@ -133,7 +116,7 @@ public class GunHandler : MonoBehaviour
 
     private void OnReload(InputAction.CallbackContext ctx)
     {
-        if (shotsInMagazine >= magazineSize || state != GunState.Idle) return;
+        if (shotsInMagazine >= WeaponHandler.FinalMagazineSize || state != GunState.Idle) return;
         StartCoroutine(Reload());
     }
 
@@ -194,7 +177,7 @@ public class GunHandler : MonoBehaviour
 
     void ApplyRecoil()
     {
-        Vector2 kick = (state == GunState.Aiming) ? scopedRecoil : recoil;
+        Vector2 kick = (state == GunState.Aiming) ? WeaponHandler.FinalScopedRecoil : WeaponHandler.FinalRecoil;
 
         look.AddRecoil(-kick.x,UnityEngine.Random.Range(-kick.y, kick.y));
     }
@@ -204,12 +187,12 @@ public class GunHandler : MonoBehaviour
         
         if (state == GunState.Holstered) return;
         StartCoroutine(ShotCooldown());
-
+        OnFired.Invoke();
         shootFeedback.PlayFeedbacks();
 
         ApplyRecoil();
 
-        for (int i = 0; i < bulletsPerShot; i++)
+        for (int i = 0; i < WeaponHandler.FinalBulletsPerShot; i++)
         {
 
             Vector3 screenCenter = new Vector3(Screen.width / 2f, Screen.height / 2f, 0f);
@@ -233,7 +216,7 @@ public class GunHandler : MonoBehaviour
             else aimPoint = ray.GetPoint(maxAimCollisionDistance);
 
             shootDirection = (aimPoint - bulletOrigin.transform.position).normalized;
-            shootDirection = (state == GunState.Aiming) ? ApplySpread(shootDirection, scopedSpread) : ApplySpread(shootDirection, spread);
+            shootDirection = (state == GunState.Aiming) ? ApplySpread(shootDirection, WeaponHandler.FinalScopedSpread) : ApplySpread(shootDirection, WeaponHandler.FinalSpread);
 
             GameObject bullet = bulletHandler.SetupBullet(bulletOrigin.transform,shootDirection,true);
 
@@ -241,7 +224,7 @@ public class GunHandler : MonoBehaviour
         }
 
         shotsInMagazine--;
-        Events.PlayerEvents.UpdateBullets?.Invoke(shotsInMagazine, magazineSize);
+        Events.PlayerEvents.UpdateBullets?.Invoke(shotsInMagazine, Convert.ToInt32(WeaponHandler.FinalMagazineSize));
         Events.SoundEvents.PlaySound?.Invoke(gunStats.shotSound, gameObject, transform.position, false, .4f, 1f, 1f);
     }
 
@@ -259,7 +242,7 @@ public class GunHandler : MonoBehaviour
     private IEnumerator ShotCooldown()
     {
         isShotCooldown = true;
-        yield return new WaitForSeconds(shotCooldown);
+        yield return new WaitForSeconds(WeaponHandler.FinalShotCooldown);
         isShotCooldown = false;
     }
 
@@ -272,9 +255,9 @@ public class GunHandler : MonoBehaviour
 
         reloadFeedback.PlayFeedbacks();
 
-        yield return new WaitForSeconds(reloadTime);
-        shotsInMagazine = magazineSize;
-        Events.PlayerEvents.UpdateBullets?.Invoke(shotsInMagazine, magazineSize);
+        yield return new WaitForSeconds(WeaponHandler.FinalReloadTime);
+        shotsInMagazine = Convert.ToInt32(WeaponHandler.FinalMagazineSize);
+        Events.PlayerEvents.UpdateBullets?.Invoke(shotsInMagazine, Convert.ToInt32(WeaponHandler.FinalMagazineSize));
         state = GunState.Idle;
     }
 

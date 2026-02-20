@@ -10,8 +10,8 @@ public class SO_MagazineUpgrade : SO_UpgradeData
         GameObject gun = GameObject.FindGameObjectWithTag("Weapon");
         GunHandler gunHandler = gun.GetComponent<GunHandler>();
 
-        gunHandler.magazineSize = gunHandler.magazineSize += magazineIncrease;
-        Events.PlayerEvents.UpdateBullets?.Invoke(gunHandler.shotsInMagazine,gunHandler.magazineSize);
+        //gunHandler.magazineSize = gunHandler.magazineSize += magazineIncrease;
+        //Events.PlayerEvents.UpdateBullets?.Invoke(gunHandler.shotsInMagazine,gunHandler.magazineSize);
 
     }
 }

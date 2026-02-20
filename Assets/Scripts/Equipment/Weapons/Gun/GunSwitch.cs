@@ -53,6 +53,6 @@ public class GunSwitch : MonoBehaviour
         GunHandler nextWeapon = weapon.GetComponent<GunHandler>();
         nextWeapon.state = GunHandler.GunState.Idle;
 
-        Events.PlayerEvents.UpdateBullets?.Invoke(nextWeapon.shotsInMagazine,nextWeapon.magazineSize);
+       // Events.PlayerEvents.UpdateBullets?.Invoke(nextWeapon.shotsInMagazine,nextWeapon.magazineSize);
     }
 }

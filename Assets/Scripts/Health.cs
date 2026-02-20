@@ -6,8 +6,8 @@ using UnityEngine.SceneManagement;
 
 public class HealthComponent : MonoBehaviour
 {
-    [SerializeField] int maxHealth = 100;
-    [SerializeField] int health = 100;
+    public int maxHealth = 100;
+    public int health = 100;
     public virtual int Health => health;
     public virtual int MaxHealth => maxHealth;
 
@@ -18,9 +18,9 @@ public class HealthComponent : MonoBehaviour
     public MMF_Player smallDamageFeedback;
     public MMF_Player bigDamageFeedback;
 
-    [SerializeField] bool destroyOnDeath;
+    public bool destroyOnDeath;
 
-    [SerializeField] Knockback knockback;
+    public Knockback knockback;
 
     private void Start()
     {

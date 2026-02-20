@@ -5,6 +5,7 @@ public class DevPanel : MonoBehaviour
 {
     [SerializeField] GameObject devPanel;
     [SerializeField] InputActionReference openAction;
+    [SerializeField] SO_WeaponBuff infiniteDamageBuff;
 
     private void OnEnable()
     {
@@ -42,40 +43,24 @@ public class DevPanel : MonoBehaviour
     private bool automaticGun = true;
     public void InfiniteDamage()
     {
-        GunHandler gunHandler = GameObject.FindGameObjectWithTag("Weapon").GetComponent<GunHandler>();
-        BulletHandler bulletHandler = GameObject.FindGameObjectWithTag("Weapon").GetComponent<BulletHandler>();
+        WeaponHandler weaponHandler = GameObject.FindGameObjectWithTag("Weapon").GetComponent<WeaponHandler>();
 
         infiniteDamageState = !infiniteDamageState;
-
+        
         if(!infiniteDamageState)
         {
-            bulletHandler.baseDamage += 999999;
-            gunHandler.shotCooldown -= 99f;
-            gunHandler.magazineSize += 99999999;
-            gunHandler.reloadTime -= 99f;
-            if (!gunHandler.automatic)
-            {
-                automaticGun = false;
-                gunHandler.automatic = true;
-            }
+            weaponHandler.statsHandler.ApplyBuff(weaponHandler.activeBuffs,infiniteDamageBuff);
         }
         else
         {
-            bulletHandler.baseDamage -= 999999;
-            gunHandler.shotCooldown += 99f;
-            gunHandler.magazineSize -= 99999999;
-            gunHandler.shotsInMagazine = gunHandler.magazineSize;
-            gunHandler.reloadTime += 99f;
-            if (!automaticGun)
-            {
-                gunHandler.automatic = false;
-            }
+            weaponHandler.statsHandler.RemoveBuff(weaponHandler.activeBuffs,infiniteDamageBuff);
         }
+        
     }
 
     public void PromptUpgrade()
     {
-        Events.UpgradeEvents.TriggerUpgrade?.Invoke("Weapon");
+        Events.UpgradeEvents.TriggerUpgrade?.Invoke("Player");
         devPanel.SetActive(false);
     }
 
