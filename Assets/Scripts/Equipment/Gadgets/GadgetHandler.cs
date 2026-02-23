@@ -6,7 +6,7 @@ public class Gadget : MonoBehaviour, IAbility
 {
     public float cooldownLength;
     public bool onCooldown;
-
+    public SO_AbilityData abilityData;
     public float GetAbilityCooldown() => cooldownLength;
 
     public void UseAbility()

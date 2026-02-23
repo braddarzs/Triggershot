@@ -5,7 +5,7 @@ public class Abilities : MonoBehaviour
 {
     public MonoBehaviour[] abilities = new MonoBehaviour[4];
     [SerializeField] private InputActionReference[] abilityButtons = new InputActionReference[4];
-
+    [SerializeField] SO_AbilitiesEventsChannel abilitiesEventsChannel;
     private void OnEnable()
     {
         for (int i = 0; i < abilityButtons.Length; i++)
@@ -24,6 +24,12 @@ public class Abilities : MonoBehaviour
         }
     }
 
+    public void AddAbility(int index,MonoBehaviour abilityScript,SO_AbilityData abilityData)
+    {
+        abilities[index] = abilityScript;
+        abilitiesEventsChannel.OnAbilityInitialized?.Invoke(abilityData, index);
+    }
+
     private void ActivateAbility(int index)
     {
         if (index < 0 || index >= abilities.Length)
@@ -32,6 +38,7 @@ public class Abilities : MonoBehaviour
         if (abilities[index] is IAbility ability)
         {
             ability.UseAbility();
+            abilitiesEventsChannel.OnAbilityUsed?.Invoke(index, ability.GetAbilityCooldown());
         }
     }
 }

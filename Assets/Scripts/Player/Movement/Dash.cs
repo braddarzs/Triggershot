@@ -11,6 +11,7 @@ public class Dash : MonoBehaviour
 
     [Header("Dash Values")]
 
+    [SerializeField] SO_MovementEventsChannel movementEventsChannel;
     public MMF_Player dashFeedback;
 
     private PlayerController playerController;
@@ -59,6 +60,7 @@ public class Dash : MonoBehaviour
     {
         if (onCooldown || playerController.currentState == PlayerController.PlayerState.Sliding) return;
 
+        movementEventsChannel.OnDash?.Invoke(playerStatsHandler.FinalDashCooldown);
         dashFeedback.PlayFeedbacks();
         Vector3 localDir = (transform.right * moveInput.x) + (transform.forward * moveInput.y);
         Vector3 dashDir = localDir.normalized;

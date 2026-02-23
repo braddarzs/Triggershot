@@ -1,4 +1,3 @@
-using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "SO_PlayerBuff", menuName = "Scriptable Objects/SO_PlayerBuff")]

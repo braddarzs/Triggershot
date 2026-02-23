@@ -9,21 +9,29 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6f19894f97600214e90bbd1482ead44a, type: 3}
-  m_Name: GrenadeLauncherBullet
+  m_Script: {fileID: 11500000, guid: 25a11c8b7c713454a82c98328ccfe979, type: 3}
+  m_Name: LauncherStats
   m_EditorClassIdentifier: 
-  bulletPrefab: {fileID: 772558291871935504, guid: a7a037815eede224eaffacb111803468, type: 3}
+  critMultiplier: 0
+  critChance: 0
   baseDamage: 10
-  useGravity: 1
-  gravityScale: 20
   projectileSpeed: 40
-  bulletLifetime: 5
+  bulletLifetime: 3
+  bulletGravity: 20
+  useGravity: 1
   hitMask:
     serializedVersion: 2
     m_Bits: 255
+  bulletsPerShot: 1
+  spread: {x: 0, y: 0}
+  scopedSpread: {x: 0, y: 0}
+  recoil: {x: 3, y: 0.5}
+  scopedRecoil: {x: 1.5, y: 0}
+  magazineSize: 1
+  reloadTime: 2
+  shotCooldown: 0
   explosionRange: 5
   explosionDamage: 115
   pierceMax: 0
   splitMax: 0
-  splitAngle: 20
-  bulletTracerConfig: {fileID: 11400000, guid: 8b47c55d0c7dc0a42b49b8b5feb4aa5d, type: 2}
+  splitAngle: 0

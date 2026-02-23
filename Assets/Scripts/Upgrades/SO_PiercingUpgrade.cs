@@ -4,13 +4,12 @@ using UnityEngine.Rendering;
 [CreateAssetMenu(menuName = "Upgrades/Bullets/Pierce")]
 public class SO_PiercingUpgrade : SO_UpgradeData
 {
-    public int pieceTargetsIncrease;
+    public SO_Buff pierceBuff;
     public override void ApplyUpgrade()
     {
         GameObject gun = GameObject.FindGameObjectWithTag("Weapon");
-        BulletHandler bulletHandler = gun.GetComponent<BulletHandler>();
+        WeaponHandler weaponHandler = gun.GetComponent<WeaponHandler>();
 
-       // bulletHandler.pierceMax += pieceTargetsIncrease;
-
+        weaponHandler.statsHandler.ApplyBuff(weaponHandler.activeBuffs, pierceBuff);
     }
 }

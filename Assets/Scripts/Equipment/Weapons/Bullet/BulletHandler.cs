@@ -22,9 +22,6 @@ public class BulletHandler : MonoBehaviour
     [SerializeField] SO_WeaponEventsChannel weaponEventsChannel;
     [SerializeField] MMF_Player damageNumbersFeedback;
 
-    [HideInInspector]
-    public SO_BulletTracer bulletTracerConfig;
-
     public List<Action<Transform,Vector3, GameObject>> OnBulletSpawned = new List<Action<Transform, Vector3, GameObject>>();
 
     public List<Func<GameObject, GameObject, Vector3, Vector3, bool>> OnBulletCollision = new List<Func<GameObject, GameObject, Vector3, Vector3, bool>>();
@@ -41,9 +38,9 @@ public class BulletHandler : MonoBehaviour
     {
         GameObject bullet = Instantiate(bulletPrefab,bulletOrigin.position, Quaternion.LookRotation(shootDirection));
 
-        if (bulletTracerConfig != null)
+        if (WeaponHandler.bulletTracerConfig != null)
         {
-            bulletTracerConfig.SetupTrail(bullet.GetComponent<TrailRenderer>());
+            WeaponHandler.bulletTracerConfig.SetupTrail(bullet.GetComponent<TrailRenderer>());
         }
         else bullet.GetComponent<TrailRenderer>().enabled = false;
 
