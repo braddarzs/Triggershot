@@ -6,13 +6,13 @@ using UnityEngine.Rendering.Universal;
 public class SO_FirerateUpgrade : SO_UpgradeData
 {
     [Header("Values")]
-    public float firerateMultiplier;
+    [SerializeField] SO_Buff firerateBuff;
     public override void ApplyUpgrade()
     {
         GameObject gun = GameObject.FindGameObjectWithTag("Weapon");
-        GunHandler gunHandler = gun.GetComponent<GunHandler>();
+        WeaponHandler weaponHandler = gun.GetComponent<WeaponHandler>();
 
-        //gunHandler.shotCooldown = gunHandler.shotCooldown *= firerateMultiplier;
+        weaponHandler.statsHandler.ApplyBuff(weaponHandler.activeBuffs, firerateBuff);
 
 
         GameObject globalVolume = GameObject.FindGameObjectWithTag("GlobalVolume");

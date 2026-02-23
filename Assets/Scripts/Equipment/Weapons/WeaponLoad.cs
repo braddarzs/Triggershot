@@ -1,3 +1,5 @@
+
+
 using Unity.Mathematics;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -29,7 +31,7 @@ public class WeaponLoad : MonoBehaviour
                 GameObject instantiatedGadget = Instantiate(gadgetID.gameObject, abilitiesParent.transform.position, Quaternion.identity, abilitiesParent);
                 Gadget gadget = instantiatedGadget.GetComponent<Gadget>();
                 Abilities abilitiesScript = abilitiesParent.GetComponent<Abilities>();
-                abilitiesScript.abilities[0] = gadget;
+                abilitiesScript.AddAbility(0,gadget,gadget.abilityData);
                 instantiatedGadget.SetActive(true);
             }
         }

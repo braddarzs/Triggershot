@@ -1,7 +1,5 @@
 using System.Collections.Generic;
-using UnityEditor.Rendering.Universal;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 [CreateAssetMenu(fileName = "SO_UpgradeData", menuName = "Upgrades/SO_UpgradeData")]
 public abstract class SO_UpgradeData : ScriptableObject
