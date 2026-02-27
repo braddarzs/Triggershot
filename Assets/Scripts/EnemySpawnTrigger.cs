@@ -8,6 +8,8 @@ public class EnemySpawnTrigger : MonoBehaviour
     {
         if (!other.gameObject.CompareTag("Player")) return;
 
+        other.GetComponent<PlayerController>().isPassive = true;
+        other.GetComponent<EquipmentHandler>().currentGun.state = GunHandler.GunState.Holstered;
         room.SpawnEnemies();
     }
 }

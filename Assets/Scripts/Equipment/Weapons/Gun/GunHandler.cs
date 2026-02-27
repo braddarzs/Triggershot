@@ -1,6 +1,7 @@
 using MoreMountains.Feedbacks;
 using System;
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -101,13 +102,14 @@ public class GunHandler : MonoBehaviour
         reloadAction.action.Enable();
         fireAction.action.Enable();
         weaponEvents.OnWeaponInitialized?.Invoke(crosshair);
+        shotsInMagazine = Mathf.FloorToInt(WeaponHandler.FinalMagazineSize);
+        Events.PlayerEvents.UpdateBullets?.Invoke(shotsInMagazine, Convert.ToInt32(WeaponHandler.FinalMagazineSize));
     }
 
     private void OnFire(InputAction.CallbackContext ctx)
     {
         if (!isShotCooldown && shotsInMagazine > 0 && state != GunState.Reloading)
         {
-            animator.SetTrigger("ShootOnce");
             Shoot();
         }
         else if (!isShotCooldown && shotsInMagazine <= 0 && state != GunState.Reloading)
@@ -154,7 +156,6 @@ public class GunHandler : MonoBehaviour
         if (autoFireRoutine != null)
         {
             look.isFiring = false;
-            animator.SetBool("Shooting", false);
             StopCoroutine(autoFireRoutine);
         }
     }
@@ -162,7 +163,6 @@ public class GunHandler : MonoBehaviour
     private IEnumerator AutoFire()
     {
         look.isFiring = true;
-        animator.SetBool("Shooting", true);
         while (state != GunState.Holstered)
         {
             if (!isShotCooldown && shotsInMagazine > 0 && state != GunState.Reloading)
@@ -191,7 +191,7 @@ public class GunHandler : MonoBehaviour
         StartCoroutine(ShotCooldown());
         OnFired?.Invoke();
         shootFeedback.PlayFeedbacks();
-
+        animator.SetTrigger("ShootOnce");
         ApplyRecoil();
 
         for (int i = 0; i < WeaponHandler.FinalBulletsPerShot; i++)

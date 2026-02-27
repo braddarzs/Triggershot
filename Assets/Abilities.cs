@@ -6,6 +6,7 @@ public class Abilities : MonoBehaviour
     public MonoBehaviour[] abilities = new MonoBehaviour[4];
     [SerializeField] private InputActionReference[] abilityButtons = new InputActionReference[4];
     [SerializeField] SO_AbilitiesEventsChannel abilitiesEventsChannel;
+    [SerializeField] PlayerController playerController;
     private void OnEnable()
     {
         for (int i = 0; i < abilityButtons.Length; i++)
@@ -32,7 +33,7 @@ public class Abilities : MonoBehaviour
 
     private void ActivateAbility(int index)
     {
-        if (index < 0 || index >= abilities.Length)
+        if (index < 0 || index >= abilities.Length || playerController.isPassive)
             return;
 
         if (abilities[index] is IAbility ability)

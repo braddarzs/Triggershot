@@ -8,6 +8,8 @@ public class RoomTrigger : MonoBehaviour
     {
         if (!other.gameObject.CompareTag("Player")) return;
 
+        other.GetComponent<PlayerController>().isPassive = false;
+        other.GetComponent<EquipmentHandler>().currentGun.state = GunHandler.GunState.Idle;
         room.TriggerRoom();
     }
 }
