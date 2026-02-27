@@ -12,6 +12,8 @@ public class Supplies : MonoBehaviour
     [SerializeField] private float bobHeight = 0.25f;
     [SerializeField] private float bobDuration = 1.5f;
 
+    [SerializeField] SO_Buff temporaryBuff;
+
     private void Start()
     {
         Destroy(gameObject, 30f);
@@ -32,8 +34,8 @@ public class Supplies : MonoBehaviour
         print(other.transform.tag);
         if (other.transform.CompareTag("Player") && !collected)
         {
-
-           // if (gadget.currentGadgetCount < gadget.maxGadgets) gadget.currentGadgetCount++;
+            WeaponHandler weaponHandler = other.GetComponent<EquipmentHandler>().currentGun.gameObject.GetComponent<WeaponHandler>();
+            weaponHandler.statsHandler.ApplyBuff(weaponHandler.activeBuffs,temporaryBuff);
 
             collected = true;
 
