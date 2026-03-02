@@ -16,6 +16,5 @@ public class WarningScreen : MonoBehaviour
     public void End()
     {
         onEndFeedback.PlayFeedbacks();
-        main.SetActive(false);
     }
 }
