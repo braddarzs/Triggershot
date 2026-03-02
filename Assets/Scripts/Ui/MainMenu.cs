@@ -9,16 +9,27 @@ public class MainMenu : MonoBehaviour
     [SerializeField] Image fadeImage;
     [SerializeField] MMF_Player fadeFeedback;
     [SerializeField] MenuTitle menuTitle;
+    [SerializeField] WarningScreen warningScreen;
+    [SerializeField] GameObject main;
     bool isTransitioning;
 
     private void Start()
     {
-        Init();
+        StartCoroutine(StartRoutine());
     }
 
     private void Init()
     {
+        main.SetActive(true);
         menuTitle.Init();
+    }
+    
+    private IEnumerator StartRoutine()
+    {
+        warningScreen.Init();
+        yield return new WaitForSeconds(5f);
+        warningScreen.End();
+        Init();
     }
 
     public void LoadScene(string sceneName)

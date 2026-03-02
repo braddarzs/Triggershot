@@ -1,4 +1,5 @@
 using MoreMountains.Feedbacks;
+using Newtonsoft.Json.Bson;
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -17,14 +18,15 @@ public class WeaponSelect : MonoBehaviour
     [SerializeField] GameObject startButton;
     [SerializeField] CollectablesHandler collectablesHandler;
     [SerializeField] GameObject fadeImageObject;
+    [SerializeField] DifficultySelect difficultySelect;
 
     [Header("Feedbacks")]
     [SerializeField] MMF_Player[] onStartFeedback;
     [SerializeField] MMF_Player fadeInFeedback;
+    [SerializeField] MMF_Player fadeOutFeedback;
 
     private bool weaponSelected = false;
     private bool gadgetSelected = false;
-    private bool difficultySelected = false;
 
     public void Init(string level)
     {
@@ -67,31 +69,29 @@ public class WeaponSelect : MonoBehaviour
         CheckIfCanStart();
     }
 
-    public void OnDifficultySelect(int difficulty)
-    {
-        difficultySelected = true;
-        ES3.Save("Difficulty", difficulty);
-        CheckIfCanStart();
-    }
-
     private void CheckIfCanStart()
     {
-        if(gadgetSelected && weaponSelected && difficultySelected && !startButton.activeSelf)
+        if(gadgetSelected && weaponSelected && !startButton.activeSelf)
         {
             startButton.SetActive(true);
         }
     }
 
-    public void StartGame()
+    public void OpenDifficultySelect() => StartCoroutine(DifficultySelectAnimation(levelToLoad));
+
+    private IEnumerator DifficultySelectAnimation(string level)
     {
-        StartCoroutine(StartGameRoutine());
+
+        fadeImageObject.SetActive(true);
+        yield return StartCoroutine(fadeInFeedback.PlayFeedbacksCoroutine(transform.position, 1f, false));
+
+        //weaponSelectFeedback.PlayFeedbacks();
+
+        difficultySelect.Init(level);
+        yield return StartCoroutine(fadeOutFeedback.PlayFeedbacksCoroutine(transform.position, 1f, false));
+        fadeImageObject.SetActive(false);
+
+        main.SetActive(false);
     }
 
-    private IEnumerator StartGameRoutine()
-    {
-        fadeImageObject.SetActive(true);
-        fadeInFeedback.PlayFeedbacks();
-        yield return StartCoroutine(fadeInFeedback.PlayFeedbacksCoroutine(transform.position, 1f, false));
-        SceneManager.LoadScene(levelToLoad);
-    }
 }

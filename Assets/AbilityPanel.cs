@@ -17,6 +17,7 @@ public class AbilityPanel : MonoBehaviour
         hasAbility = true;
 
         abilityIcon.sprite = defaultSprite;
+        abilityIcon.enabled = true;
     }
 
     public void StartCooldown(float duration)
