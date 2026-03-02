@@ -15,6 +15,7 @@ public partial class DashAttackAction : Action
 
     [SerializeReference] public BlackboardVariable<Animator> animator;
     [SerializeReference] public BlackboardVariable<string> animatorStunnedTriggerVariable;
+    [SerializeReference] public BlackboardVariable<string> animatorAttackTriggerVariable;
 
     [SerializeReference] public BlackboardVariable<float> dashSpeed;
     [SerializeReference] public BlackboardVariable<float> dashDuration;
@@ -36,6 +37,8 @@ public partial class DashAttackAction : Action
 
         Agent.Value.isStopped = true;
         Agent.Value.updateRotation = false;
+
+        animator.Value.SetTrigger(animatorAttackTriggerVariable.Value);
 
         return Status.Running;
     }
