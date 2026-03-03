@@ -15,6 +15,9 @@ public class WaveSystem : MonoBehaviour
     [SerializeField] int minimumSpawnDistance;
     private bool enemiesAlive = false;
     private bool firstWave = true;
+
+    public float difficultyHealthScaling = 1f;
+
     private void OnEnable()
     {
         Events.EnemyEvents.EnemyDeath += CheckForEnemies;
@@ -47,6 +50,7 @@ public class WaveSystem : MonoBehaviour
     private IEnumerator NextWave()
     {
         Events.WaveEvents.WaveEnded?.Invoke(wave + 1);
+        Events.UpgradeEvents.TriggerSuitcase();
         yield return new WaitForSeconds(wavesData.timeBetweenWaves);
         enemiesAlive = true;
         wave++;

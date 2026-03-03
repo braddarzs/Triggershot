@@ -22,7 +22,6 @@ public class LevelSelect : MonoBehaviour
 
     [SerializeField] MMF_Player fadeInFeedback;
     [SerializeField] MMF_Player fadeOutFeedback;
-    [SerializeField] MMF_Player weaponSelectFeedback;
 
     private void Start()
     {
@@ -32,14 +31,14 @@ public class LevelSelect : MonoBehaviour
 
     }
 
-    public void LevelSelected(string level, MMF_Player casePlayer)
+    public void LevelSelected(string level, MMF_Player casePlayer, MMF_Player weaponSelectFeedback)
     {
         casePlayer.PlayFeedbacks();
-        StartCoroutine(WeaponSelectAnimation(level,casePlayer));
+        StartCoroutine(WeaponSelectAnimation(level,casePlayer, weaponSelectFeedback));
 
     }
 
-    private IEnumerator WeaponSelectAnimation(string level, MMF_Player casePlayer)
+    private IEnumerator WeaponSelectAnimation(string level, MMF_Player casePlayer, MMF_Player weaponSelectFeedback)
     {
 
         casePlayer.PlayFeedbacks();

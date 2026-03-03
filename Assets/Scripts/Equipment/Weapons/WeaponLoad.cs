@@ -10,7 +10,7 @@ public class WeaponLoad : MonoBehaviour
     public GadgetID[] gadgetIDs;
     [SerializeField] Transform weaponAnchor;
     [SerializeField] Transform abilitiesParent;
-    private void Awake()
+    private void Start()
     {
         int selectedWeaponID = ES3.Load<int>("WeaponID", 1);
         int selectedGadgetID = ES3.Load<int>("GadgetID", 3);

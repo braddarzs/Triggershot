@@ -30,6 +30,7 @@ public class AbilitiesUI : MonoBehaviour
 
     private void InitializeAbility(SO_AbilityData abilityData, int abilityID)
     {
+        print("initializing ability");
         abilityPanels[abilityID].Init(abilityData);
     }
 

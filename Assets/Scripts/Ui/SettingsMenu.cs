@@ -1,4 +1,5 @@
 using MoreMountains.Feedbacks;
+using MoreMountains.Tools;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -49,7 +50,9 @@ public class SettingsMenu : Menu
 
     private void Start()
     {
-        sensitivitySlider.value = .5f;
+        sensitivitySlider.value = playerLook.sensitivity;
+        musicSlider.value = MMSoundManager.Instance.GetTrackVolume(MMSoundManager.MMSoundManagerTracks.Music,false);
+        SFXSlider.value = MMSoundManager.Instance.GetTrackVolume(MMSoundManager.MMSoundManagerTracks.Sfx,false);
     }
 
     public void ChangeSensitivity(float newSensitivity)

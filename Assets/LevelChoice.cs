@@ -7,6 +7,7 @@ public class LevelChoice : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     [SerializeField] MMF_Player hoverEnterFeedback;
     [SerializeField] MMF_Player hoverExitFeedback;
     [SerializeField] MMF_Player selectedFeedback;
+    [SerializeField] MMF_Player weaponSelectFeedback;
     [SerializeField] LevelSelect levelSelect;
     public void OnPointerEnter(PointerEventData eventData)
     {
@@ -20,6 +21,6 @@ public class LevelChoice : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 
     public void Selected(string level)
     {
-        levelSelect.LevelSelected(level, selectedFeedback);
+        levelSelect.LevelSelected(level, selectedFeedback, weaponSelectFeedback);
     }
 }

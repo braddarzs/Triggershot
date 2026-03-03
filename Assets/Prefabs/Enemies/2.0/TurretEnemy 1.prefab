@@ -1036,6 +1036,8 @@ GameObject:
   - component: {fileID: 6369564148347118356}
   - component: {fileID: 3049557234669957415}
   - component: {fileID: 4597005150508613818}
+  - component: {fileID: 9157439341755207408}
+  - component: {fileID: 5495640587723378297}
   - component: {fileID: 3025836026612302148}
   - component: {fileID: 5465776473720762287}
   - component: {fileID: 3964846651827901632}
@@ -1263,6 +1265,35 @@ MonoBehaviour:
           m_Value1: 3391190938506386489
         Name: Speed
         m_Value: 4
+--- !u!114 &9157439341755207408
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5299692541400723093}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a2315c1e631b5d478f65a57edeadc52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &5495640587723378297
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5299692541400723093}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 068170dc21bb50d4389ea2d1bddc306b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bulletTracerConfig: {fileID: 11400000, guid: 395543aa74673314ca7286773ca3ca9f, type: 2}
+  automatic: 0
+  baseWeaponStats: {fileID: 11400000, guid: 1529a36b0c9747b4b96b014f9ee916a8, type: 2}
+  activeBuffs: []
+  statsHandler: {fileID: 9157439341755207408}
 --- !u!114 &3025836026612302148
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1277,15 +1308,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   gunStats: {fileID: 11400000, guid: 663a7124f170dc6419e4f738eb378ded, type: 2}
   shotsInMagazine: 0
-  damage: 0
-  bulletsPerShot: 0
-  spread: {x: 0, y: 0}
-  magazineSize: 0
-  reloadTime: 0
-  shotCooldown: 0
   bulletOrigin: {fileID: 2204237217991093844}
   bulletHandler: {fileID: 5465776473720762287}
   bulletPrefab: {fileID: 772558291871935504, guid: 6e1505a0bd0586e4fab235f7ec0d72f1, type: 3}
+  weaponHandler: {fileID: 5495640587723378297}
 --- !u!114 &5465776473720762287
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1302,22 +1328,10 @@ MonoBehaviour:
   missBulletSound: {fileID: 0}
   hitBulletSound: {fileID: 0}
   explosionParticles: {fileID: 0}
-  bulletStats: {fileID: 11400000, guid: 509101bb000921942a1dc93c5cae6ae1, type: 2}
-  bulletPrefab: {fileID: 0}
-  baseDamage: 0
-  explosionRange: 0
-  explosionDamage: 0
-  pierceMax: 0
-  splitMax: 0
-  splitAngle: 0
-  projectileSpeed: 0
-  bulletLifetime: 0
-  bulletGravity: 0
-  useGravity: 0
-  hitMask:
-    serializedVersion: 2
-    m_Bits: 0
-  bulletTracerConfig: {fileID: 0}
+  WeaponHandler: {fileID: 5495640587723378297}
+  bulletPrefab: {fileID: 772558291871935504, guid: 6e1505a0bd0586e4fab235f7ec0d72f1, type: 3}
+  weaponEventsChannel: {fileID: 0}
+  damageNumbersFeedback: {fileID: 0}
 --- !u!114 &3964846651827901632
 MonoBehaviour:
   m_ObjectHideFlags: 0

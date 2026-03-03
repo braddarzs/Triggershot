@@ -7,7 +7,6 @@ using MoreMountains.Feedbacks;
 
 public class UpgradeManager : MonoBehaviour
 {
-    [SerializeField] Transform briefcaseSpawnpoint;
     [SerializeField] GameObject briefcasePrefab;
     [SerializeField] SO_UpgradesData[] allWeaponUpgradesData;
     [SerializeField] SO_UpgradesData currentWeaponUpgradesData;
@@ -21,14 +20,12 @@ public class UpgradeManager : MonoBehaviour
 
     private void OnEnable()
     {
-        Events.UpgradeEvents.TriggerSuitcase += SpawnBriefcase;
         Events.UpgradeEvents.TriggerUpgrade += SpawnUpgrades;
         Events.UpgradeEvents.UpgradeChosen += UpgradeChosen;
     }
 
     private void OnDisable()
     {
-        Events.UpgradeEvents.TriggerSuitcase -= SpawnBriefcase;
         Events.UpgradeEvents.TriggerUpgrade -= SpawnUpgrades;
         Events.UpgradeEvents.UpgradeChosen -= UpgradeChosen;
     }
@@ -49,13 +46,6 @@ public class UpgradeManager : MonoBehaviour
                 break;
             }
         }
-    }
-
-    private void SpawnBriefcase()
-    {
-        if (GameObject.FindGameObjectWithTag("Briefcase") != null) return;
-        GameObject briefcase = Instantiate(briefcasePrefab);
-        briefcase.transform.position = briefcaseSpawnpoint.position;
     }
 
     private void SpawnUpgrades(string type)

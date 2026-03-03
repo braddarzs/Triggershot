@@ -8,6 +8,7 @@ public class InititizeScene : MonoBehaviour
 
     [SerializeField] bool unlockCursor;
 
+
     private void Awake()
     {
         if(unfreezeGame)
