@@ -15,6 +15,8 @@ public class WeaponSelect : MonoBehaviour
     [SerializeField] GameObject bg;
     [SerializeField] GameObject main;
     [SerializeField] TMP_Text bestTimeCount;
+    [SerializeField] TMP_Text titleText;
+    [SerializeField] TMP_Text descriptionText;
     [SerializeField] GameObject startButton;
     [SerializeField] CollectablesHandler collectablesHandler;
     [SerializeField] GameObject fadeImageObject;
@@ -28,16 +30,18 @@ public class WeaponSelect : MonoBehaviour
     private bool weaponSelected = false;
     private bool gadgetSelected = false;
 
-    public void Init(string level)
+    public void Init(string level,SelectScreenSO selectScreenSO)
     {
         bg.SetActive(true);
         main.SetActive(true);
 
-        bestTimeCount.text = CalculateTime(ES3.Load("C1_BestTime", 0f));
+        bestTimeCount.text = CalculateTime(ES3.Load(selectScreenSO.bestTimeId, 0f));
+        titleText.text = selectScreenSO.stageName;
+        descriptionText.text = selectScreenSO.stageDescription;
 
         levelToLoad = level;
 
-        collectablesHandler.Init();
+        collectablesHandler.Init(selectScreenSO);
         foreach (MMF_Player feedbacks in onStartFeedback)
         {
             feedbacks.PlayFeedbacks();

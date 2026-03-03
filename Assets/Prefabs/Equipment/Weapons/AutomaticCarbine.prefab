@@ -5688,7 +5688,7 @@ MonoBehaviour:
   - rid: 6622775478433874186
   - rid: 6622775478433874187
   - rid: 6622775478433874188
-  - rid: 3318408867126181960
+  - rid: 3684647162404667798
   KeepPlayModeChanges: 0
   PerformanceMode: 0
   RestoreInitialValuesOnDisable: 0
@@ -5700,15 +5700,15 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 3318408867126181960
+    - rid: 3684647162404667798
       type: {class: MMF_CameraShake, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
       data:
         Active: 1
-        UniqueID: 317594338
+        UniqueID: -1157746973
         Label: Camera Shake
         OriginalLabel: Camera Shake
         ChannelMode: 0
-        Channel: 1
+        Channel: 3
         MMChannelDefinition: {fileID: 0}
         Chance: 100
         Timing:
@@ -5721,7 +5721,7 @@ MonoBehaviour:
           NumberOfRepeats: 0
           RepeatForever: 0
           DelayBetweenRepeats: 1
-          PlayCount: 0
+          PlayCount: 69
           LimitPlayCount: 0
           MaxPlayCount: 3
           SetPlayCountToZeroOnReset: 0
@@ -5776,9 +5776,9 @@ MonoBehaviour:
         DebugActive: 0
         RepeatUntilStopped: 0
         CameraShakeProperties:
-          Duration: 0.1
-          Amplitude: 0.2
-          Frequency: 40
+          Duration: 0.2
+          Amplitude: 1
+          Frequency: 5
           AmplitudeX: 0
           AmplitudeY: 0
           AmplitudeZ: 0
@@ -6275,6 +6275,9 @@ MonoBehaviour:
   mainCamera: {fileID: 0}
   animator: {fileID: 4288618913833863574}
   crosshair: {fileID: 11400000, guid: 00f553799573da840ab8a72576a72c10, type: 2}
+  shotRaycastMask:
+    serializedVersion: 2
+    m_Bits: 251
   bulletHandler: {fileID: 5659565303855251192}
   WeaponHandler: {fileID: 3620480886175847203}
   shotsInMagazine: 0
@@ -6302,7 +6305,6 @@ MonoBehaviour:
   bulletPrefab: {fileID: 772558291871935504, guid: a7a037815eede224eaffacb111803468, type: 3}
   weaponEventsChannel: {fileID: 11400000, guid: 7eeb1dffd7e9d1640be23e960c1ceece, type: 2}
   damageNumbersFeedback: {fileID: 4285516885443812420}
-  bulletTracerConfig: {fileID: 0}
 --- !u!114 &5721070502100991269
 MonoBehaviour:
   m_ObjectHideFlags: 0

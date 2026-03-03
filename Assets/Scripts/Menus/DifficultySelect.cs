@@ -44,6 +44,7 @@ public class DifficultySelect : MonoBehaviour
 
     public void OnDifficultySelected(int difficulty)
     {
+        print("here");
         ES3.Save("Difficulty", difficulty);
         LevelSelected(levelToLoad);
     }

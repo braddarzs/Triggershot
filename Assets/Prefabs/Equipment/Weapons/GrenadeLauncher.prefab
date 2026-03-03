@@ -169,7 +169,7 @@ MonoBehaviour:
   - rid: 6622775478433874186
   - rid: 6622775478433874187
   - rid: 6622775478433874188
-  - rid: 3318408867126181961
+  - rid: 3684647162404667799
   KeepPlayModeChanges: 0
   PerformanceMode: 0
   RestoreInitialValuesOnDisable: 0
@@ -181,15 +181,15 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 3318408867126181961
+    - rid: 3684647162404667799
       type: {class: MMF_CameraShake, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
       data:
         Active: 1
-        UniqueID: 1203147927
+        UniqueID: 1802220824
         Label: Camera Shake
         OriginalLabel: Camera Shake
         ChannelMode: 0
-        Channel: 1
+        Channel: 3
         MMChannelDefinition: {fileID: 0}
         Chance: 100
         Timing:
@@ -202,7 +202,7 @@ MonoBehaviour:
           NumberOfRepeats: 0
           RepeatForever: 0
           DelayBetweenRepeats: 1
-          PlayCount: 0
+          PlayCount: 69
           LimitPlayCount: 0
           MaxPlayCount: 3
           SetPlayCountToZeroOnReset: 0
@@ -257,9 +257,9 @@ MonoBehaviour:
         DebugActive: 0
         RepeatUntilStopped: 0
         CameraShakeProperties:
-          Duration: 0.1
-          Amplitude: 0.2
-          Frequency: 40
+          Duration: 0.2
+          Amplitude: 1.7
+          Frequency: 5
           AmplitudeX: 0
           AmplitudeY: 0
           AmplitudeZ: 0
@@ -1420,6 +1420,9 @@ MonoBehaviour:
   mainCamera: {fileID: 0}
   animator: {fileID: 2247776122623681702}
   crosshair: {fileID: 11400000, guid: 8839e75aaa0ea0041ae602d97da2d1fb, type: 2}
+  shotRaycastMask:
+    serializedVersion: 2
+    m_Bits: 251
   bulletHandler: {fileID: 6762898302622727837}
   WeaponHandler: {fileID: 8846707196377727897}
   shotsInMagazine: 0

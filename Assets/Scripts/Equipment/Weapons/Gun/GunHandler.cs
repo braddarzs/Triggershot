@@ -24,6 +24,7 @@ public class GunHandler : MonoBehaviour
     private Look look;
 
     [Header("Bullet")]
+    [SerializeField] LayerMask shotRaycastMask;
     [SerializeField] BulletHandler bulletHandler;
     [SerializeField] WeaponHandler WeaponHandler;
 
@@ -31,7 +32,7 @@ public class GunHandler : MonoBehaviour
     private bool isShotCooldown = false;
     public int shotsInMagazine = 0;
 
-    private float minAimCollisionDistance = 10f;
+    private float minAimCollisionDistance = 3f;
     private float maxAimCollisionDistance = 100f;
 
     public Action OnFired;
@@ -44,6 +45,7 @@ public class GunHandler : MonoBehaviour
     [Header("Gun Stats")]
 
     private Coroutine autoFireRoutine;
+
 
     public enum GunState { Aiming, Idle, Reloading, Holstered }
     public GunState state = GunState.Idle;
@@ -204,18 +206,18 @@ public class GunHandler : MonoBehaviour
             Vector3 shootDirection = ray.direction;
 
             Vector3 aimPoint;
-            if (Physics.Raycast(ray, out RaycastHit hit, 1000f))
+            if (Physics.Raycast(ray, out RaycastHit hit, 1000f,shotRaycastMask))
             {
                 aimPoint = hit.point;
                 float distanceFromCamera = Vector3.Distance(mainCamera.transform.position, aimPoint);
 
-                if (distanceFromCamera < minAimCollisionDistance)
-                {
-                    aimPoint = ray.GetPoint(maxAimCollisionDistance);
-                }
+               if (distanceFromCamera < minAimCollisionDistance)
+               {
+                    aimPoint = ray.GetPoint(100f);
+               }
 
             }
-            else aimPoint = ray.GetPoint(maxAimCollisionDistance);
+            else aimPoint = ray.GetPoint(10f);
 
             shootDirection = (aimPoint - bulletOrigin.transform.position).normalized;
             shootDirection = (state == GunState.Aiming) ? ApplySpread(shootDirection, WeaponHandler.FinalScopedSpread) : ApplySpread(shootDirection, WeaponHandler.FinalSpread);

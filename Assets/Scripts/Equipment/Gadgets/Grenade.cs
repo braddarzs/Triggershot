@@ -10,7 +10,7 @@ public class Grenade : MonoBehaviour
 
     [SerializeField] GameObject grenadeVisual;
     [SerializeField] MMF_Player explosionFeedback;
-
+    [SerializeField] LayerMask hitMask;
     public void Init(int damage, float range, float fuse)
     {
         this.damage = damage;
@@ -29,7 +29,7 @@ public class Grenade : MonoBehaviour
     void Explode()
     {
 
-        Collider[] hits = Physics.OverlapSphere(transform.position, range);
+        Collider[] hits = Physics.OverlapSphere(transform.position, range,hitMask);
 
         foreach (Collider hit in hits)
         {

@@ -31,14 +31,14 @@ public class LevelSelect : MonoBehaviour
 
     }
 
-    public void LevelSelected(string level, MMF_Player casePlayer, MMF_Player weaponSelectFeedback)
+    public void LevelSelected(string level, MMF_Player casePlayer, MMF_Player weaponSelectFeedback, SelectScreenSO selectScreenSO)
     {
         casePlayer.PlayFeedbacks();
-        StartCoroutine(WeaponSelectAnimation(level,casePlayer, weaponSelectFeedback));
+        StartCoroutine(WeaponSelectAnimation(level,casePlayer, weaponSelectFeedback,selectScreenSO));
 
     }
 
-    private IEnumerator WeaponSelectAnimation(string level, MMF_Player casePlayer, MMF_Player weaponSelectFeedback)
+    private IEnumerator WeaponSelectAnimation(string level, MMF_Player casePlayer, MMF_Player weaponSelectFeedback, SelectScreenSO selectScreenSO)
     {
 
         casePlayer.PlayFeedbacks();
@@ -48,7 +48,7 @@ public class LevelSelect : MonoBehaviour
 
         weaponSelectFeedback.PlayFeedbacks();
 
-        weaponSelect.Init(level);
+        weaponSelect.Init(level,selectScreenSO);
         yield return StartCoroutine(fadeOutFeedback.PlayFeedbacksCoroutine(transform.position, 1f, false));
         fadeImageObject.SetActive(false);
 

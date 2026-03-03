@@ -13,9 +13,19 @@ public class MainMenu : MonoBehaviour
     [SerializeField] GameObject main;
     bool isTransitioning;
 
+    private static bool hasShownWarning = false;
+
     private void Start()
     {
-        StartCoroutine(StartRoutine());
+        if (!hasShownWarning)
+        {
+            hasShownWarning = true;
+            StartCoroutine(StartRoutine());
+        }
+        else
+        {
+            Init();
+        }
     }
 
     private void Init()

@@ -7,18 +7,18 @@ public class CollectablesHandler : MonoBehaviour
     [SerializeField] CollectableIcon[] collectables;
     [SerializeField] float timeBetweenCollectableReveal;
 
-    public void Init()
+    public void Init(SelectScreenSO selectScreenSO)
     {
-        StartCoroutine(CollectablesRoutine());
+        StartCoroutine(CollectablesRoutine(selectScreenSO.collectableCount,selectScreenSO.collectableId));
     }
 
-    private IEnumerator CollectablesRoutine()
+    private IEnumerator CollectablesRoutine(int collectableCount,string collectableId)
     {
-        for (int i = 0; i < collectables.Length; i++)
+        for (int i = 0; i < collectableCount; i++)
         {
             yield return new WaitForSeconds(timeBetweenCollectableReveal);
 
-            collectables[i].CollectableReveal();
+            collectables[i].CollectableReveal(collectableId);
         }
     }
 

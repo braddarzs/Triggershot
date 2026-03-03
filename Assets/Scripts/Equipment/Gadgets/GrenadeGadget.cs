@@ -11,6 +11,7 @@ public class GrenadeGadget : Gadget
     [SerializeField] float horizontalStrength = 15f; 
     [SerializeField] float verticalStrength = 15f;
     [SerializeField] float fuseTime = 1f;
+    [SerializeField] LayerMask raycastDirectionMask;
 
     public override void Ability()
     {
@@ -23,19 +24,35 @@ public class GrenadeGadget : Gadget
         );
 
         Vector3 screenCenter = new Vector3(Screen.width / 2f, Screen.height / 2f, 0f);
+
+
         Ray ray = Camera.main.ScreenPointToRay(screenCenter);
         Vector3 shootDirection = ray.direction;
 
-        Vector3 targetPoint = ray.GetPoint(20f);
+        Vector3 aimPoint;
+        if (Physics.Raycast(ray, out RaycastHit hit, 1000f))
+        {
+            aimPoint = hit.point;
+            float distanceFromCamera = Vector3.Distance(Camera.main.transform.position, aimPoint);
 
-        shootDirection = (targetPoint - transform.position).normalized;
+            if (distanceFromCamera < 3f)
+            {
+                aimPoint = ray.GetPoint(100f);
+            }
+
+        }
+        else aimPoint = ray.GetPoint(100);
+
+        shootDirection = (aimPoint - transform.position).normalized;
 
 
         Rigidbody rb = grenade.GetComponent<Rigidbody>();
         if (rb != null)
         {
-            Vector3 throwDir = shootDirection + Vector3.up * verticalStrength;
-            rb.linearVelocity = throwDir.normalized * horizontalStrength;
+            Vector3 forwardVelocity = shootDirection * horizontalStrength;
+            Vector3 upwardVelocity = Vector3.up * verticalStrength;
+
+            rb.linearVelocity = forwardVelocity + upwardVelocity;
         }
 
         Grenade grenadeScript = grenade.GetComponent<Grenade>();

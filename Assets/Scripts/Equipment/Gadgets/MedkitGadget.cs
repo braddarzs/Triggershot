@@ -11,7 +11,7 @@ public class MedkitGadget : Gadget
     {
         if (onCooldown) return;
 
-        PlayerController playerController = GameManager.Instance.playerController;
+        PlayerController playerController = transform.root.GetComponent<PlayerController>();
         if(playerController != null )
         {
             playerController.gameObject.GetComponent<HealthComponent>().ChangeHealth(medkitHeal);
