@@ -2,7 +2,8 @@ using UnityEngine;
 public enum StatModType
 {
     Additive,
-    Multiplicative
+    Multiplicative,
+    Set
 }
 
 [System.Serializable]

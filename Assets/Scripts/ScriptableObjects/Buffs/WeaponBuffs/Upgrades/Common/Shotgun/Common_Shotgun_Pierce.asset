@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f3d69b6e0dd5405479d807205c2278f4, type: 3}
-  m_Name: Shotgun_Common_Damage_Buff
+  m_Name: Common_Shotgun_Pierce
   m_EditorClassIdentifier: 
   temporaryDuration: 0
   critMultiplier:
@@ -22,9 +22,9 @@ MonoBehaviour:
     type: 0
     toChange: 0
   baseDamage:
-    value: 1.4
-    type: 1
-    toChange: 1
+    value: 0
+    type: 0
+    toChange: 0
   projectileSpeed:
     value: 0
     type: 0
@@ -67,7 +67,7 @@ MonoBehaviour:
     toChange: 0
   shotCooldown:
     value: 0
-    type: 0
+    type: 1
     toChange: 0
   explosionRange:
     value: 0
@@ -78,9 +78,9 @@ MonoBehaviour:
     type: 0
     toChange: 0
   pierceMax:
-    value: 0
+    value: 1
     type: 0
-    toChange: 0
+    toChange: 1
   splitMax:
     value: 0
     type: 0

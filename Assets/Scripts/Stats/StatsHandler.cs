@@ -30,18 +30,39 @@ public class StatsHandler : MonoBehaviour
         if (mod == null || !mod.toChange)
             return current;
 
-        return mod.type == StatModType.Additive
-            ? current + mod.value
-            : current * mod.value;
-    }
+        switch (mod.type)
+        {
+            case StatModType.Additive:
+                return current + mod.value;
 
+            case StatModType.Multiplicative:
+                return current * mod.value;
+
+            case StatModType.Set:
+                return mod.value;
+
+            default:
+                return current;
+        }
+    }
     public Vector2 ApplyModifier(Vector2 current, StatModifier<Vector2> mod)
     {
         if (mod == null || !mod.toChange)
             return current;
 
-        return mod.type == StatModType.Additive
-            ? current + mod.value
-            : Vector2.Scale(current, mod.value);
+        switch (mod.type)
+        {
+            case StatModType.Additive:
+                return current + mod.value;
+
+            case StatModType.Multiplicative:
+                return Vector2.Scale(current, mod.value);
+
+            case StatModType.Set:
+                return mod.value;
+
+            default:
+                return current;
+        }
     }
 }

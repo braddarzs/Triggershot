@@ -33,7 +33,10 @@ public enum UpgradeType
     Pierce,
     Explosion,
     Turtle,
-    Crit
+    Crit,
+    Slug,
+    BulletsPerShot,
+    Spread
 }
 
 
