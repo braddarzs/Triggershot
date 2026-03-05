@@ -36,7 +36,13 @@ public enum UpgradeType
     Crit,
     Slug,
     BulletsPerShot,
-    Spread
+    Spread,
+    Reload,
+    DoubleTap,
+    ScatterShot,
+    RapidFire,
+    SplitShot,
+    SlowBullets
 }
 
 

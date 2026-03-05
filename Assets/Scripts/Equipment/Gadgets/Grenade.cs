@@ -1,6 +1,7 @@
-using UnityEngine;
-using System.Collections;
 using MoreMountains.Feedbacks;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.UIElements;
 
 public class Grenade : MonoBehaviour
 {
@@ -9,7 +10,7 @@ public class Grenade : MonoBehaviour
     float fuse;
 
     [SerializeField] GameObject grenadeVisual;
-    [SerializeField] MMF_Player explosionFeedback;
+    [SerializeField] GameObject explosionParticles;
     [SerializeField] LayerMask hitMask;
     public void Init(int damage, float range, float fuse)
     {
@@ -39,14 +40,7 @@ public class Grenade : MonoBehaviour
             }
         }
         grenadeVisual.SetActive(false);
-        StartCoroutine(DestroyAfterFeedback());
-    }
-
-    private IEnumerator DestroyAfterFeedback()
-    {
-        yield return explosionFeedback.PlayFeedbacksCoroutine(transform.position,1f,false);
-
-        Destroy(gameObject);
+        ParticleManager.SpawnParticles(explosionParticles, null, transform.position, Quaternion.LookRotation(Vector3.zero), range, false, 4f);
     }
 
 }

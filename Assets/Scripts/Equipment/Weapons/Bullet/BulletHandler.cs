@@ -138,7 +138,7 @@ public class BulletHandler : MonoBehaviour
         HealthComponent objectHealth = objectCollided.GetComponent<HealthComponent>();
         if (objectHealth != null)
         {
-            ParticleManager.SpawnParticles(bloodParticles, objectCollided, hitPoint, Quaternion.LookRotation(-normal), false, 3f);
+            ParticleManager.SpawnParticles(bloodParticles, objectCollided, hitPoint, Quaternion.LookRotation(-normal),1f, false, 3f);
 
             int finalDamage = Convert.ToInt32(WeaponHandler.FinalDamage);
             bool isCrit = Random.value <= WeaponHandler.FinalCritChance;
@@ -175,8 +175,8 @@ public class BulletHandler : MonoBehaviour
         if (WeaponHandler.FinalExplosionRange <= 0f) return true;
 
         Collider[] objectsHit = Physics.OverlapSphere(hitPoint, WeaponHandler.FinalExplosionRange, WeaponHandler.baseWeaponStats.hitMask);
-
-        ParticleManager.SpawnParticles(explosionParticles, objectCollided, hitPoint, Quaternion.LookRotation(Vector3.zero), false, 1f);
+        float scale = WeaponHandler.FinalExplosionRange;
+        ParticleManager.SpawnParticles(explosionParticles, objectCollided, hitPoint, Quaternion.LookRotation(Vector3.zero), scale, false, 4f);
 
         foreach (Collider collider in objectsHit)
         {

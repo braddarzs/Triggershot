@@ -3,6 +3,7 @@ using Unity.AppUI.UI;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.WSA;
 using static UnityEngine.Rendering.DebugUI;
 
 [CreateAssetMenu(menuName = "Upgrades/Default/WeaponBuff")]
@@ -18,3 +19,5 @@ public class SO_WeaponStatIncreaseUpgrade : SO_UpgradeData
         weaponHandler.statsHandler.ApplyBuff(weaponHandler.activeBuffs, buff);
     }
 }
+
+

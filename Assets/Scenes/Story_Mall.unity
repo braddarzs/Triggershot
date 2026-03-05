@@ -3483,10 +3483,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 471522686}
     m_Modifications:
-    - target: {fileID: -7511558181221131132, guid: 35c09e3101b7581448ab9920ad16d8ce, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 6e58d508d2ee6b84e9b4f2b013b5f803, type: 2}
     - target: {fileID: 5017226306752246968, guid: df3636143ba5cfd48aa740cddd9061a8, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.5000002
@@ -3543,6 +3539,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TheSoundShop (2)
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 35c09e3101b7581448ab9920ad16d8ce, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6e58d508d2ee6b84e9b4f2b013b5f803, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4125,10 +4125,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2140518116}
     m_Modifications:
-    - target: {fileID: -7511558181221131132, guid: 35c09e3101b7581448ab9920ad16d8ce, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 6e58d508d2ee6b84e9b4f2b013b5f803, type: 2}
     - target: {fileID: 7224306569540350392, guid: 76dfac9e1929e6249aa3cef548eb93ae, type: 3}
       propertyPath: m_Name
       value: WordSmiths
@@ -4185,6 +4181,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 35c09e3101b7581448ab9920ad16d8ce, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6e58d508d2ee6b84e9b4f2b013b5f803, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -31514,6 +31514,63 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5919583932773124862, guid: e356dc1d036d7e942bb011852e17f91b, type: 3}
   m_PrefabInstance: {fileID: 1922742396}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &471694825
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3575726492309335703, guid: 4f9feee4f956ed744a7e21c207abad5a, type: 3}
+      propertyPath: m_Name
+      value: ExplosionParticles
+      objectReference: {fileID: 0}
+    - target: {fileID: 7641036761247843454, guid: 4f9feee4f956ed744a7e21c207abad5a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 119.11392
+      objectReference: {fileID: 0}
+    - target: {fileID: 7641036761247843454, guid: 4f9feee4f956ed744a7e21c207abad5a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.968
+      objectReference: {fileID: 0}
+    - target: {fileID: 7641036761247843454, guid: 4f9feee4f956ed744a7e21c207abad5a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 47.71521
+      objectReference: {fileID: 0}
+    - target: {fileID: 7641036761247843454, guid: 4f9feee4f956ed744a7e21c207abad5a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 7641036761247843454, guid: 4f9feee4f956ed744a7e21c207abad5a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 7641036761247843454, guid: 4f9feee4f956ed744a7e21c207abad5a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7641036761247843454, guid: 4f9feee4f956ed744a7e21c207abad5a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7641036761247843454, guid: 4f9feee4f956ed744a7e21c207abad5a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 7641036761247843454, guid: 4f9feee4f956ed744a7e21c207abad5a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7641036761247843454, guid: 4f9feee4f956ed744a7e21c207abad5a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4f9feee4f956ed744a7e21c207abad5a, type: 3}
 --- !u!1001 &473325885
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -36921,10 +36978,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 471522686}
     m_Modifications:
-    - target: {fileID: -7511558181221131132, guid: 35c09e3101b7581448ab9920ad16d8ce, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 6e58d508d2ee6b84e9b4f2b013b5f803, type: 2}
     - target: {fileID: 5017226306752246968, guid: df3636143ba5cfd48aa740cddd9061a8, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.5000002
@@ -36981,6 +37034,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TheSoundShop
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 35c09e3101b7581448ab9920ad16d8ce, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6e58d508d2ee6b84e9b4f2b013b5f803, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -70510,10 +70567,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 471522686}
     m_Modifications:
-    - target: {fileID: -7511558181221131132, guid: 35c09e3101b7581448ab9920ad16d8ce, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 6e58d508d2ee6b84e9b4f2b013b5f803, type: 2}
     - target: {fileID: 5017226306752246968, guid: df3636143ba5cfd48aa740cddd9061a8, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.5000002
@@ -70570,6 +70623,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TheSoundShop (1)
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 35c09e3101b7581448ab9920ad16d8ce, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6e58d508d2ee6b84e9b4f2b013b5f803, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -104279,10 +104336,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2140518116}
     m_Modifications:
-    - target: {fileID: -7511558181221131132, guid: 35c09e3101b7581448ab9920ad16d8ce, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 6e58d508d2ee6b84e9b4f2b013b5f803, type: 2}
     - target: {fileID: 7224306569540350392, guid: 76dfac9e1929e6249aa3cef548eb93ae, type: 3}
       propertyPath: m_Name
       value: WordSmiths (1)
@@ -104363,6 +104416,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 35c09e3101b7581448ab9920ad16d8ce, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6e58d508d2ee6b84e9b4f2b013b5f803, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -132692,6 +132749,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 8799016621482863, guid: dd94c86a8d0204a43850b143cc06d6f5, type: 3}
+      propertyPath: gunEquip
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 210034546144513271, guid: dd94c86a8d0204a43850b143cc06d6f5, type: 3}
       propertyPath: deceleration
       value: 0
@@ -133324,3 +133385,4 @@ SceneRoots:
   - {fileID: 1581792450}
   - {fileID: 1643168330}
   - {fileID: 1545921254}
+  - {fileID: 471694825}
