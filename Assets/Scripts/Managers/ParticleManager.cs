@@ -13,7 +13,7 @@ public static class ParticleManager
         var shape = particleSystem.shape;
         var emission = particleSystem.emission;
         shape.radius = scale;
-        particleSystem.Emit(Mathf.RoundToInt(30f * scale * scale));
+        particleSystem.Emit(Mathf.RoundToInt(50f * scale * scale));
 
         Object.Destroy(particles, length);
     }

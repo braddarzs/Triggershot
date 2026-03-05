@@ -18,7 +18,8 @@ public enum UpgradeGroup
     Slide,
     Health,
     Heal,
-    Bullet
+    Bullet,
+    Crit
 }
 public enum UpgradeType
 {
