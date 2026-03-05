@@ -18,4 +18,3 @@ public class SO_DamageUpgrade : SO_UpgradeData
         weaponHandler.statsHandler.ApplyBuff(weaponHandler.activeBuffs, buff);
     }
 }
-
