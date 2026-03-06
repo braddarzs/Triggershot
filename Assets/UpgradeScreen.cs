@@ -62,7 +62,7 @@ public class UpgradeScreen : Menu
 
         for (int i = 0; i < upgradeChoicesPanel.Length; i++)
         {
-            yield return new WaitForSecondsRealtime(.5f);
+            yield return new WaitForSecondsRealtime(.4f);
             upgradeChoicesPanel[i].SetupPanel(upgrades[i]);
         }
 

@@ -3,7 +3,6 @@ using Unity.AppUI.UI;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
-using UnityEngine.WSA;
 using static UnityEngine.Rendering.DebugUI;
 
 [CreateAssetMenu(menuName = "Upgrades/Default/WeaponBuff")]

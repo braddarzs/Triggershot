@@ -21,6 +21,7 @@ public class Room : MonoBehaviour
     private Transform mainEnemiesParent;
     [HideInInspector]
     public Transform escapeEnemiesParent;
+    private Transform onEscapeParent;
 
     //TEMP
     [SerializeField] bool finalRoom = false;
@@ -41,7 +42,8 @@ public class Room : MonoBehaviour
     private void Start()
     {
         enemiesParent = transform.Find("Enemies");
-        
+        onEscapeParent = transform.Find("OnEscape");
+
         if(enemiesParent != null ) {
             escapeEnemiesParent = enemiesParent.Find("EscapeEnemies");
             mainEnemiesParent = enemiesParent.Find("MainEnemies");
@@ -53,7 +55,10 @@ public class Room : MonoBehaviour
 
     private void OnEscapeSequence(int time)
     {
-        EnableEnemies(escapeEnemiesParent);
+        foreach(Transform thing in onEscapeParent)
+        {
+            thing.gameObject.SetActive(true);
+        }
     }
 
     public virtual void TriggerRoom()

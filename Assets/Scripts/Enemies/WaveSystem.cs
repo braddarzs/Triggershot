@@ -21,10 +21,12 @@ public class WaveSystem : MonoBehaviour
     private void OnEnable()
     {
         Events.EnemyEvents.EnemyDeath += CheckForEnemies;
+        Events.UpgradeEvents.UpgradeChosen += StartNextWave;
     }
 
     private void OnDisable()
     {
+        Events.UpgradeEvents.UpgradeChosen -= StartNextWave;
         Events.EnemyEvents.EnemyDeath -= CheckForEnemies;
     }
 
@@ -32,7 +34,13 @@ public class WaveSystem : MonoBehaviour
     {
         player = GameObject.FindGameObjectWithTag("Player");
         spawnPoints = GameObject.FindGameObjectsWithTag("SpawnPoint");
-        StartCoroutine(NextWave());
+        NextWaveSetup();
+    }
+
+    private void StartNextWave(SO_UpgradeData upgradeData)
+    {
+        List<GameObject> enemiesToSpawn = GenerateEnemies();
+        StartCoroutine(Wave(enemiesToSpawn));
     }
 
     private void CheckForEnemies(Vector3 position)
@@ -47,15 +55,12 @@ public class WaveSystem : MonoBehaviour
         }
     }
 
-    private IEnumerator NextWave()
+    private void NextWaveSetup()
     {
         Events.WaveEvents.WaveEnded?.Invoke(wave + 1);
         Events.UpgradeEvents.TriggerSuitcase();
-        yield return new WaitForSeconds(wavesData.timeBetweenWaves);
         enemiesAlive = true;
         wave++;
-        List<GameObject> enemiesToSpawn = GenerateEnemies();
-        StartCoroutine(Wave(enemiesToSpawn));
     }
 
     private IEnumerator Wave(List<GameObject> enemiesToSpawn)
@@ -109,7 +114,7 @@ public class WaveSystem : MonoBehaviour
         {
             yield return new WaitForSeconds(0.1f);
         }
-        StartCoroutine(NextWave());
+        NextWaveSetup();
     }
 
     private List<GameObject> GenerateEnemies()

@@ -206,18 +206,18 @@ public class GunHandler : MonoBehaviour
             Vector3 shootDirection = ray.direction;
 
             Vector3 aimPoint;
-            if (Physics.Raycast(ray, out RaycastHit hit, 1000f,shotRaycastMask))
+            if (Physics.Raycast(ray, out RaycastHit hit, 9999f,shotRaycastMask))
             {
                 aimPoint = hit.point;
                 float distanceFromCamera = Vector3.Distance(mainCamera.transform.position, aimPoint);
 
                if (distanceFromCamera < minAimCollisionDistance)
                {
-                    aimPoint = ray.GetPoint(100f);
+                    aimPoint = ray.GetPoint(2f);
                }
 
             }
-            else aimPoint = ray.GetPoint(10f);
+            else aimPoint = ray.GetPoint(100f);
 
             shootDirection = (aimPoint - bulletOrigin.transform.position).normalized;
             shootDirection = (state == GunState.Aiming) ? ApplySpread(shootDirection, WeaponHandler.FinalScopedSpread) : ApplySpread(shootDirection, WeaponHandler.FinalSpread);

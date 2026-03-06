@@ -24,10 +24,10 @@ public class InititizeScene : MonoBehaviour
 
     private IEnumerator Start()
     {
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSeconds(2f);
         int difficulty = ES3.Load<int>("Difficulty",2);
 
-        HealthComponent playerHealth = GameManager.Instance.playerController.gameObject.GetComponent<HealthComponent>();
+        HealthComponent playerHealth = GameObject.FindGameObjectWithTag("Player").GetComponent<HealthComponent>();
 
         switch(difficulty)
         {
