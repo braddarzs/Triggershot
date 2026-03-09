@@ -1,4 +1,5 @@
 using DG.Tweening;
+using MoreMountains.Tools;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -32,7 +33,10 @@ public class BloodParticleCollision : MonoBehaviour
                 ? collisionEvent.colliderComponent.transform
                 : other.transform;
 
-            SpawnDecal(pos, normal, parent);
+            if(Random.value < 0.33)
+            {
+                SpawnDecal(pos, normal, parent);
+            }
         }
     }
 
@@ -56,7 +60,7 @@ public class BloodParticleCollision : MonoBehaviour
             duration
         ).SetEase(Ease.OutQuad);
 
-        Destroy(projector,25f);
+        Destroy(projector,10f);
     }
 
 }

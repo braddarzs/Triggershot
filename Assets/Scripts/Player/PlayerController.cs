@@ -39,7 +39,7 @@ public class PlayerController : MonoBehaviour
     {
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
-        GameManager.Instance.playerController = this;
+        //GameManager.Instance.playerController = this;
     }
 
     private void Update()

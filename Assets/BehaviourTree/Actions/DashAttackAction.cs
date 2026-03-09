@@ -68,7 +68,7 @@ public partial class DashAttackAction : Action
             }
         }
 
-        if (_timer >= dashDuration.Value)
+        if (_timer >= dashDuration.Value || animator.Value.GetBool("Dead"))
         {
             return Status.Success;
         }

@@ -8,7 +8,7 @@ public class InititizeScene : MonoBehaviour
 
     [SerializeField] bool unlockCursor;
 
-
+    [SerializeField] bool setupDifficulty = true;
     private void Awake()
     {
         if(unfreezeGame)
@@ -24,6 +24,7 @@ public class InititizeScene : MonoBehaviour
 
     private IEnumerator Start()
     {
+        if (!setupDifficulty) yield break;
         yield return new WaitForSeconds(2f);
         int difficulty = ES3.Load<int>("Difficulty",2);
 
