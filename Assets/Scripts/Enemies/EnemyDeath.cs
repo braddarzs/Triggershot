@@ -31,6 +31,6 @@ public class EnemyDeath : MonoBehaviour
 
         if(gameObject.GetComponent<NavMeshAgent>() != null) gameObject.GetComponent<NavMeshAgent>().enabled = false;
 
-        Destroy(gameObject,10f);
+        Destroy(gameObject,2f);
     }
 }

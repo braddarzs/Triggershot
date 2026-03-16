@@ -45,6 +45,7 @@ public class Events : MonoBehaviour
         public static Action TriggerSuitcase;
         public static Action<string> TriggerUpgrade;
         public static Action<SO_UpgradeData> UpgradeChosen;
+        public static Action Reroll;
     }
 
     public static class EnemyEvents

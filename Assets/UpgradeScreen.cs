@@ -10,8 +10,10 @@ public class UpgradeScreen : Menu
 
     [SerializeField] UpgradePanel[] upgradeChoicesPanel;
     [SerializeField] Image brainImage;
+    public GameObject rerollButton;
 
     [SerializeField] Sprite[] brainDegredationSprites;
+
 
     [Header("Feedbacks")]
     [SerializeField] MMF_Player brainFeedback;
@@ -73,6 +75,26 @@ public class UpgradeScreen : Menu
         }
     }
 
+    public IEnumerator RerollRoutine(SO_UpgradeData[] upgrades)
+    {
+        for (int i = 0; i < upgradeChoicesPanel.Length; i++)
+        {
+            yield return new WaitForSecondsRealtime(.4f);
+            upgradeChoicesPanel[i].SetupPanel(upgrades[i]);
+        }
+
+        yield return new WaitForSecondsRealtime(.5f);
+        for (int i = 0; i < upgradeChoicesPanel.Length; i++)
+        {
+            upgradeChoicesPanel[i].canHover = true;
+        }
+    }
+
+    public void Reroll(SO_UpgradeData[] upgrades)
+    {
+        StartCoroutine(RerollRoutine(upgrades));
+    }
+
     public void SetupUpgrades(SO_UpgradeData[] upgrades,int upgradesTaken)
     {
         StartCoroutine(ScreenOpenRoutine(upgrades,upgradesTaken));
@@ -98,6 +120,11 @@ public class UpgradeScreen : Menu
     {
         StartCoroutine(UpgradeScreenExitRoutine());
 
+    }
+
+    public void Reroll()
+    {
+        Events.UpgradeEvents.Reroll?.Invoke();
     }
 
 }

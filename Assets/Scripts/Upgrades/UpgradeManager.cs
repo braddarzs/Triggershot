@@ -17,10 +17,13 @@ public class UpgradeManager : MonoBehaviour
     public UpgradeScreen upgradeScreen;
     public List<SO_UpgradeData> currentUpgrades = new List<SO_UpgradeData>();
     private HashSet<UpgradeType> disabledTypes = new HashSet<UpgradeType>();
+    public int rerollsPerUpgrade;
+    private int currentRerolls;
 
     private void OnEnable()
     {
         Events.UpgradeEvents.TriggerUpgrade += SpawnUpgrades;
+        Events.UpgradeEvents.Reroll += Reroll;
         Events.UpgradeEvents.UpgradeChosen += UpgradeChosen;
     }
 
@@ -32,6 +35,8 @@ public class UpgradeManager : MonoBehaviour
 
     private void Start()
     {
+        currentRerolls = rerollsPerUpgrade;
+
         DOTween.defaultTimeScaleIndependent = true;
 
         int selectedWeaponID = ES3.Load<int>("WeaponID", 1);
@@ -48,8 +53,30 @@ public class UpgradeManager : MonoBehaviour
         }
     }
 
+    private void Reroll()
+    {
+        if (currentRerolls <= 0)
+        {
+            upgradeScreen.rerollButton.SetActive(false);
+            return;
+        }
+        SO_UpgradeData[] upgrades = GenerateUpgrades();
+        upgradeScreen.Reroll(upgrades);
+        currentRerolls--;
+        if (currentRerolls <= 0)
+        {
+            upgradeScreen.rerollButton.SetActive(false);
+        }
+    }
+
     private void SpawnUpgrades(string type)
     {
+        if (rerollsPerUpgrade <= 0)
+        {
+            upgradeScreen.rerollButton.SetActive(false);
+        }
+        else upgradeScreen.rerollButton.SetActive(true);
+
         if (type == "Random")
         {
             int randomIndex = Random.Range(1, 3);
@@ -153,7 +180,7 @@ public class UpgradeManager : MonoBehaviour
                 disabledTypes.Add(type);
         }
 
-
+        currentRerolls = rerollsPerUpgrade;
         upgradeFeedback.PlayFeedbacks();
     }
 
