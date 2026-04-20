@@ -50,13 +50,26 @@ public class SettingsMenu : Menu
 
     private void Start()
     {
-        sensitivitySlider.value = playerLook.sensitivity;
-        musicSlider.value = MMSoundManager.Instance.GetTrackVolume(MMSoundManager.MMSoundManagerTracks.Music,false);
-        SFXSlider.value = MMSoundManager.Instance.GetTrackVolume(MMSoundManager.MMSoundManagerTracks.Sfx,false);
+        sensitivitySlider.value = ES3.Load<float>("Sensitivity", 1f);
+        musicSlider.value = ES3.Load<float>("Music",1f);
+        SFXSlider.value = ES3.Load<float>("SFX",1f);
+    }
+
+    public void ChangeSFX(float newSFX)
+    {
+        ES3.Save<float>("SFX", SFXSlider.value);
+        MMSoundManager.Instance.SetVolumeSfx(SFXSlider.value);
+    }
+
+    public void ChangeMusic(float newMusic)
+    {
+        ES3.Save<float>("Music", musicSlider.value);
+        MMSoundManager.Instance.SetVolumeMusic(musicSlider.value);
     }
 
     public void ChangeSensitivity(float newSensitivity)
     {
+        ES3.Save<float>("Sensitivity", newSensitivity);
         playerLook.sensitivity = newSensitivity;
     }
 
