@@ -28,6 +28,10 @@ public class InititizeScene : MonoBehaviour
         yield return new WaitForSeconds(2f);
         int difficulty = ES3.Load<int>("Difficulty",2);
 
+        while (GameObject.FindGameObjectWithTag("Player") == null)
+        {
+            yield return null;
+        }
         HealthComponent playerHealth = GameObject.FindGameObjectWithTag("Player").GetComponent<HealthComponent>();
 
         switch(difficulty)

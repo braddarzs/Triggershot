@@ -90,9 +90,8 @@ public class WeaponSelect : MonoBehaviour
         yield return StartCoroutine(fadeInFeedback.PlayFeedbacksCoroutine(transform.position, 1f, false));
 
         //weaponSelectFeedback.PlayFeedbacks();
-
+        //yield return StartCoroutine(fadeOutFeedback.PlayFeedbacksCoroutine(transform.position, 1f, false));
         difficultySelect.Init(level);
-        yield return StartCoroutine(fadeOutFeedback.PlayFeedbacksCoroutine(transform.position, 1f, false));
         fadeImageObject.SetActive(false);
 
         main.SetActive(false);

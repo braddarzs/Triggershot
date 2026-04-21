@@ -57,6 +57,7 @@ public class UpgradeManager : MonoBehaviour
     {
         if (currentRerolls <= 0)
         {
+            print(upgradeScreen.rerollButton);
             upgradeScreen.rerollButton.SetActive(false);
             return;
         }
@@ -113,6 +114,7 @@ public class UpgradeManager : MonoBehaviour
     private int CalculateRarityWeight()
     {
         int total = 0;
+        Debug.Log(currentUpgradesData);
         foreach (RarityChance rarityChance in currentUpgradesData.rarityChances)
             total += rarityChance.chance;
         return total;
