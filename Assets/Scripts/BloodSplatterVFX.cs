@@ -33,7 +33,7 @@ public class BloodParticleCollision : MonoBehaviour
                 ? collisionEvent.colliderComponent.transform
                 : other.transform;
 
-            if(Random.value < 0.33)
+            if(Random.value < 0.7)
             {
                 SpawnDecal(pos, normal, parent);
             }

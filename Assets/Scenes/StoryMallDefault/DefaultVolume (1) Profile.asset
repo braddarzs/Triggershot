@@ -60,13 +60,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   active: 1
   type:
-    m_OverrideState: 0
+    m_OverrideState: 1
     m_Value: 0
   intensity:
-    m_OverrideState: 0
-    m_Value: 0
+    m_OverrideState: 1
+    m_Value: 0.684
   response:
-    m_OverrideState: 0
+    m_OverrideState: 1
     m_Value: 0.8
   texture:
     m_OverrideState: 0
@@ -83,22 +83,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 558a8e2b6826cf840aae193990ba9f2e, type: 3}
   m_Name: ShadowsMidtonesHighlights
   m_EditorClassIdentifier: 
-  active: 0
+  active: 1
   shadows:
-    m_OverrideState: 1
-    m_Value: {x: 1, y: 0.8623967, z: 0.827955, w: 0}
-  midtones:
     m_OverrideState: 0
-    m_Value: {x: 0.99214476, y: 0.9704755, z: 1, w: 0}
+    m_Value: {x: 0.8608754, y: 0.86927927, z: 1, w: 0}
+  midtones:
+    m_OverrideState: 1
+    m_Value: {x: 0.9277724, y: 0.9517794, z: 1, w: 0.020790026}
   highlights:
     m_OverrideState: 0
-    m_Value: {x: 1, y: 1, z: 1, w: 0}
+    m_Value: {x: 0.9634445, y: 1, z: 0.76142627, w: 0}
   shadowsStart:
     m_OverrideState: 0
-    m_Value: 0
+    m_Value: 3.51
   shadowsEnd:
     m_OverrideState: 0
-    m_Value: 0.3
+    m_Value: 6.49
   highlightsStart:
     m_OverrideState: 0
     m_Value: 0.55
@@ -122,6 +122,35 @@ MonoBehaviour:
   - {fileID: -6251495931427067445}
   - {fileID: -6266981527286614535}
   - {fileID: -8881875420512512793}
+  - {fileID: 298224668348940004}
+--- !u!114 &298224668348940004
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 899c54efeace73346a0a16faa3afe726, type: 3}
+  m_Name: Vignette
+  m_EditorClassIdentifier: 
+  active: 1
+  color:
+    m_OverrideState: 1
+    m_Value: {r: 0.6462264, g: 1, b: 0.9710858, a: 1}
+  center:
+    m_OverrideState: 0
+    m_Value: {x: 0.5, y: 0.5}
+  intensity:
+    m_OverrideState: 1
+    m_Value: 0.454
+  smoothness:
+    m_OverrideState: 1
+    m_Value: 0.128
+  rounded:
+    m_OverrideState: 1
+    m_Value: 0
 --- !u!114 &7589799034712126280
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -134,13 +163,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5485954d14dfb9a4c8ead8edb0ded5b1, type: 3}
   m_Name: LiftGammaGain
   m_EditorClassIdentifier: 
-  active: 0
+  active: 1
   lift:
     m_OverrideState: 0
-    m_Value: {x: 1, y: 0.9776935, z: 0.95997006, w: 0}
+    m_Value: {x: 0.98878306, y: 0.9859906, z: 1, w: 0}
   gamma:
-    m_OverrideState: 1
+    m_OverrideState: 0
     m_Value: {x: 1, y: 0.9899307, z: 0.93237543, w: 0}
   gain:
-    m_OverrideState: 0
-    m_Value: {x: 1, y: 0.8073228, z: 0.9421559, w: 0}
+    m_OverrideState: 1
+    m_Value: {x: 0.8655489, y: 0.91941756, z: 1, w: 0}
