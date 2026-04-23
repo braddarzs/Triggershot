@@ -18,12 +18,17 @@ public class Grenade : MonoBehaviour
         this.range = range;
         this.fuse = fuse;
 
-        StartCoroutine(FuseRoutine());
+        //StartCoroutine(FuseRoutine());
     }
 
     IEnumerator FuseRoutine()
     {
         yield return new WaitForSeconds(fuse);
+        Explode();
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
         Explode();
     }
 
@@ -41,6 +46,7 @@ public class Grenade : MonoBehaviour
         }
         grenadeVisual.SetActive(false);
         ParticleManager.SpawnParticles(explosionParticles, null, transform.position, Quaternion.LookRotation(Vector3.zero), range, false, 4f);
+        Destroy(gameObject);
     }
 
 }
