@@ -85,6 +85,9 @@ public class Look : MonoBehaviour
 
     private void Update()
     {
+        sensitivity = ES3.Load<float>("Sensitivity", 1f);
+        
+
         mouseYaw += lookInput.x * sensitivity;
         mousePitch -= lookInput.y * sensitivity;
 

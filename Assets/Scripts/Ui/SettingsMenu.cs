@@ -1,5 +1,6 @@
 using MoreMountains.Feedbacks;
 using MoreMountains.Tools;
+using System.Diagnostics.Contracts;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -16,6 +17,8 @@ public class SettingsMenu : Menu
     [SerializeField] Slider SFXSlider;
 
     [SerializeField] PauseMenu pauseMenu;
+
+    [SerializeField] GameObject[] settingsTabs;
 
     private void OnEnable()
     {
@@ -47,30 +50,13 @@ public class SettingsMenu : Menu
         Events.GameEvents.GameResumed?.Invoke();
     }
 
-
-    private void Start()
+    public void ChangeSettingsTab(GameObject tabToOpen)
     {
-        sensitivitySlider.value = ES3.Load<float>("Sensitivity", 1f);
-        musicSlider.value = ES3.Load<float>("Music",1f);
-        SFXSlider.value = ES3.Load<float>("SFX",1f);
-    }
-
-    public void ChangeSFX(float newSFX)
-    {
-        ES3.Save<float>("SFX", SFXSlider.value);
-        MMSoundManager.Instance.SetVolumeSfx(SFXSlider.value);
-    }
-
-    public void ChangeMusic(float newMusic)
-    {
-        ES3.Save<float>("Music", musicSlider.value);
-        MMSoundManager.Instance.SetVolumeMusic(musicSlider.value);
-    }
-
-    public void ChangeSensitivity(float newSensitivity)
-    {
-        ES3.Save<float>("Sensitivity", newSensitivity);
-        playerLook.sensitivity = newSensitivity;
+        foreach(GameObject tab in settingsTabs)
+        {
+            tab.SetActive(false);
+        }
+        tabToOpen.SetActive(true);
     }
 
     public void ExitButton(InputAction.CallbackContext ctx)
