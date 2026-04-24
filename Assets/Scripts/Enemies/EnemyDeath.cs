@@ -9,7 +9,7 @@ public class EnemyDeath : MonoBehaviour
     [SerializeField] BehaviorGraphAgent behaviourAgent;
     [SerializeField] MMF_Player deathFeedback;
     [SerializeField] bool canSpawnGlitch;
-
+    [SerializeField] GameObject bloodExplosion;
 
     public void HandleDeath()
     {
@@ -30,6 +30,8 @@ public class EnemyDeath : MonoBehaviour
         gameObject.GetComponent<CapsuleCollider>().enabled = false;
 
         if(gameObject.GetComponent<NavMeshAgent>() != null) gameObject.GetComponent<NavMeshAgent>().enabled = false;
+
+        if(bloodExplosion != null) Instantiate(bloodExplosion, transform.position, Quaternion.identity);
 
         Destroy(gameObject,2f);
     }

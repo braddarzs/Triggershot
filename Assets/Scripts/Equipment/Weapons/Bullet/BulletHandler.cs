@@ -2,15 +2,17 @@ using MoreMountains.Feedbacks;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.AppUI.Core;
 using UnityEngine;
 using UnityEngine.UIElements;
 using static ES3;
+using static UnityEngine.UI.Image;
 using Random = UnityEngine.Random;
 
 public class BulletHandler : MonoBehaviour
 {
     [Header("FX")]
-    public GameObject bloodParticles;
+    public GameObject bloodParticlesPrefab;
     public AudioClip missBulletSound;
     public AudioClip hitBulletSound;
     [SerializeField] GameObject explosionParticles;
@@ -21,6 +23,8 @@ public class BulletHandler : MonoBehaviour
     public GameObject bulletPrefab;
     [SerializeField] SO_WeaponEventsChannel weaponEventsChannel;
     [SerializeField] MMF_Player damageNumbersFeedback;
+    private BulletPool bulletPool;
+    private BloodPool bloodPool;
 
     public List<Action<Transform,Vector3, GameObject>> OnBulletSpawned = new List<Action<Transform, Vector3, GameObject>>();
 
@@ -31,12 +35,22 @@ public class BulletHandler : MonoBehaviour
         OnBulletCollision.Add(HandleCollisionExplosion);
         OnBulletCollision.Add(HandleCollisionPierce);
         OnBulletSpawned.Add(HandleSpawnedSplitShot);
+        bulletPool = GetComponent<BulletPool>();
+        bloodPool = GetComponent<BloodPool>();
     }
 
 
     public GameObject SetupBullet(Transform bulletOrigin,Vector3 shootDirection,bool callSpawnFunctions)
     {
-        GameObject bullet = Instantiate(bulletPrefab,bulletOrigin.position, Quaternion.LookRotation(shootDirection));
+
+        GameObject bullet = bulletPool.Get();
+        bullet.transform.SetPositionAndRotation(bulletOrigin.position,Quaternion.LookRotation(shootDirection));
+
+        var trail = bullet.GetComponent<TrailRenderer>();
+        if (trail != null)
+        {
+            trail.Clear();
+        }
 
         if (WeaponHandler.bulletTracerConfig != null)
         {
@@ -67,7 +81,7 @@ public class BulletHandler : MonoBehaviour
 
         float lifetime = WeaponHandler.FinalBulletLifetime;
 
-        while (lifetime > 0f)
+        while (lifetime > 0f && bullet.activeInHierarchy)
         {
             float delta = Time.deltaTime;
             lifetime -= delta;
@@ -90,7 +104,10 @@ public class BulletHandler : MonoBehaviour
             yield return null;
         }
 
-        Destroy(bullet);
+        if (!bullet.activeInHierarchy)
+            yield break;
+
+        bulletPool.Release(bullet);
     }
 
     private void HandleSpawnedSplitShot(Transform bulletOrigin, Vector3 shootDirection, GameObject bullet)
@@ -138,7 +155,9 @@ public class BulletHandler : MonoBehaviour
         HealthComponent objectHealth = objectCollided.GetComponent<HealthComponent>();
         if (objectHealth != null)
         {
-            ParticleManager.SpawnParticles(bloodParticles, objectCollided, hitPoint, Quaternion.LookRotation(-normal),1f, false, 3f);
+
+            GameObject bloodParticles = Instantiate(bloodParticlesPrefab,hitPoint, Quaternion.LookRotation(-normal));
+            bloodParticles.GetComponent<BloodParticleCollision>().bloodPool = bloodPool;
 
             int finalDamage = Convert.ToInt32(WeaponHandler.FinalDamage);
             bool isCrit = Random.value <= WeaponHandler.FinalCritChance;
@@ -164,7 +183,7 @@ public class BulletHandler : MonoBehaviour
 
         if(destroyBullet)
         {
-            Destroy(bullet);
+            bulletPool.Release(bullet);
         }
 
 

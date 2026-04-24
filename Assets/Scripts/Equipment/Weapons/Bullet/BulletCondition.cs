@@ -8,4 +8,11 @@ public class BulletCondition : MonoBehaviour
     [HideInInspector]
     public int targetsPierced = 0;
     public bool canSplit = true;
+
+    public void Reset()
+    {
+        targetsHit.Clear();
+        targetsPierced = 0;
+        canSplit = true;
+    }
 }

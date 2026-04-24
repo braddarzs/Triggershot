@@ -85,7 +85,7 @@ public partial class EscapeAction : Action
             return Status.Running;
         }
 
-        Debug.Log($"[EscapeAction] Remaining distance: {Agent.Value.remainingDistance}");
+        //Debug.Log($"[EscapeAction] Remaining distance: {Agent.Value.remainingDistance}");
 
         if (Agent.Value.remainingDistance <= Agent.Value.stoppingDistance)
         {

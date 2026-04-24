@@ -6229,6 +6229,8 @@ GameObject:
   - component: {fileID: 8921669545407282185}
   - component: {fileID: -4572362192032688052}
   - component: {fileID: 4288618913833863574}
+  - component: {fileID: -8579057078233267118}
+  - component: {fileID: -7664727159087093628}
   m_Layer: 8
   m_Name: AutomaticCarbine
   m_TagString: Weapon
@@ -6266,7 +6268,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 350994c99d069a546851e11a6155072b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GunHandler
-  gunStats: {fileID: 11400000, guid: 12b44e3e8994ebc41b32f05a404ad0c3, type: 2}
+  gunStats: {fileID: 0}
   fireAction: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   reloadAction: {fileID: -2040539341349435168, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   AimAction: {fileID: 6563675027411811613, guid: 052faaac586de48259a63d0c4782560b, type: 3}
@@ -6297,7 +6299,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1861d9483f41e86409d24a361ef9da8a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bloodParticles: {fileID: 4608045583699039639, guid: bdf4f99f2075dae458fdc696ef5a475a, type: 3}
+  bloodParticlesPrefab: {fileID: 4608045583699039639, guid: bdf4f99f2075dae458fdc696ef5a475a, type: 3}
   missBulletSound: {fileID: 8300000, guid: 503b41e5f2b61dc4fb927a853bc71918, type: 3}
   hitBulletSound: {fileID: 8300000, guid: 4944bb09dc1bca24cacba0cc4489615f, type: 3}
   explosionParticles: {fileID: 3575726492309335703, guid: 4f9feee4f956ed744a7e21c207abad5a, type: 3}
@@ -6466,6 +6468,32 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &-8579057078233267118
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8581644132354972976}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e14f50cebdb76f24ca30f4b6c01ce1e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  prefab: {fileID: 772558291871935504, guid: a7a037815eede224eaffacb111803468, type: 3}
+--- !u!114 &-7664727159087093628
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8581644132354972976}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5641218c4f441f4287dec8f8c34a254, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  prefab: {fileID: 1864608252554336166, guid: 0a1c8bf8392173649a04ebe95080e0cb, type: 3}
 --- !u!1 &8825335021226935761
 GameObject:
   m_ObjectHideFlags: 0

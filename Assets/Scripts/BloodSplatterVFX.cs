@@ -8,7 +8,7 @@ using UnityEngine.Rendering.Universal;
 public class BloodParticleCollision : MonoBehaviour
 {
     public GameObject decalPrefab;
-
+    public BloodPool bloodPool;
     ParticleSystem ParticleSystem;
     List<ParticleCollisionEvent> collisionEvents;
 
@@ -33,10 +33,7 @@ public class BloodParticleCollision : MonoBehaviour
                 ? collisionEvent.colliderComponent.transform
                 : other.transform;
 
-            if(Random.value < 0.7)
-            {
-                SpawnDecal(pos, normal, parent);
-            }
+            SpawnDecal(pos, normal, parent);
         }
     }
 
@@ -44,11 +41,13 @@ public class BloodParticleCollision : MonoBehaviour
     {
         Quaternion Rotation = Quaternion.LookRotation(-normal);
 
-        GameObject decal = Instantiate(decalPrefab, Position + normal * 0.01f, Rotation);
+        GameObject decal = bloodPool.Get();
+        decal.transform.position = Position + normal * 0.01f;
+        decal.transform.rotation = Rotation;
 
         decal.transform.Rotate(Vector3.forward, Random.Range(0f, 360f), Space.Self);
 
-        float scale = Random.Range(0.4f, 2f);
+        float scale = Random.Range(0.4f, 4f);
         float duration = Random.Range(5f, 10f);
         DecalProjector projector = decal.GetComponent<DecalProjector>();
         Vector3 endSize = new Vector3(scale, scale, 0.05f);
@@ -59,8 +58,13 @@ public class BloodParticleCollision : MonoBehaviour
             endSize,
             duration
         ).SetEase(Ease.OutQuad);
+        StartCoroutine(ReleaseDelay(decal));
+    }
 
-        Destroy(projector,10f);
+    private IEnumerator ReleaseDelay(GameObject decal)
+    {
+        yield return new WaitForSeconds(100f);
+        bloodPool.Release(decal);
     }
 
 }

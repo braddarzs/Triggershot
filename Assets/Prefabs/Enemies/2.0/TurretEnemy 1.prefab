@@ -1042,6 +1042,8 @@ GameObject:
   - component: {fileID: 5465776473720762287}
   - component: {fileID: 3964846651827901632}
   - component: {fileID: 8534180809885770766}
+  - component: {fileID: -941555971481441458}
+  - component: {fileID: 8950972391164185328}
   m_Layer: 6
   m_Name: TurretEnemy 1
   m_TagString: Untagged
@@ -1324,7 +1326,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1861d9483f41e86409d24a361ef9da8a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bloodParticles: {fileID: 4608045583699039639, guid: bdf4f99f2075dae458fdc696ef5a475a, type: 3}
+  bloodParticlesPrefab: {fileID: 4608045583699039639, guid: bdf4f99f2075dae458fdc696ef5a475a, type: 3}
   missBulletSound: {fileID: 0}
   hitBulletSound: {fileID: 0}
   explosionParticles: {fileID: 0}
@@ -1347,6 +1349,7 @@ MonoBehaviour:
   behaviourAgent: {fileID: 4597005150508613818}
   deathFeedback: {fileID: 2174170635892526914}
   canSpawnGlitch: 0
+  bloodExplosion: {fileID: 0}
 --- !u!114 &8534180809885770766
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1383,6 +1386,32 @@ MonoBehaviour:
   bigDamageFeedback: {fileID: 8172827079688723596}
   destroyOnDeath: 1
   knockback: {fileID: 0}
+--- !u!114 &-941555971481441458
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5299692541400723093}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5641218c4f441f4287dec8f8c34a254, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  prefab: {fileID: 1864608252554336166, guid: 0a1c8bf8392173649a04ebe95080e0cb, type: 3}
+--- !u!114 &8950972391164185328
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5299692541400723093}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e14f50cebdb76f24ca30f4b6c01ce1e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  prefab: {fileID: 772558291871935504, guid: d2a29de64161f174aabc393d366cd823, type: 3}
 --- !u!1 &5579606975769725943
 GameObject:
   m_ObjectHideFlags: 0

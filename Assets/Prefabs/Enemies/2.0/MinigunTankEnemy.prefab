@@ -21,6 +21,8 @@ GameObject:
   - component: {fileID: 6058951507577084623}
   - component: {fileID: -3389588279731782194}
   - component: {fileID: 6413950041320302784}
+  - component: {fileID: -6790059732518293535}
+  - component: {fileID: -5571671129981097764}
   m_Layer: 6
   m_Name: MinigunTankEnemy
   m_TagString: Enemy
@@ -144,6 +146,7 @@ MonoBehaviour:
   behaviourAgent: {fileID: 6407857869654302879}
   deathFeedback: {fileID: 4346885814336814036}
   canSpawnGlitch: 1
+  bloodExplosion: {fileID: 1539386918760708690, guid: 50ac0930188c9c0459c0bf88839dee8f, type: 3}
 --- !u!195 &8086297000252882739
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -213,7 +216,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1861d9483f41e86409d24a361ef9da8a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bloodParticles: {fileID: 4608045583699039639, guid: bdf4f99f2075dae458fdc696ef5a475a, type: 3}
+  bloodParticlesPrefab: {fileID: 4608045583699039639, guid: bdf4f99f2075dae458fdc696ef5a475a, type: 3}
   missBulletSound: {fileID: 0}
   hitBulletSound: {fileID: 0}
   explosionParticles: {fileID: 0}
@@ -415,6 +418,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a2315c1e631b5d478f65a57edeadc52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &-6790059732518293535
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 395215853402336877}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5641218c4f441f4287dec8f8c34a254, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  prefab: {fileID: 1864608252554336166, guid: 0a1c8bf8392173649a04ebe95080e0cb, type: 3}
+--- !u!114 &-5571671129981097764
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 395215853402336877}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e14f50cebdb76f24ca30f4b6c01ce1e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  prefab: {fileID: 772558291871935504, guid: e310e4d5193b13e4589942acf1300ff1, type: 3}
 --- !u!1 &2876001073816740909
 GameObject:
   m_ObjectHideFlags: 0
