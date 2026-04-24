@@ -22,6 +22,7 @@ public class Room : MonoBehaviour
     [HideInInspector]
     public Transform escapeEnemiesParent;
     private Transform onEscapeParent;
+    private Transform onRoomCompleteParent;
 
     //TEMP
     [SerializeField] bool finalRoom = false;
@@ -43,8 +44,9 @@ public class Room : MonoBehaviour
     {
         enemiesParent = transform.Find("Enemies");
         onEscapeParent = transform.Find("OnEscape");
+        onRoomCompleteParent = transform.Find("OnComplete");
 
-        if(enemiesParent != null ) {
+        if (enemiesParent != null ) {
             escapeEnemiesParent = enemiesParent.Find("EscapeEnemies");
             mainEnemiesParent = enemiesParent.Find("MainEnemies");
         };
@@ -115,6 +117,12 @@ public class Room : MonoBehaviour
         {
             door.GetComponent<DoorHandler>().OpenDoor();
         }
+
+        foreach (Transform go in onRoomCompleteParent)
+        {
+            go.gameObject.SetActive(true);
+        }
+
         if(triggerReward)
         {
             Events.UpgradeEvents.TriggerUpgrade?.Invoke(upgradeType);
