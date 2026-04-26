@@ -19,6 +19,9 @@ public class SettingsMenu : Menu
     [SerializeField] PauseMenu pauseMenu;
 
     [SerializeField] GameObject[] settingsTabs;
+    [SerializeField] GameObject[] settingsButtons;
+    [SerializeField] Sprite buttonSelectedSprite;
+    [SerializeField] Sprite buttonSprite;
 
     private void OnEnable()
     {
@@ -54,9 +57,20 @@ public class SettingsMenu : Menu
     {
         foreach(GameObject tab in settingsTabs)
         {
+            if (tab == tabToOpen) continue;
             tab.SetActive(false);
         }
         tabToOpen.SetActive(true);
+    }
+
+    public void ChangeSettingsButton(GameObject buttonToChange)
+    {
+        foreach (GameObject button in settingsButtons)
+        {
+            if (button == buttonToChange) continue;
+            button.GetComponent<Image>().sprite = buttonSprite;
+        }
+        buttonToChange.GetComponent<Image>().sprite = buttonSelectedSprite;
     }
 
     public void ExitButton(InputAction.CallbackContext ctx)

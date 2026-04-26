@@ -40,23 +40,21 @@ public class DisplaySettings : MonoBehaviour
         }
 
         resolutionDropdown.AddOptions(options);
-        resolutionDropdown.value = currentResolutionIndex;
+
+        int savedIndex = ES3.Load("ResolutionIndex", currentResolutionIndex);
+
+        resolutionDropdown.value = savedIndex;
         resolutionDropdown.RefreshShownValue();
 
-        fullscreenToggle.isOn = Screen.fullScreen;
-
-        fpsDropdown.value = ES3.Load<int>("FramesPerSecond", 60);
-        Application.targetFrameRate = ES3.Load<int>("FramesPerSecond", 60);
-
-        Resolution res = ES3.Load<Resolution>("Resolution", resolutions[1]);
-        Screen.SetResolution(res.width, res.height, Screen.fullScreen);
+        int fps = ES3.Load("FramesPerSecond", 60);
+        fpsDropdown.value = fps;
     }
 
     public void SetResolution(int index)
     {
         Resolution res = resolutions[index];
         Screen.SetResolution(res.width, res.height, Screen.fullScreen);
-        ES3.Save<Resolution>("Resolution", res);
+        ES3.Save("ResolutionIndex", index);
     }
 
     public void SetFullscreen(bool isFullscreen)
