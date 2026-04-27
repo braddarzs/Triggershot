@@ -24,7 +24,7 @@ public class RoundOverText : MonoBehaviour
         Events.UpgradeEvents.TriggerSuitcase -= DisplayText;
     }
 
-    private void Start()
+    private void Awake()
     {
         roundOverText = GetComponent<TMP_Text>();
     }

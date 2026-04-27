@@ -1,5 +1,8 @@
+using MoreMountains.Feedbacks;
+using MoreMountains.Tools;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Rendering;
@@ -27,7 +30,10 @@ public class Room : MonoBehaviour
     //TEMP
     [SerializeField] bool finalRoom = false;
     [SerializeField] GameObject safe;
-
+    [SerializeField] SO_BrainDialogue finalRoomDialogue;
+    [SerializeField] GameObject gameOverPrefab;
+    [SerializeField] MMF_Player countdownFeedback;
+    [SerializeField] MMF_Player finalCountdownFeedback;
 
     private void OnEnable()
     {
@@ -123,20 +129,70 @@ public class Room : MonoBehaviour
             go.gameObject.SetActive(true);
         }
 
-        if(triggerReward)
+        if (finalRoom)
+        {
+            StartCoroutine(FinalRoomSequence());
+            return;
+        }
+
+        if (triggerReward)
         {
             Events.UpgradeEvents.TriggerUpgrade?.Invoke(upgradeType);
             Events.GameEvents.AddVolume?.Invoke(visualEffect, visualEffectPriority);
         }
+        
+    }
 
-        if (finalRoom)
+    private IEnumerator FinalRoomSequence()
+    {
+        MMSoundManager.Instance.MuteMusic();
+        foreach (GameObject door in doors)
         {
-            safe.GetComponent<EndSafe>().canTrigger = true;
+            door.GetComponent<DoorHandler>().CloseDoor();
+        }
+
+        Events.UIEvents.StartDialogue?.Invoke(finalRoomDialogue);
+
+        yield return new WaitForSeconds(11f);
+
+        Events.GameEvents.AddVolume?.Invoke(visualEffect, visualEffectPriority);
+
+        safe.GetComponent<EndSafe>().canTrigger = true;
+
+        yield return new WaitForSeconds(3f);
+
+        StartEscape();
+
+        GameObject.FindGameObjectWithTag("MusicManager").GetComponent<AudioSource>().pitch = 1.1f;
+        MMSoundManager.Instance.UnmuteMusic();
+    }
+
+    public void OpenDoors()
+    {
+        foreach (GameObject door in doors)
+        {
+            door.GetComponent<DoorHandler>().OpenDoor();
         }
     }
 
+    private void StartEscape()
+    {
+        Events.GameEvents.ExitEnabled?.Invoke(60);
+        StartCoroutine(EscapeCountdown(60));
+    }
 
+    private IEnumerator EscapeCountdown(int time)
+    {
+        for (int i = 0; i < 59; i++)
+        {
+            yield return new WaitForSeconds(1);
+            countdownFeedback.PlayFeedbacks();
+        }
+        yield return new WaitForSeconds(1);
+        finalCountdownFeedback.PlayFeedbacks();
 
+        Instantiate(gameOverPrefab, GameObject.FindGameObjectWithTag("UI").transform);
+    }
 
     private void Update()
     {

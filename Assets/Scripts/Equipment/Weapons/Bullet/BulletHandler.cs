@@ -44,7 +44,7 @@ public class BulletHandler : MonoBehaviour
     {
 
         GameObject bullet = bulletPool.Get();
-        bullet.transform.SetPositionAndRotation(bulletOrigin.position,Quaternion.LookRotation(shootDirection));
+        bullet.transform.SetPositionAndRotation(bulletOrigin.position,bulletOrigin.rotation);
 
         var trail = bullet.GetComponent<TrailRenderer>();
         if (trail != null)

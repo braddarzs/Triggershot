@@ -27,7 +27,8 @@ public class PauseMenu : Menu
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
-
+        AudioSource musicSource = GameObject.FindGameObjectWithTag("MusicManager").GetComponent<AudioSource>();
+        musicSource.pitch -= .1f;
         Events.GameEvents.GamePaused?.Invoke();
     }
 
@@ -37,7 +38,8 @@ public class PauseMenu : Menu
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
-
+        AudioSource musicSource = GameObject.FindGameObjectWithTag("MusicManager").GetComponent<AudioSource>();
+        musicSource.pitch += .1f;
         Events.GameEvents.GameResumed?.Invoke();
     }
 

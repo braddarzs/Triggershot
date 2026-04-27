@@ -8,8 +8,7 @@ public class EndSafe : MonoBehaviour
     [SerializeField] GameObject gameOverPrefab;
     [SerializeField] GameObject briefcase;
     [SerializeField] MMF_Player safeFeedback;
-    [SerializeField] MMF_Player countdownFeedback;
-    [SerializeField] MMF_Player finalCountdownFeedback;
+    [SerializeField] Room room;
 
     private void OnTriggerEnter(Collider other)
     {
@@ -17,31 +16,12 @@ public class EndSafe : MonoBehaviour
         {
             if(canTrigger)
             {
-                StartEscape();
+                briefcase.SetActive(false);
+                safeFeedback.PlayFeedbacks();
                 canTrigger = false;
+                room.OpenDoors();
             }
         }
-    }
-
-    private void StartEscape()
-    {
-        briefcase.SetActive(false);
-        safeFeedback.PlayFeedbacks();
-        Events.GameEvents.ExitEnabled?.Invoke(60);
-        StartCoroutine(EscapeCountdown(60));
-    }
-
-    private IEnumerator EscapeCountdown(int time)
-    {
-        for(int i = 0; i< 59; i++)
-        {
-            yield return new WaitForSeconds(1);
-            countdownFeedback.PlayFeedbacks();
-        }
-        yield return new WaitForSeconds(1);
-        finalCountdownFeedback.PlayFeedbacks();
-
-        Instantiate(gameOverPrefab, GameObject.FindGameObjectWithTag("UI").transform);
     }
 }
 

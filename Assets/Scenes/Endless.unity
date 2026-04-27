@@ -60122,45 +60122,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 4691952543310101745, guid: dd94c86a8d0204a43850b143cc06d6f5, type: 3}
   m_PrefabInstance: {fileID: 1987953227}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1023437610
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1023437609}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9f480b621c4855c4aa8e1971955ec7f3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &1023437630
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1023437609}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7f68c3fa23e337e4db7d9c81e3540b72, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  statsHandler: {fileID: 1023437631}
-  basePlayerStats: {fileID: 11400000, guid: 27af425a5aa9e704b95db0335c7edcc9, type: 2}
-  activeBuffs: []
---- !u!114 &1023437631
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1023437609}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7a2315c1e631b5d478f65a57edeadc52, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &1024463279
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -114444,22 +114405,14 @@ PrefabInstance:
       propertyPath: managedReferences[3984695539954352284].AnimatePositionTarget
       value: 
       objectReference: {fileID: 1152359397}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 5534779160502380840, guid: dd94c86a8d0204a43850b143cc06d6f5, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 4063576782930133030, guid: dd94c86a8d0204a43850b143cc06d6f5, type: 3}
       insertIndex: -1
       addedObject: {fileID: 565392891}
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 4691952543310101745, guid: dd94c86a8d0204a43850b143cc06d6f5, type: 3}
-      insertIndex: 5
-      addedObject: {fileID: 1023437631}
-    - targetCorrespondingSourceObject: {fileID: 4691952543310101745, guid: dd94c86a8d0204a43850b143cc06d6f5, type: 3}
-      insertIndex: 6
-      addedObject: {fileID: 1023437630}
-    - targetCorrespondingSourceObject: {fileID: 4691952543310101745, guid: dd94c86a8d0204a43850b143cc06d6f5, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1023437610}
     - targetCorrespondingSourceObject: {fileID: 5009507585941390000, guid: dd94c86a8d0204a43850b143cc06d6f5, type: 3}
       insertIndex: -1
       addedObject: {fileID: 265401052}

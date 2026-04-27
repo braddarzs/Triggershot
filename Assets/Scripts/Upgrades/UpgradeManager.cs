@@ -72,6 +72,9 @@ public class UpgradeManager : MonoBehaviour
 
     private void SpawnUpgrades(string type)
     {
+        AudioSource musicSource = GameObject.FindGameObjectWithTag("MusicManager").GetComponent<AudioSource>();
+        musicSource.pitch -= .1f;
+
         if (rerollsPerUpgrade <= 0)
         {
             upgradeScreen.rerollButton.SetActive(false);
@@ -184,6 +187,8 @@ public class UpgradeManager : MonoBehaviour
 
         currentRerolls = rerollsPerUpgrade;
         upgradeFeedback.PlayFeedbacks();
+        AudioSource musicSource = GameObject.FindGameObjectWithTag("MusicManager").GetComponent<AudioSource>();
+        musicSource.pitch += .1f;
     }
 
 }

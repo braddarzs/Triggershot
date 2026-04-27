@@ -5547,8 +5547,6 @@ GameObject:
   - component: {fileID: 6395105817552999189}
   - component: {fileID: 2728324091702847277}
   - component: {fileID: 8780021557306416195}
-  - component: {fileID: 3569417004394198717}
-  - component: {fileID: 5405050552877961455}
   - component: {fileID: 6183624604111187877}
   - component: {fileID: 6527569161559591863}
   - component: {fileID: 4159542621296741932}
@@ -5565,7 +5563,7 @@ GameObject:
   - component: {fileID: 3686159704917987585}
   - component: {fileID: 8799016621482863}
   - component: {fileID: 2065941156305279247}
-  - component: {fileID: 5534779160502380840}
+  - component: {fileID: 1798397770794935285}
   m_Layer: 9
   m_Name: Player
   m_TagString: Player
@@ -5694,33 +5692,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 1
---- !u!114 &3569417004394198717
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4691952543310101745}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7a2315c1e631b5d478f65a57edeadc52, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &5405050552877961455
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4691952543310101745}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7f68c3fa23e337e4db7d9c81e3540b72, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  statsHandler: {fileID: 3569417004394198717}
-  basePlayerStats: {fileID: 11400000, guid: 27af425a5aa9e704b95db0335c7edcc9, type: 2}
-  activeBuffs: []
 --- !u!114 &6183624604111187877
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6012,7 +5983,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f480b621c4855c4aa8e1971955ec7f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &5534779160502380840
+--- !u!114 &1798397770794935285
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -6021,9 +5992,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 4691952543310101745}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9f480b621c4855c4aa8e1971955ec7f3, type: 3}
+  m_Script: {fileID: 11500000, guid: 90e5b8631369b0144a5776182d5ae9ce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  siphonHeal: 3
 --- !u!1 &5009507585941390000
 GameObject:
   m_ObjectHideFlags: 0
