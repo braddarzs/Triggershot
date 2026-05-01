@@ -202,6 +202,8 @@ public class BulletHandler : MonoBehaviour
             HealthComponent health = collider.gameObject.GetComponent<HealthComponent>();
             if (health)
             {
+                weaponEventsChannel?.OnBulletHit?.Invoke(false);
+                damageNumbersFeedback?.PlayFeedbacks(hitPoint, WeaponHandler.FinalExplosionDamage);
 
                 Events.SoundEvents.PlaySound?.Invoke(hitBulletSound, objectCollided, hitPoint, true, 1f, 0.8f, 1f);
                 health.ChangeHealth(-Convert.ToInt32(WeaponHandler.FinalExplosionDamage), hitPoint);

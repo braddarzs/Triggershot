@@ -12,9 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bfed996c0a4607d4589a612c39a37ae8, type: 3}
   m_Name: Player_Legendary_Turtle
   m_EditorClassIdentifier: 
+  isGadget: 0
+  abilityType: 0
   upgradeName: Turtle
-  upgradeDescription: Stand still for <color=#ff0000><b><size=150%>2</size></b></color>
-    seconds for no knockback, increased accuracy, and fire rate.
+  upgradeDescription: Stand still for a <size=150%><color=#1d9130><b>Major</b></color></size>
+    temporary buff. Suffer a <size=150%><color=#ff0000><b>Morerate</b></color></size>
+    reduction to dash distance.
   upgradeImage: {fileID: 21300000, guid: f79e2e8afbe2576499d859314a9a43aa, type: 3}
   upgradeRarity: 0
   upgradeTypesToDisable: 
@@ -23,4 +26,5 @@ MonoBehaviour:
   repeatable: 0
   stationaryPlayerBuff: {fileID: 11400000, guid: 41c43eca563b74c4fb5860328d120ce5, type: 2}
   stationaryWeaponBuff: {fileID: 11400000, guid: 9f3e37cc73c719a44ade405bb243b853, type: 2}
+  dashBuff: {fileID: 11400000, guid: a7dcc1aefad9dbf4b9677f04a5466dff, type: 2}
   timeBeforeTurtle: 1

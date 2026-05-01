@@ -13,6 +13,8 @@ public class Grenade : MonoBehaviour
     [SerializeField] GameObject grenadeVisual;
     [SerializeField] GameObject explosionParticles;
     [SerializeField] LayerMask hitMask;
+    [SerializeField] SO_WeaponEventsChannel weaponEventsChannel;
+    [SerializeField] MMF_Player damageNumbersFeedback;
     public void Init(int damage, float range, float fuse,int bounces)
     {
         this.damage = damage;
@@ -43,6 +45,8 @@ public class Grenade : MonoBehaviour
         {
             if (hit.TryGetComponent(out HealthComponent healthComponent))
             {
+                weaponEventsChannel?.OnBulletHit?.Invoke(false);
+                damageNumbersFeedback?.PlayFeedbacks(hit.transform.position, damage);
                 healthComponent.ChangeHealth(-damage);
             }
         }

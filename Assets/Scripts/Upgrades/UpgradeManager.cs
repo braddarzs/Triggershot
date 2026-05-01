@@ -264,6 +264,26 @@ public class UpgradeManager : MonoBehaviour
             if (!candidate.repeatable && currentUpgrades.Contains(candidate))
                 continue;
 
+            if (candidate.isGadget)
+            {
+                bool gadgetMatched = false;
+                Debug.Log("Checking candidate: " + candidate.name + " | Type: " + candidate.abilityType);
+
+                foreach (MonoBehaviour ability in playerAbilities.abilities)
+                {
+                    if (ability is Gadget gadgetScript)
+                    {
+                        Debug.Log("Comparing with: " + gadgetScript.abilityType);
+
+                        if (gadgetScript.abilityType.Equals(candidate.abilityType))
+                        {
+                            gadgetMatched = true;
+                            Debug.Log("MATCH FOUND");
+                        }
+                    }
+                }
+                if (gadgetMatched) continue;
+            }
 
             if (!candidate.isGadget)
             {

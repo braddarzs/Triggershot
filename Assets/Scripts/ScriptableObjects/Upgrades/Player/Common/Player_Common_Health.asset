@@ -12,10 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a544247fda6e61a428c7c07aad294a9b, type: 3}
   m_Name: Player_Common_Health
   m_EditorClassIdentifier: 
+  isGadget: 0
+  abilityType: 0
   upgradeName: Fortify
-  upgradeDescription: Increase your max health by <size=150%><color=#1d9130><b>50</b></color></size>
-    hitpoints and heal for that much. But, move  <size=150%><color=#ff0000><b>25%</b></color></size>
-    slower
+  upgradeDescription: Increase your max health <size=150%><color=#1d9130><b>Majorly</b></color></size>
+    and heal for that much. Suffer a <size=150%><color=#ff0000><b>Minimal</b></color></size>
+    decrease to speed.
   upgradeImage: {fileID: 21300000, guid: ce301ea987bc4f8459e670687d09b6a3, type: 3}
   upgradeRarity: 0
   upgradeTypesToDisable: 
@@ -23,4 +25,4 @@ MonoBehaviour:
   upgradeType: 2
   repeatable: 1
   maxHealthIncrease: 50
-  buff: {fileID: 11400000, guid: eea0451c732b9174e91d1d97808783f4, type: 2}
+  speedBuff: {fileID: 11400000, guid: eea0451c732b9174e91d1d97808783f4, type: 2}
