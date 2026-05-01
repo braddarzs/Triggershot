@@ -2,24 +2,33 @@ using UnityEngine;
 
 public class BriefcaseSpawner : MonoBehaviour
 {
-    [SerializeField] GameObject briefcase;
+    [SerializeField] GameObject briefcasePrefab;
 
     private GameObject currentBriefcase;
 
 
     private void OnEnable()
     {
-        Events.UpgradeEvents.TriggerSuitcase += SpawnSuitcase;
+        Events.WaveEvents.WaveEnded += SpawnSuitcase;
     }
 
     private void OnDisable()
     {
-        Events.UpgradeEvents.TriggerSuitcase -= SpawnSuitcase;
+        Events.WaveEvents.WaveEnded -= SpawnSuitcase;
     }
 
-    private void SpawnSuitcase()
+    private void SpawnSuitcase(int wave)
     {
         if (currentBriefcase != null) return;
-        currentBriefcase = Instantiate(briefcase , transform.position , Quaternion.identity);
+        currentBriefcase = Instantiate(briefcasePrefab, transform.position , Quaternion.identity);                                                                                                                                                                        
+
+        Briefcase briefcase = currentBriefcase.GetComponent<Briefcase>();
+        briefcase.UpgradeType = CalculateUpgradeType(wave);
+    }
+
+    private string CalculateUpgradeType(int wave)
+    {
+        if (wave % 5 == 0) return "Player";
+        return "Weapon";
     }
 }

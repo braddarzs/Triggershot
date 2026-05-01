@@ -8,6 +8,7 @@ public class Briefcase : MonoBehaviour
     [SerializeField] MMF_Player BriefcaseIdleFeedback;
     [SerializeField] MMF_Player BriefcaseOpenFeedback;
     private Coroutine idleRoutine;
+    public string UpgradeType;
 
     private void Start()
     {
@@ -26,7 +27,7 @@ public class Briefcase : MonoBehaviour
     private IEnumerator CollectRoutine()
     {
         yield return BriefcaseOpenFeedback.PlayFeedbacksCoroutine(this.transform.position, 1.0f, false);
-        Events.UpgradeEvents.TriggerUpgrade?.Invoke("Random");
+        Events.UpgradeEvents.TriggerUpgrade?.Invoke(UpgradeType);
         Destroy(gameObject);
     }
 

@@ -9,6 +9,8 @@ public class Abilities : MonoBehaviour
     [SerializeField] PlayerController playerController;
     private void OnEnable()
     {
+        Events.UpgradeEvents.GetPlayerAbilities += () => this;
+
         for (int i = 0; i < abilityButtons.Length; i++)
         {
             int index = i;
@@ -19,6 +21,7 @@ public class Abilities : MonoBehaviour
 
     private void OnDisable()
     {
+        Events.UpgradeEvents.GetPlayerAbilities -= () => this;
         for (int i = 0; i < abilityButtons.Length; i++)
         {
             abilityButtons[i].action.Disable();

@@ -10,7 +10,7 @@ public class WaveSystem : MonoBehaviour
     public SO_Wave wavesData;
     [SerializeField] float timeBetweenSpawns = 0.5f;
     private GameObject[] spawnPoints;
-    private int wave = 0;
+    public int Wave = 0;
     private GameObject player;
     [SerializeField] int minimumSpawnDistance;
     private bool enemiesAlive = false;
@@ -40,7 +40,7 @@ public class WaveSystem : MonoBehaviour
     private void StartNextWave(SO_UpgradeData upgradeData)
     {
         List<GameObject> enemiesToSpawn = GenerateEnemies();
-        StartCoroutine(Wave(enemiesToSpawn));
+        StartCoroutine(WaveHandler(enemiesToSpawn));
     }
 
     private void CheckForEnemies(Vector3 position)
@@ -57,16 +57,15 @@ public class WaveSystem : MonoBehaviour
 
     private void NextWaveSetup()
     {
-        Events.WaveEvents.WaveEnded?.Invoke(wave + 1);
-        Events.UpgradeEvents.TriggerSuitcase();
         enemiesAlive = true;
-        wave++;
+        Wave++;
+        Events.WaveEvents.WaveEnded?.Invoke(Wave);
     }
 
-    private IEnumerator Wave(List<GameObject> enemiesToSpawn)
+    private IEnumerator WaveHandler(List<GameObject> enemiesToSpawn)
     {
         float waveStrength = 1f;
-        if(!firstWave) waveStrength = Mathf.Pow(wavesData.waveStrengthScaling, wave);
+        if(!firstWave) waveStrength = Mathf.Pow(wavesData.waveStrengthScaling, Wave);
         firstWave = false;
 
         foreach (GameObject enemyPrefab in enemiesToSpawn)
@@ -120,13 +119,13 @@ public class WaveSystem : MonoBehaviour
     private List<GameObject> GenerateEnemies()
     {
         int waveSize = wavesData.initialSize;
-        if(!firstWave) waveSize = Mathf.RoundToInt(wavesData.initialSize * Mathf.Pow(wavesData.waveSizeScaling, wave));
+        if(!firstWave) waveSize = Mathf.RoundToInt(wavesData.initialSize * Mathf.Pow(wavesData.waveSizeScaling, Wave));
         List<GameObject> enemiesToSpawn = new List<GameObject>();
 
         List<SO_EnemyData> availableEnemies = new List<SO_EnemyData>();
         foreach (SO_EnemyData enemyData in wavesData.enemies)
         {
-            if (enemyData.waveUnlocked <= wave)
+            if (enemyData.waveUnlocked <= Wave)
                 availableEnemies.Add(enemyData);
         }
 
@@ -146,7 +145,6 @@ public class WaveSystem : MonoBehaviour
                 if (roll <= cumulative)
                 {
                     enemiesToSpawn.Add(enemy.prefab);
-                    Debug.Log($"Roll: {roll}, Picked: {enemy.name}");
                     break;
                 }
             }

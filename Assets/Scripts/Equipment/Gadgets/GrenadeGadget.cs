@@ -6,11 +6,12 @@ public class GrenadeGadget : Gadget
     [Header("Grenade Settings")]
     [SerializeField] GameObject grenadePrefab;
 
-    [SerializeField] int explosiveDamage = 100;
-    [SerializeField] float explosiveRange = 5f;
-    [SerializeField] float horizontalStrength = 15f; 
-    [SerializeField] float verticalStrength = 15f;
-    [SerializeField] float fuseTime = 1f;
+    public int explosiveDamage = 100;
+    public float explosiveRange = 5f;
+    public float horizontalStrength = 15f;
+    public float verticalStrength = 15f;
+    public float fuseTime = 1f;
+    public int bounces = 0;
     [SerializeField] LayerMask raycastDirectionMask;
 
     public override void Ability()
@@ -58,7 +59,7 @@ public class GrenadeGadget : Gadget
         Grenade grenadeScript = grenade.GetComponent<Grenade>();
         if (grenadeScript != null)
         {
-            grenadeScript.Init(explosiveDamage, explosiveRange, fuseTime);
+            grenadeScript.Init(explosiveDamage, explosiveRange, fuseTime, bounces);
         }
 
         StartCoroutine(AbilityCooldownRoutine());

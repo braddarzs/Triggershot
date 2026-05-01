@@ -8,16 +8,18 @@ public class Grenade : MonoBehaviour
     int damage;
     float range;
     float fuse;
+    int bounces;
 
     [SerializeField] GameObject grenadeVisual;
     [SerializeField] GameObject explosionParticles;
     [SerializeField] LayerMask hitMask;
-    public void Init(int damage, float range, float fuse)
+    public void Init(int damage, float range, float fuse,int bounces)
     {
         this.damage = damage;
         this.range = range;
         this.fuse = fuse;
-
+        this.bounces = bounces;
+        
         //StartCoroutine(FuseRoutine());
     }
 
@@ -46,7 +48,8 @@ public class Grenade : MonoBehaviour
         }
         grenadeVisual.SetActive(false);
         ParticleManager.SpawnParticles(explosionParticles, null, transform.position, Quaternion.LookRotation(Vector3.zero), range, false, 4f);
-        Destroy(gameObject);
+        bounces--;
+        if(bounces <= 0) Destroy(gameObject);
     }
 
 }

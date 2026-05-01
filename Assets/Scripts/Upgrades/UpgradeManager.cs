@@ -1,9 +1,11 @@
-using System.Collections.Generic;
-using UnityEngine;
 using DG.Tweening;
-using UnityEngine.UI;
-using MoreMountains.Tools;
 using MoreMountains.Feedbacks;
+using MoreMountains.Tools;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEditor.Playables;
+using UnityEngine;
+using UnityEngine.UI;
 
 public class UpgradeManager : MonoBehaviour
 {
@@ -11,8 +13,11 @@ public class UpgradeManager : MonoBehaviour
     [SerializeField] SO_UpgradesData[] allWeaponUpgradesData;
     [SerializeField] SO_UpgradesData currentWeaponUpgradesData;
     [SerializeField] SO_UpgradesData currentPlayerUpgradesData;
+    [SerializeField] SO_UpgradesData currentNewGadgetData;
+    [SerializeField] SO_UpgradesData currentGadgetUpgradesData;
     [SerializeField] SO_UpgradesData currentUpgradesData;
     [SerializeField] MMF_Player upgradeFeedback;
+    [SerializeField] Abilities playerAbilities;
 
     public UpgradeScreen upgradeScreen;
     public List<SO_UpgradeData> currentUpgrades = new List<SO_UpgradeData>();
@@ -91,6 +96,15 @@ public class UpgradeManager : MonoBehaviour
             else currentUpgradesData = currentWeaponUpgradesData;
         }
         else if (type == "Player") currentUpgradesData = currentPlayerUpgradesData;
+
+        else if(type == "Gadget")
+        {
+            SO_UpgradeData[] gadgetUpgrades = GenerateGadgetUpgrades();
+
+            upgradeScreen.SetupUpgrades(gadgetUpgrades, currentUpgrades.Count);
+            return;
+        }
+
         else currentUpgradesData = currentWeaponUpgradesData;
 
         SO_UpgradeData[] upgrades = GenerateUpgrades();
@@ -111,6 +125,59 @@ public class UpgradeManager : MonoBehaviour
             SO_UpgradeData chosenUpgrade = ChooseUniqueUpgrade(table, usedGroups);
             if (chosenUpgrade != null) upgradeData[i] = chosenUpgrade;
         }
+        return upgradeData;
+    }
+    private SO_UpgradeData[] GenerateGadgetUpgrades()
+    {
+        SO_UpgradeData[] upgradeData = new SO_UpgradeData[3];
+        HashSet<UpgradeGroup> usedGroups = new HashSet<UpgradeGroup>();
+
+        int index = 0;
+
+        bool abilitySlotAvailable = false;
+        foreach (var ability in playerAbilities.abilities)
+        {
+            if (ability == null)
+            {
+                abilitySlotAvailable = true;
+                break;
+            }
+        }
+
+        if (abilitySlotAvailable)
+        {
+            currentUpgradesData = currentNewGadgetData;
+
+            int rarityTotalWeight = CalculateRarityWeight();
+            Rarity rarityRolled = RollRarity(rarityTotalWeight);
+            UpgradeTable table = GetGadgetUpgradeTable(rarityRolled, currentNewGadgetData);
+
+            SO_UpgradeData chosenUpgrade = ChooseUniqueGadget(table, usedGroups);
+
+            if (chosenUpgrade != null)
+            {
+                upgradeData[index] = chosenUpgrade;
+                index++;
+            }
+        }
+
+        currentUpgradesData = currentGadgetUpgradesData;
+
+        while (index < upgradeData.Length)
+        {
+            int rarityTotalWeight = CalculateRarityWeight();
+            Rarity rarityRolled = RollRarity(rarityTotalWeight);
+            UpgradeTable table = GetGadgetUpgradeTable(rarityRolled, currentGadgetUpgradesData);
+
+            SO_UpgradeData chosenUpgrade = ChooseUniqueGadget(table, usedGroups);
+
+            if (chosenUpgrade == null)
+                break;
+
+            upgradeData[index] = chosenUpgrade;
+            index++;
+        }
+
         return upgradeData;
     }
 
@@ -141,6 +208,12 @@ public class UpgradeManager : MonoBehaviour
             if (upgradeTable.rarity == rarityRolled) return upgradeTable;
         return null;
     }
+    private UpgradeTable GetGadgetUpgradeTable(Rarity rarityRolled,SO_UpgradesData gadgetUpgrades)
+    {
+        foreach (UpgradeTable upgradeTable in gadgetUpgrades.upgradeTables)
+            if (upgradeTable.rarity == rarityRolled) return upgradeTable;
+        return null;
+    }
 
     private SO_UpgradeData ChooseUniqueUpgrade(
     UpgradeTable table,
@@ -168,6 +241,62 @@ public class UpgradeManager : MonoBehaviour
                 continue;
 
             usedGroups.Add(candidate.upgradeGroup);
+            return candidate;
+        }
+
+        return null;
+    }
+
+    private SO_UpgradeData ChooseUniqueGadget(UpgradeTable table, HashSet<UpgradeGroup> usedGroups)
+    {
+        List<int> availableIndexes = new List<int>();
+        for (int i = 0; i < table.Upgrades.Length; i++)
+            availableIndexes.Add(i);
+
+        while (availableIndexes.Count > 0)
+        {
+            int randomIndex = Random.Range(0, availableIndexes.Count);
+            int upgradeIndex = availableIndexes[randomIndex];
+
+            SO_UpgradeData candidate = table.Upgrades[upgradeIndex];
+            availableIndexes.RemoveAt(randomIndex);
+
+            if (!candidate.repeatable && currentUpgrades.Contains(candidate))
+                continue;
+
+
+            if (!candidate.isGadget)
+            {
+                bool gadgetMatched = false;
+
+                Debug.Log("Checking candidate: " + candidate.name + " | Type: " + candidate.abilityType);
+
+                foreach (MonoBehaviour ability in playerAbilities.abilities)
+                {
+                    if (ability is Gadget gadgetScript)
+                    {
+                        Debug.Log("Comparing with: " + gadgetScript.abilityType);
+
+                        if (gadgetScript.abilityType.Equals(candidate.abilityType))
+                        {
+                            Debug.Log("MATCH FOUND");
+                            gadgetMatched = true;
+                            break;
+                        }
+                    }
+                }
+
+                if (!gadgetMatched)
+                {
+                    Debug.Log("NO MATCH  SKIPPING");
+                    continue;
+                }
+            }
+
+            if (usedGroups.Contains(candidate.upgradeGroup))
+                continue;
+            usedGroups.Add(candidate.upgradeGroup);
+
             return candidate;
         }
 

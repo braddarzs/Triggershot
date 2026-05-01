@@ -19,7 +19,13 @@ public enum UpgradeGroup
     Health,
     Heal,
     Bullet,
-    Crit
+    Crit,
+    GrenadeDamage,
+    GrenadeRange,
+    GrenadeBounce,
+    Steroids,
+    Medkit,
+    Gadget
 }
 public enum UpgradeType
 {
