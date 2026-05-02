@@ -23,8 +23,11 @@ public enum UpgradeGroup
     GrenadeDamage,
     GrenadeRange,
     GrenadeBounce,
-    Steroids,
-    Medkit,
+    SteroidsDamage,
+    SteroidsDashStrength,
+    SteroidsDashCooldown,
+    MedkitHeal,
+    MedkitCooldown,
     Gadget
 }
 public enum UpgradeType

@@ -9,83 +9,59 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f3d69b6e0dd5405479d807205c2278f4, type: 3}
-  m_Name: Rare_Rifle_Crit
+  m_Script: {fileID: 11500000, guid: cfc9eeb72b849824aad8924adeb96a86, type: 3}
+  m_Name: SteroidsDashDistanceBuff
   m_EditorClassIdentifier: 
-  temporaryDuration: 0
-  critMultiplier:
+  temporaryDuration: 5
+  verticalJumpForce:
     value: 0
     type: 0
     toChange: 0
-  critChance:
-    value: 1
+  horizontalJumpForce:
+    value: 0
     type: 0
-    toChange: 1
-  baseDamage:
+    toChange: 0
+  verticalJumpSlideForce:
+    value: 0
+    type: 0
+    toChange: 0
+  horizontalJumpSlideForce:
+    value: 0
+    type: 0
+    toChange: 0
+  slideForce:
+    value: 0
+    type: 0
+    toChange: 0
+  slideSteerStrength:
+    value: 0
+    type: 0
+    toChange: 0
+  slideMaxSpeed:
+    value: 0
+    type: 0
+    toChange: 0
+  dashCooldown:
     value: 0
     type: 1
     toChange: 0
-  projectileSpeed:
+  dashStrength:
+    value: 1.5
+    type: 1
+    toChange: 1
+  moveSpeed:
     value: 0
     type: 0
     toChange: 0
-  bulletLifetime:
+  maxHealth:
     value: 0
     type: 0
     toChange: 0
-  bulletGravity:
+  smallKnockbackForce:
     value: 0
     type: 0
     toChange: 0
-  bulletsPerShot:
-    value: 0
-    type: 0
-    toChange: 0
-  spread:
-    value: {x: 0, y: 0}
-    type: 0
-    toChange: 0
-  scopedSpread:
-    value: {x: 0, y: 0}
-    type: 0
-    toChange: 0
-  recoil:
-    value: {x: 0, y: 0}
-    type: 0
-    toChange: 0
-  scopedRecoil:
-    value: {x: 0, y: 0}
-    type: 0
-    toChange: 0
-  magazineSize:
-    value: 0
-    type: 0
-    toChange: 0
-  reloadTime:
-    value: 0
-    type: 0
-    toChange: 0
-  shotCooldown:
-    value: 0
-    type: 0
-    toChange: 0
-  explosionRange:
-    value: 0
-    type: 0
-    toChange: 0
-  explosionDamage:
-    value: 0
-    type: 0
-    toChange: 0
-  pierceMax:
-    value: 0
-    type: 0
-    toChange: 0
-  splitMax:
-    value: 0
-    type: 0
-    toChange: 0
-  splitAngle:
+  bigKnockbackForce:
     value: 0
     type: 0
     toChange: 0

@@ -15,7 +15,7 @@ public class WaveSystem : MonoBehaviour
     [SerializeField] int minimumSpawnDistance;
     private bool enemiesAlive = false;
     private bool firstWave = true;
-
+    Coroutine currentWaveRoutine;
     public float difficultyHealthScaling = 1f;
 
     private void OnEnable()
@@ -39,8 +39,9 @@ public class WaveSystem : MonoBehaviour
 
     private void StartNextWave(SO_UpgradeData upgradeData)
     {
+        if (currentWaveRoutine != null) return;
         List<GameObject> enemiesToSpawn = GenerateEnemies();
-        StartCoroutine(WaveHandler(enemiesToSpawn));
+        currentWaveRoutine = StartCoroutine(WaveHandler(enemiesToSpawn));
     }
 
     private void CheckForEnemies(Vector3 position)
@@ -67,6 +68,11 @@ public class WaveSystem : MonoBehaviour
         float waveStrength = 1f;
         if(!firstWave) waveStrength = Mathf.Pow(wavesData.waveStrengthScaling, Wave);
         firstWave = false;
+
+        if (Wave % 3 == 0)
+        {
+            Events.UpgradeEvents.SpawnGadget?.Invoke();
+        }
 
         foreach (GameObject enemyPrefab in enemiesToSpawn)
         {
@@ -113,6 +119,9 @@ public class WaveSystem : MonoBehaviour
         {
             yield return new WaitForSeconds(0.1f);
         }
+
+        currentWaveRoutine = null;
+
         NextWaveSetup();
     }
 

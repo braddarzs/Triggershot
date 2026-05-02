@@ -5,7 +5,7 @@ public class MedkitGadget : Gadget
 {
     [Header("Medkit Settings")]
 
-    [SerializeField] int medkitHeal;
+    public int medkitHeal;
  
     public override void Ability()
     {

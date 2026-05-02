@@ -1,3 +1,5 @@
+using NUnit.Framework;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -5,10 +7,10 @@ public class SteroidsGadget : Gadget
 {
     [Header("Steroids Settings")]
 
-    [SerializeField] int selfDamage = 5;
+    public int selfDamage = 5;
 
-    public SO_PlayerBuff steroidsPlayerBuff;
-    public SO_WeaponBuff steroidsWeaponBuff;
+    public List<SO_PlayerBuff> steroidsPlayerBuffs = new List<SO_PlayerBuff>();
+    public List<SO_WeaponBuff> steroidsWeaponBuffs = new List<SO_WeaponBuff>();
 
     public override void Ability()
     {
@@ -18,12 +20,19 @@ public class SteroidsGadget : Gadget
 
         if (player.TryGetComponent<PlayerStatsHandler>(out PlayerStatsHandler playerStatsHandler))
         {
-            playerStatsHandler.statsHandler.ApplyBuff(playerStatsHandler.activeBuffs, steroidsPlayerBuff);
+            foreach(SO_PlayerBuff playerBuff in steroidsPlayerBuffs)
+            {
+                playerStatsHandler.statsHandler.ApplyBuff(playerStatsHandler.activeBuffs, playerBuff);
+            }
+
         }
         GameObject gun = GameObject.FindGameObjectWithTag("Weapon");
         if (gun.TryGetComponent<WeaponHandler>(out WeaponHandler weaponHandler))
         {
-            weaponHandler.statsHandler.ApplyBuff(weaponHandler.activeBuffs, steroidsWeaponBuff);
+            foreach (SO_WeaponBuff weaponBuff in steroidsWeaponBuffs)
+            {
+                weaponHandler.statsHandler.ApplyBuff(weaponHandler.activeBuffs, weaponBuff);
+            }
         }
 
         if (player.TryGetComponent<HealthComponent>(out HealthComponent healthComponent))

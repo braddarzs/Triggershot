@@ -44,6 +44,8 @@ public class Events : MonoBehaviour
     public static class UpgradeEvents
     {
         public static Action TriggerSuitcase;
+        public static Action<string> GadgetSpawned;
+        public static Action SpawnGadget;
         public static Action<string> TriggerUpgrade;
         public static Action<SO_UpgradeData> UpgradeChosen;
         public static Action Reroll;
