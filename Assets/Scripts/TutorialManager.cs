@@ -11,11 +11,15 @@ public class TutorialManager : MonoBehaviour
     public InputActionReference slideAction;
     public InputActionReference dashAction;
     public InputActionReference shootAction;
+    public InputActionReference gadgetAction;
 
     public SO_DialogueContainer tutorialDialogue;
     public GameObject player;
     public GameObject weapon;
     public GameObject enemy;
+
+    [SerializeField] Transform abilitiesParent;
+    [SerializeField] GadgetID gadgetID;
     private void Start()
     {
         StartCoroutine(BeginSequence());
@@ -29,6 +33,7 @@ public class TutorialManager : MonoBehaviour
         slideAction.action.Enable();
         dashAction.action.Enable();
         shootAction.action.Enable();
+        gadgetAction.action.Enable();
     }
 
     private void OnDisable()
@@ -39,10 +44,13 @@ public class TutorialManager : MonoBehaviour
         slideAction.action.Disable();
         dashAction.action.Disable();
         shootAction.action.Disable();
+        gadgetAction.action.Disable();
+
     }
 
     private IEnumerator BeginSequence()
     {
+        yield return new WaitForSeconds(1f);
         Events.UIEvents.StartDialogue?.Invoke(tutorialDialogue.GetBrainDialogueByID("WakeUp"));
         yield return new WaitForSeconds(6f);
 
@@ -94,9 +102,24 @@ public class TutorialManager : MonoBehaviour
         Events.UpgradeEvents.TriggerUpgrade?.Invoke("Weapon");
         yield return new WaitForSeconds(2f);
 
+        Events.UIEvents.StartDialogue?.Invoke(tutorialDialogue.GetBrainDialogueByID("Gadget"));
+        yield return new WaitForSeconds(7f);
+        GameObject instantiatedGadget = Instantiate(gadgetID.gameObject, abilitiesParent.transform.position, Quaternion.identity, abilitiesParent);
+        Gadget gadget = instantiatedGadget.GetComponent<Gadget>();
+        Abilities abilitiesScript = abilitiesParent.GetComponent<Abilities>();
+        abilitiesScript.AddAbility(0, gadget, gadget.abilityData);
+        instantiatedGadget.SetActive(true);
+        yield return StartCoroutine(WaitForButtonInput(gadgetAction));
+        yield return new WaitForSeconds(2f);
+
+        Events.UIEvents.StartDialogue?.Invoke(tutorialDialogue.GetBrainDialogueByID("GadgetUpgrade"));
+        yield return new WaitForSeconds(10f);
+        Events.UpgradeEvents.TriggerUpgrade?.Invoke("Gadget");
+        yield return new WaitForSeconds(2f);
+
         Events.UIEvents.StartDialogue?.Invoke(tutorialDialogue.GetBrainDialogueByID("End"));
 
-        yield return new WaitForSeconds(10f);
+        yield return new WaitForSeconds(8f);
         SceneManager.LoadScene("Menu");
     }
 
