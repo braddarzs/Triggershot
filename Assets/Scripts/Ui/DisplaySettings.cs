@@ -46,7 +46,7 @@ public class DisplaySettings : MonoBehaviour
         resolutionDropdown.value = savedIndex;
         resolutionDropdown.RefreshShownValue();
 
-        int fps = ES3.Load("FramesPerSecond", 60);
+        int fps = ES3.Load("FramesPerSecond", 144);
         fpsDropdown.value = fps;
     }
 

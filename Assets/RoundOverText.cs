@@ -16,12 +16,12 @@ public class RoundOverText : MonoBehaviour
 
     private void OnEnable()
     {
-        Events.UpgradeEvents.TriggerSuitcase += DisplayText;
+        Events.WaveEvents.WaveEnded += DisplayText;
     }
 
     private void OnDisable()
     {
-        Events.UpgradeEvents.TriggerSuitcase -= DisplayText;
+        Events.WaveEvents.WaveEnded -= DisplayText;
     }
 
     private void Awake()
@@ -29,7 +29,7 @@ public class RoundOverText : MonoBehaviour
         roundOverText = GetComponent<TMP_Text>();
     }
 
-    private void DisplayText()
+    private void DisplayText(int _)
     {
         string textString;
         if (!hasActivatedBefore)

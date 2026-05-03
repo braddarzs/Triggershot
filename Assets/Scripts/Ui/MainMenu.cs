@@ -11,12 +11,16 @@ public class MainMenu : MonoBehaviour
     [SerializeField] MenuTitle menuTitle;
     [SerializeField] WarningScreen warningScreen;
     [SerializeField] GameObject main;
+    [SerializeField] GameObject intelScreen;
+    [SerializeField] GameObject settingsScreen;
     bool isTransitioning;
 
     private static bool hasShownWarning = false;
 
     private void Start()
     {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
         if (!hasShownWarning)
         {
             hasShownWarning = true;
@@ -41,6 +45,16 @@ public class MainMenu : MonoBehaviour
         warningScreen.End();
         Init();
     }
+
+    public void OpenIntelScreen()
+    {
+        intelScreen.SetActive(true);
+    }
+    public void OpenSettingsScreen()
+    {
+        settingsScreen.SetActive(true);
+    }
+
 
     public void LoadScene(string sceneName)
     {

@@ -27,11 +27,25 @@ public class DialogueManager : MonoBehaviour
     private void OnEnable()
     {
         Events.UIEvents.StartDialogue += LoadDialogueFile;
+        Events.GameEvents.GamePaused += PauseAudio;
+        Events.GameEvents.GameResumed += ResumeAudio;
     }
 
     private void OnDisable()
     {
         Events.UIEvents.StartDialogue -= LoadDialogueFile;
+        Events.GameEvents.GamePaused -= PauseAudio;
+        Events.GameEvents.GameResumed -= ResumeAudio;
+    }
+
+    private void PauseAudio()
+    {
+        audioSource.Pause();
+    }
+
+    private void ResumeAudio()
+    {
+        audioSource.UnPause();
     }
 
     private void LoadDialogueFile(SO_BrainDialogue brainDialogue)
@@ -86,7 +100,6 @@ public class DialogueManager : MonoBehaviour
         currentDialogue = null;
         visual.SetActive(false);
         dialogueText.text = "";
-
     }
 
     private IEnumerator TypeLine(string line, float letterSpeed)
@@ -97,6 +110,7 @@ public class DialogueManager : MonoBehaviour
 
         while (i < line.Length)
         {
+
             if (line[i] == '<')
             {
                 int closingIndex = line.IndexOf('>', i);
@@ -140,6 +154,7 @@ public class DialogueManager : MonoBehaviour
 
         foreach (string rawLine in lines)
         {
+
             string line = rawLine.Trim();
             if (string.IsNullOrWhiteSpace(line))
                 continue;

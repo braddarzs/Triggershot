@@ -18,13 +18,16 @@ public class ControlsSettings : MonoBehaviour
     private void Start()
     {
         sensitivitySlider.value = ES3.Load<float>("Sensitivity", 1f);
-        playerLook = GameObject.Find("Player").GetComponent<Look>();
+        GameObject player = GameObject.Find("Player");
+        if (player == null) return;
+        playerLook = player.GetComponent<Look>();
     }
 
 
     public void ChangeSensitivity(float newSensitivity)
     {
         ES3.Save<float>("Sensitivity", newSensitivity);
+        if (playerLook == null) return;
         playerLook.sensitivity = newSensitivity;
     }
 

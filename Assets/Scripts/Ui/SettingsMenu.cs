@@ -84,4 +84,9 @@ public class SettingsMenu : Menu
         OpenMenu();
         pauseMenu.OpenMenu();
     }
+
+    public void CloseMenu()
+    {
+        gameObject.SetActive(false);
+    }
 }
