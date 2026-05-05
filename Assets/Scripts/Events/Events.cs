@@ -12,6 +12,7 @@ public class Events : MonoBehaviour
         public static Action<int> ExitEnabled;
         public static Action PlayerExit;
         public static Action CollectableRecieved;
+        public static Action IntelCollected;
         public static Action<int> NextWaveSetup;
         public static Func<TVStaticManager> GetTVManager;
     }

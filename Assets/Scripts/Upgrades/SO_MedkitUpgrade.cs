@@ -28,7 +28,7 @@ public class SO_MedkitUpgrade : SO_UpgradeData
                 if (changeCooldown)
                 {
                     medkit.cooldownLength += cooldownIncrement;
-                    medkit.cooldownLength = Mathf.CeilToInt(medkit.cooldownLength * healMultiplier);
+                    medkit.cooldownLength = medkit.cooldownLength * healMultiplier;
                 }
 
                 return;

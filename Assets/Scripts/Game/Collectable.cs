@@ -17,6 +17,11 @@ public class Collectable : MonoBehaviour
 
             ES3.Save(collectableID, true);
 
+            if (TryGetComponent<IntelUnlock>(out IntelUnlock intel))
+            {
+                intel.UnlockIntel();
+            }
+
             Events.GameEvents.CollectableRecieved?.Invoke();
 
             Destroy(gameObject);

@@ -12,10 +12,27 @@ public class IntelPage : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
     Vector3 defaultHoverScale;
     Tween hoverTween;
     [SerializeField] MMF_Player hoverEnterFeedback;
+    [SerializeField] GameObject intelObject;
+
+    [SerializeField] string intelId;
 
     private void Awake()
     {
         defaultHoverScale = transform.localScale;
+    }
+
+    private void OnEnable()
+    {
+        intelObject.SetActive(false);
+        CheckIntelUnlockedStatus();
+    }
+
+    private void CheckIntelUnlockedStatus()
+    {
+        if(ES3.Load<bool>(intelId,false) == true)
+        {
+            intelObject.SetActive(true);
+        }
     }
 
     public void OnPointerEnter(PointerEventData eventData)

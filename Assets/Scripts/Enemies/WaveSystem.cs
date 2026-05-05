@@ -49,7 +49,6 @@ public class WaveSystem : MonoBehaviour
 
     private void StartNextWave(SO_UpgradeData upgradeData)
     {
-        if (currentWaveRoutine != null) return;
         List<GameObject> enemiesToSpawn = GenerateEnemies();
         currentWaveRoutine = StartCoroutine(WaveHandler(enemiesToSpawn));
     }
@@ -59,10 +58,9 @@ public class WaveSystem : MonoBehaviour
         print("enemy death");
         GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
         print(enemies.Length);
-        if(enemies.Length == 1)
+        if(enemies.Length == 0)
         {
-            print(enemies[0].name);
-            enemiesAlive = false;
+            NextWaveSetup();
         }
     }
 
@@ -70,7 +68,16 @@ public class WaveSystem : MonoBehaviour
     {
         enemiesAlive = true;
         Wave++;
+        UpdateHighestWave();
         Events.WaveEvents.WaveEnded?.Invoke(Wave);
+    }
+
+    private void UpdateHighestWave()
+    {
+        if(Wave > ES3.Load<int>("Endless_HighestWave",0))
+        {
+            ES3.Save<int>("Endless_HighestWave",Wave);
+        }
     }
 
     private IEnumerator WaveHandler(List<GameObject> enemiesToSpawn)
@@ -78,11 +85,12 @@ public class WaveSystem : MonoBehaviour
         float waveStrength = firstWave ? 1f : Mathf.Pow(wavesData.waveStrengthScaling, Wave);
         firstWave = false;
 
+        yield return new WaitForSeconds(2f);
         HandleWaveEvents();
 
         foreach (GameObject enemyPrefab in enemiesToSpawn)
         {
-            SpawnEnemy(enemyPrefab, waveStrength);
+            SpawnEnemy(enemyPrefab, waveStrength,enemySpawns);
             yield return new WaitForSeconds(timeBetweenSpawns);
         }
     }
@@ -90,10 +98,19 @@ public class WaveSystem : MonoBehaviour
     private void HandleWaveEvents()
     {
         if (Wave % 3 == 0)
+        {
             Events.UpgradeEvents.SpawnGadget?.Invoke();
+        }
 
         if (Wave % 5 == 0)
+        {
             StartCoroutine(SpawnBossRoutine());
+        }
+
+        if(Wave == 1)
+        {
+            GetComponent<IntelUnlock>().UnlockIntel();
+        }
     }
 
     private IEnumerator SpawnBossRoutine()
@@ -102,15 +119,15 @@ public class WaveSystem : MonoBehaviour
         int amountToSpawn = Wave / 5;
         for(int i= 0; i < amountToSpawn; i++)
         {
-            GameObject boss = SpawnEnemy(wavesData.bossPrefab, waveStrength);
+            GameObject boss = SpawnEnemy(wavesData.bossPrefab, waveStrength,bossSpawns);
             yield return new WaitForSeconds(3.5f);
         }
 
     }
 
-    private GameObject SpawnEnemy(GameObject prefab, float waveStrength)
+    private GameObject SpawnEnemy(GameObject prefab, float waveStrength, List<Transform> spawns)
     {
-        Transform spawnPoint = GetValidSpawnPoint();
+        Transform spawnPoint = GetValidSpawnPoint(spawns);
         if (spawnPoint == null)
         {
             Debug.LogWarning("No valid spawn point found!");
@@ -126,16 +143,16 @@ public class WaveSystem : MonoBehaviour
         return enemy;
     }
 
-    private Transform GetValidSpawnPoint()
+    private Transform GetValidSpawnPoint(List<Transform> spawns)
     {
         List<int> availableIndexes = new List<int>();
-        for (int i = 0; i < enemySpawns.Count; i++)
+        for (int i = 0; i < spawns.Count; i++)
             availableIndexes.Add(i);
 
         while (availableIndexes.Count > 0)
         {
             int randomIndex = Random.Range(0, availableIndexes.Count);
-            Transform point = enemySpawns[randomIndex].transform;
+            Transform point = spawns[randomIndex].transform;
 
             float distance = Vector3.Distance(player.transform.position, point.position);
             if (distance > minimumSpawnDistance)

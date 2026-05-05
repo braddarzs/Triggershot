@@ -15,6 +15,9 @@ public class WeaponSelect : MonoBehaviour
     [SerializeField] GameObject bg;
     [SerializeField] GameObject main;
     [SerializeField] TMP_Text bestTimeCount;
+    [SerializeField] TMP_Text bestTimeTitle;
+    [SerializeField] TMP_Text bestWaveCount;
+    [SerializeField] TMP_Text bestWaveTitle;
     [SerializeField] TMP_Text titleText;
     [SerializeField] TMP_Text descriptionText;
     [SerializeField] GameObject startButton;
@@ -35,7 +38,18 @@ public class WeaponSelect : MonoBehaviour
         bg.SetActive(true);
         main.SetActive(true);
 
-        bestTimeCount.text = CalculateTime(ES3.Load(selectScreenSO.bestTimeId, 0f));
+        if(selectScreenSO.bestWaveId != null)
+        {
+            bestTimeCount.gameObject.SetActive(false);
+            bestTimeTitle.gameObject.SetActive(false);
+            bestWaveCount.text = ES3.Load(selectScreenSO.bestWaveId, 0).ToString();
+        }
+        else
+        {
+            bestWaveCount.gameObject.SetActive(false);
+            bestWaveTitle.gameObject.SetActive(false);
+            bestTimeCount.text = CalculateTime(ES3.Load(selectScreenSO.bestTimeId, 0f));
+        }
         titleText.text = selectScreenSO.stageName;
         descriptionText.text = selectScreenSO.stageDescription;
 
