@@ -20,6 +20,7 @@ public class EndSafe : MonoBehaviour
                 safeFeedback.PlayFeedbacks();
                 canTrigger = false;
                 room.OpenDoors();
+                GetComponent<IntelUnlock>().UnlockIntel();
             }
         }
     }

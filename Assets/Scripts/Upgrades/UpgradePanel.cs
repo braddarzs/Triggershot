@@ -24,7 +24,7 @@ public class UpgradePanel : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
     [SerializeField] MMF_Player rareFeedback;
     [SerializeField] MMF_Player legendaryFeedback;
 
-    public bool canHover = false;
+    public bool canHover = true;
     private bool upgradeChosen = false;
 
     private Color GetRarityColour(SO_UpgradeData upgradeData)

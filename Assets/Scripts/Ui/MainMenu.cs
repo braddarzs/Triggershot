@@ -12,6 +12,7 @@ public class MainMenu : MonoBehaviour
     [SerializeField] WarningScreen warningScreen;
     [SerializeField] GameObject main;
     [SerializeField] GameObject intelScreen;
+    [SerializeField] GameObject creditsScreen;
     [SerializeField] GameObject settingsScreen;
     bool isTransitioning;
 
@@ -54,7 +55,10 @@ public class MainMenu : MonoBehaviour
     {
         settingsScreen.SetActive(true);
     }
-
+    public void OpenCreditsScreen()
+    {
+        creditsScreen.SetActive(true);
+    }
 
     public void LoadScene(string sceneName)
     {
