@@ -16,4 +16,6 @@ public class SO_Wave : ScriptableObject
 
     [Header("Enemy Data")]
     public SO_EnemyData[] enemies;
+
+    public GameObject bossPrefab;
 }

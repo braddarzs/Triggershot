@@ -9,7 +9,6 @@ public class WaveSystem : MonoBehaviour
 {
     public SO_Wave wavesData;
     [SerializeField] float timeBetweenSpawns = 0.5f;
-    private GameObject[] spawnPoints;
     public int Wave = 0;
     private GameObject player;
     [SerializeField] int minimumSpawnDistance;
@@ -17,6 +16,10 @@ public class WaveSystem : MonoBehaviour
     private bool firstWave = true;
     Coroutine currentWaveRoutine;
     public float difficultyHealthScaling = 1f;
+    [SerializeField] Transform enemySpawnsParent;
+    [SerializeField] Transform bossSpawnsParent;
+    [SerializeField] List<Transform> enemySpawns;
+    [SerializeField] List<Transform> bossSpawns;
 
     private void OnEnable()
     {
@@ -32,8 +35,15 @@ public class WaveSystem : MonoBehaviour
 
     private void Start()
     {
+        foreach(Transform spawn in enemySpawnsParent)
+        {
+            enemySpawns.Add(spawn);
+        }
+        foreach (Transform spawn in bossSpawnsParent)
+        {
+            bossSpawns.Add(spawn);
+        }
         player = GameObject.FindGameObjectWithTag("Player");
-        spawnPoints = GameObject.FindGameObjectsWithTag("SpawnPoint");
         NextWaveSetup();
     }
 
@@ -65,64 +75,95 @@ public class WaveSystem : MonoBehaviour
 
     private IEnumerator WaveHandler(List<GameObject> enemiesToSpawn)
     {
-        float waveStrength = 1f;
-        if(!firstWave) waveStrength = Mathf.Pow(wavesData.waveStrengthScaling, Wave);
+        float waveStrength = firstWave ? 1f : Mathf.Pow(wavesData.waveStrengthScaling, Wave);
         firstWave = false;
 
-        if (Wave % 3 == 0)
-        {
-            Events.UpgradeEvents.SpawnGadget?.Invoke();
-        }
+        HandleWaveEvents();
 
         foreach (GameObject enemyPrefab in enemiesToSpawn)
         {
-            Transform spawnFound = null;
-
-            List<int> availableIndexes = new List<int>();
-            for (int j = 0; j < spawnPoints.Length; j++)
-                availableIndexes.Add(j);
-
-            while (availableIndexes.Count > 0)
-            {
-                int randomIndex = Random.Range(0, availableIndexes.Count);
-                Transform randomSpawnPoint = spawnPoints[randomIndex].transform;
-                float distance = Vector3.Distance(player.transform.position, randomSpawnPoint.position);
-                if (distance > minimumSpawnDistance)
-                {
-                    spawnFound = randomSpawnPoint;
-                    break;
-                }
-                availableIndexes.RemoveAt(randomIndex);
-            }
-
-            Vector3 spawnPos = spawnFound.position;
-
-            NavMeshHit hit;
-            if (NavMesh.SamplePosition(spawnPos, out hit, 2.0f, NavMesh.AllAreas))
-            {
-                spawnPos = hit.position;
-            }
-
-            GameObject enemy = Instantiate(enemyPrefab, spawnPos, Quaternion.identity);
-
-            HealthComponent enemyHealth = enemy.GetComponent<HealthComponent>();
-            if(enemyHealth != null)
-            {
-                enemyHealth.ChangeMaxHealth(Mathf.RoundToInt((enemyHealth.MaxHealth * waveStrength) - enemyHealth.MaxHealth));
-                enemyHealth.ChangeHealth(Mathf.RoundToInt((enemyHealth.Health * waveStrength) - enemyHealth.Health));
-
-            }
+            SpawnEnemy(enemyPrefab, waveStrength);
             yield return new WaitForSeconds(timeBetweenSpawns);
         }
+    }
 
-        while(enemiesAlive)
+    private void HandleWaveEvents()
+    {
+        if (Wave % 3 == 0)
+            Events.UpgradeEvents.SpawnGadget?.Invoke();
+
+        if (Wave % 5 == 0)
+            StartCoroutine(SpawnBossRoutine());
+    }
+
+    private IEnumerator SpawnBossRoutine()
+    {
+        float waveStrength = Mathf.Pow(wavesData.waveStrengthScaling, Wave);
+        int amountToSpawn = Wave / 5;
+        for(int i= 0; i < amountToSpawn; i++)
         {
-            yield return new WaitForSeconds(0.1f);
+            GameObject boss = SpawnEnemy(wavesData.bossPrefab, waveStrength);
+            yield return new WaitForSeconds(3.5f);
         }
 
-        currentWaveRoutine = null;
+    }
 
-        NextWaveSetup();
+    private GameObject SpawnEnemy(GameObject prefab, float waveStrength)
+    {
+        Transform spawnPoint = GetValidSpawnPoint();
+        if (spawnPoint == null)
+        {
+            Debug.LogWarning("No valid spawn point found!");
+            return null;
+        }
+
+        Vector3 spawnPos = GetNavMeshPosition(spawnPoint.position);
+
+        GameObject enemy = Instantiate(prefab, spawnPos, Quaternion.identity);
+
+        ApplyScaling(enemy, waveStrength);
+
+        return enemy;
+    }
+
+    private Transform GetValidSpawnPoint()
+    {
+        List<int> availableIndexes = new List<int>();
+        for (int i = 0; i < enemySpawns.Count; i++)
+            availableIndexes.Add(i);
+
+        while (availableIndexes.Count > 0)
+        {
+            int randomIndex = Random.Range(0, availableIndexes.Count);
+            Transform point = enemySpawns[randomIndex].transform;
+
+            float distance = Vector3.Distance(player.transform.position, point.position);
+            if (distance > minimumSpawnDistance)
+                return point;
+
+            availableIndexes.RemoveAt(randomIndex);
+        }
+
+        return null;
+    }
+
+    private Vector3 GetNavMeshPosition(Vector3 position)
+    {
+        NavMeshHit hit;
+        if (NavMesh.SamplePosition(position, out hit, 2f, NavMesh.AllAreas))
+            return hit.position;
+
+        return position;
+    }
+    private void ApplyScaling(GameObject enemy, float waveStrength)
+    {
+        HealthComponent health = enemy.GetComponent<HealthComponent>();
+        if (health == null) return;
+
+        int extraHealth = Mathf.RoundToInt((health.MaxHealth * waveStrength) - health.MaxHealth);
+
+        health.ChangeMaxHealth(extraHealth);
+        health.ChangeHealth(extraHealth);
     }
 
     private List<GameObject> GenerateEnemies()
