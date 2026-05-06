@@ -3,6 +3,7 @@ using MoreMountains.Feedbacks;
 using Unity.Behavior;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Events;
 
 public class EnemyDeath : MonoBehaviour
 {
@@ -10,6 +11,8 @@ public class EnemyDeath : MonoBehaviour
     [SerializeField] MMF_Player deathFeedback;
     [SerializeField] bool canSpawnGlitch;
     [SerializeField] GameObject bloodExplosion;
+
+    public UnityEvent OnDeath;
 
     public void HandleDeath()
     {
@@ -32,7 +35,8 @@ public class EnemyDeath : MonoBehaviour
         if(gameObject.GetComponent<NavMeshAgent>() != null) gameObject.GetComponent<NavMeshAgent>().enabled = false;
 
         if(bloodExplosion != null) Instantiate(bloodExplosion, transform.position, Quaternion.identity);
+        OnDeath?.Invoke();
 
-        Destroy(gameObject,2f);
+        Destroy(gameObject,10f);
     }
 }

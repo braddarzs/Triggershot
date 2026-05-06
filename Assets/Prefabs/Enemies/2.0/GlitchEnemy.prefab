@@ -813,11 +813,11 @@ MonoBehaviour:
   AlwaysResetTargetValuesAfterShake: 0
   OnlyUseShakerValues: 0
   CooldownBetweenShakes: 0
-  Shaking: 0
+  Shaking: 1
   ForwardDirection: 1
   TimescaleMode: 0
   Mode: 0
-  TargetTransform: {fileID: 0}
+  TargetTransform: {fileID: 7458360182045372774}
   TargetRectTransform: {fileID: 0}
   ShakeSpeed: 20
   ShakeRange: 0.5
@@ -832,7 +832,7 @@ MonoBehaviour:
   AddDirectionalNoise: 1
   DirectionalNoiseStrengthMin: {x: 0.25, y: 0.25, z: 0.25}
   DirectionalNoiseStrengthMax: {x: 0.25, y: 0.25, z: 0.25}
-  RandomnessSeed: {x: 0, y: 0, z: 0}
+  RandomnessSeed: {x: 0.21481869, y: -0.59669316, z: -0.13494219}
   RandomizeSeedOnShake: 1
   UseAttenuation: 1
   AttenuationCurve:
@@ -994,14 +994,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4054018170864668341}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.70710576, y: -0, z: -0, w: 0.70710784}
+  m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 121.251, y: -2.771, z: 45.59268}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7458360182045372774}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
 --- !u!65 &2061530219706878031
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1217,7 +1217,7 @@ MonoBehaviour:
         ResetShakerValuesAfterShake: 1
         ResetTargetValuesAfterShake: 1
         ShakeSpeed: 30
-        ShakeRange: 0.05
+        ShakeRange: 0.025
         ShakeMainDirection: {x: 0, y: 1, z: 1}
         RandomizeDirection: 0
         ShakeAltDirection: {x: 0, y: 1, z: 0}

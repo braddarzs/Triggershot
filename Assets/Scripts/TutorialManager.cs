@@ -17,6 +17,8 @@ public class TutorialManager : MonoBehaviour
     public GameObject player;
     public GameObject weapon;
     public GameObject enemy;
+    public GameObject fireratePickup;
+    public GameObject healthPickup;
 
     [SerializeField] Transform abilitiesParent;
     [SerializeField] GadgetID gadgetID;
@@ -117,6 +119,18 @@ public class TutorialManager : MonoBehaviour
         Events.UpgradeEvents.TriggerUpgrade?.Invoke("Gadget");
         yield return new WaitForSeconds(2f);
 
+        Events.UIEvents.StartDialogue?.Invoke(tutorialDialogue.GetBrainDialogueByID("Pickup"));
+        yield return new WaitForSeconds(10f);
+        fireratePickup.SetActive(true);
+        healthPickup.SetActive(true);
+        yield return StartCoroutine(WaitForPickups());
+        yield return new WaitForSeconds(2f);
+
+        Events.UIEvents.StartDialogue?.Invoke(tutorialDialogue.GetBrainDialogueByID("Intel"));
+        yield return new WaitForSeconds(10f);
+        GetComponent<IntelUnlock>().UnlockIntel();
+        yield return new WaitForSeconds(2f);
+
         Events.UIEvents.StartDialogue?.Invoke(tutorialDialogue.GetBrainDialogueByID("End"));
 
         yield return new WaitForSeconds(8f);
@@ -150,6 +164,14 @@ public class TutorialManager : MonoBehaviour
                 hasUsedInput = true;
             }
 
+            yield return null;
+        }
+
+    }
+    private IEnumerator WaitForPickups()
+    {
+        while (healthPickup != null && fireratePickup != null)
+        {
             yield return null;
         }
 

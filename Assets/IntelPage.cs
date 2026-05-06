@@ -1,7 +1,9 @@
 using DG.Tweening;
 using MoreMountains.Feedbacks;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public class IntelPage : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
@@ -13,17 +15,31 @@ public class IntelPage : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
     Tween hoverTween;
     [SerializeField] MMF_Player hoverEnterFeedback;
     [SerializeField] GameObject intelObject;
+    private Image intelImage;
+    private Button intelButton;
 
+    [SerializeField] Sprite lockedSprite;
+    [SerializeField] Sprite unlockedSprite;
     [SerializeField] string intelId;
+
+    [SerializeField] GameObject unlockPanel;
+    [SerializeField] TMP_Text unlockText;
+    [SerializeField] string unlockDescription;
+
+    private bool unlocked = false;
 
     private void Awake()
     {
+        intelButton = intelObject.GetComponent<Button>();
+        intelImage = intelObject.GetComponent<Image>();
+        intelButton.enabled = false;
         defaultHoverScale = transform.localScale;
     }
 
     private void OnEnable()
     {
-        intelObject.SetActive(false);
+        unlocked = false;
+        intelImage.sprite = lockedSprite;
         CheckIntelUnlockedStatus();
     }
 
@@ -31,12 +47,19 @@ public class IntelPage : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
     {
         if(ES3.Load<bool>(intelId,false) == true)
         {
-            intelObject.SetActive(true);
+            unlocked = true;
+            intelButton.enabled = true;
+            intelImage.sprite = unlockedSprite;
         }
     }
 
     public void OnPointerEnter(PointerEventData eventData)
     {
+        if(!unlocked)
+        {
+            unlockPanel.SetActive(true);
+            unlockText.text = unlockDescription;
+        }
         hoverEnterFeedback.PlayFeedbacks();
         hoverTween?.Kill();
         hoverTween = transform.DOScale(defaultHoverScale * hoverScale, hoverDuration).SetEase(Ease.OutBack).SetUpdate(true);
@@ -44,6 +67,11 @@ public class IntelPage : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
 
     public void OnPointerExit(PointerEventData eventData)
     {
+        if (!unlocked)
+        {
+            unlockPanel.SetActive(false);
+            unlockText.text = "";
+        }
         hoverTween?.Kill();
         hoverTween = transform.DOScale(defaultHoverScale, hoverDuration).SetEase(Ease.OutQuad).SetUpdate(true);
     }
