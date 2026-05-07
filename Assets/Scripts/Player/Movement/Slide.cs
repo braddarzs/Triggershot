@@ -95,19 +95,29 @@ public class Slide : MonoBehaviour
 
     private void HandleSlideSteering()
     {
-        Vector3 horizontalVel = rb.linearVelocity;
+        Vector3 velocity = rb.linearVelocity;
+
+        Vector3 horizontalVel = velocity;
         horizontalVel.y = 0f;
+
         float speed = horizontalVel.magnitude;
 
         Vector3 targetDir = transform.forward;
-
         Vector3 currentDir = horizontalVel.normalized;
 
-        Vector3 newDir = Vector3.Lerp(currentDir, targetDir, playerStatsHandler.FinalSlideSteer * Time.deltaTime).normalized;
+        Vector3 newDir = Vector3.Lerp(
+            currentDir,
+            targetDir,
+            playerStatsHandler.FinalSlideSteer * Time.deltaTime
+        ).normalized;
 
         Vector3 newHorizontal = newDir * Mathf.Min(speed, slideMaxSpeed);
 
-        rb.linearVelocity = new Vector3(newHorizontal.x, 0f, newHorizontal.z);
+        rb.linearVelocity = new Vector3(
+            newHorizontal.x,
+            velocity.y,
+            newHorizontal.z
+        );
     }
 
     private IEnumerator StartSlide()

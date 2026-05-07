@@ -1,18 +1,10 @@
-using MoreMountains.Feedbacks;
-using MoreMountains.Tools;
-using System;
 using System.Collections.Generic;
-using System.Security.Cryptography;
 using TMPro;
-using Unity.VisualScripting;
-using UnityEditor;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class DisplaySettings : MonoBehaviour
 {
-
     [SerializeField] TMP_Dropdown resolutionDropdown;
     [SerializeField] TMP_Dropdown fpsDropdown;
     [SerializeField] Toggle fullscreenToggle;
@@ -25,36 +17,43 @@ public class DisplaySettings : MonoBehaviour
         resolutionDropdown.ClearOptions();
 
         List<string> options = new List<string>();
-        int currentResolutionIndex = 0;
+
+        int savedWidth = ES3.Load("ResolutionWidth", Screen.currentResolution.width);
+        int savedHeight = ES3.Load("ResolutionHeight", Screen.currentResolution.height);
+
+        int savedIndex = 0;
 
         for (int i = 0; i < resolutions.Length; i++)
         {
             string option = resolutions[i].width + " x " + resolutions[i].height;
             options.Add(option);
 
-            if (resolutions[i].width == Screen.currentResolution.width &&
-                resolutions[i].height == Screen.currentResolution.height)
+            if (resolutions[i].width == savedWidth &&
+                resolutions[i].height == savedHeight)
             {
-                currentResolutionIndex = i;
+                savedIndex = i;
             }
         }
 
         resolutionDropdown.AddOptions(options);
-
-        int savedIndex = ES3.Load("ResolutionIndex", currentResolutionIndex);
-
         resolutionDropdown.value = savedIndex;
         resolutionDropdown.RefreshShownValue();
 
-        int fps = ES3.Load("FramesPerSecond", 144);
-        fpsDropdown.value = fps;
+        int savedFPSIndex = ES3.Load("FPSIndex", 3);
+        fpsDropdown.value = savedFPSIndex;
+        fpsDropdown.RefreshShownValue();
+
+        SetFPS(savedFPSIndex);
     }
 
     public void SetResolution(int index)
     {
         Resolution res = resolutions[index];
-        Screen.SetResolution(res.width, res.height, Screen.fullScreen);
-        ES3.Save("ResolutionIndex", index);
+
+        Screen.SetResolution(res.width, res.height, Screen.fullScreenMode);
+
+        ES3.Save("ResolutionWidth", res.width);
+        ES3.Save("ResolutionHeight", res.height);
     }
 
     public void SetFullscreen(bool isFullscreen)
@@ -72,7 +71,7 @@ public class DisplaySettings : MonoBehaviour
             case 3: Application.targetFrameRate = 144; break;
             case 4: Application.targetFrameRate = -1; break;
         }
-        ES3.Save<int>("FramesPerSecond", Application.targetFrameRate);
-    }
 
+        ES3.Save("FPSIndex", index);
+    }
 }

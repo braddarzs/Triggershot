@@ -2,38 +2,59 @@ using UnityEngine;
 
 public class GameLoad : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    Resolution[] resolutions;
-
     private void Start()
     {
-        resolutions = Screen.resolutions;
-
-        int defaultIndex = resolutions.Length - 1;
-
-        int savedIndex = ES3.Load("ResolutionIndex", -1);
-
-        bool isInvalid =
-            savedIndex < 0 ||
-            savedIndex >= resolutions.Length ||
-            resolutions[savedIndex].width < 800;
-
-        if (isInvalid)
-        {
-            savedIndex = defaultIndex;
-            ES3.Save("ResolutionIndex", savedIndex);
-        }
-
-        Resolution res = resolutions[savedIndex];
-        Screen.SetResolution(res.width, res.height, FullScreenMode.FullScreenWindow);
-
-        int fps = ES3.Load("FramesPerSecond", 60);
-        Application.targetFrameRate = fps;
+        LoadResolution();
+        LoadFPS();
     }
 
-    // Update is called once per frame
-    void Update()
+    private void LoadResolution()
     {
-        
+        int width = ES3.Load("ResolutionWidth", Screen.currentResolution.width);
+        int height = ES3.Load("ResolutionHeight", Screen.currentResolution.height);
+
+        if (width < 800 || height < 600)
+        {
+            width = Screen.currentResolution.width;
+            height = Screen.currentResolution.height;
+
+            ES3.Save("ResolutionWidth", width);
+            ES3.Save("ResolutionHeight", height);
+        }
+
+        Screen.SetResolution(width, height, FullScreenMode.FullScreenWindow);
+    }
+
+    private void LoadFPS()
+    {
+        int savedFPSIndex = ES3.Load("FPSIndex", 4);
+
+        switch (savedFPSIndex)
+        {
+            case 0:
+                Application.targetFrameRate = 30;
+                break;
+
+            case 1:
+                Application.targetFrameRate = 60;
+                break;
+
+            case 2:
+                Application.targetFrameRate = 120;
+                break;
+
+            case 3:
+                Application.targetFrameRate = 144;
+                break;
+
+            case 4:
+                Application.targetFrameRate = -1;
+                break;
+
+            default:
+                Application.targetFrameRate = -1;
+                ES3.Save("FPSIndex", 4);
+                break;
+        }
     }
 }
