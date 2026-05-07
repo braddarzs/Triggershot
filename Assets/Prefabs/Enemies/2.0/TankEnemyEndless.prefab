@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 6769219539553622962}
   - component: {fileID: 547125486346778421}
   - component: {fileID: -2056661258725306901}
+  - component: {fileID: 1688103815805118676}
   m_Layer: 6
   m_Name: TankEnemyEndless
   m_TagString: Enemy
@@ -142,6 +143,9 @@ MonoBehaviour:
   deathFeedback: {fileID: 7551290166742631371}
   canSpawnGlitch: 1
   bloodExplosion: {fileID: 1539386918760708690, guid: 50ac0930188c9c0459c0bf88839dee8f, type: 3}
+  OnDeath:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!195 &8086297000252882739
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -337,6 +341,28 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   difficultyToSpawn: 0
+--- !u!95 &1688103815805118676
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 395215853402336877}
+  m_Enabled: 1
+  m_Avatar: {fileID: 9000000, guid: f56f0168c623ce14e8ea79d0beb7fd06, type: 3}
+  m_Controller: {fileID: 9100000, guid: 183226c3871ee57499be100b7547c8d5, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &2591236662036112138
 GameObject:
   m_ObjectHideFlags: 0
