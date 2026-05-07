@@ -65,7 +65,12 @@ public class UpgradeManager : MonoBehaviour
             upgradeScreen.rerollButton.SetActive(false);
             return;
         }
-        SO_UpgradeData[] upgrades = GenerateUpgrades();
+        SO_UpgradeData[] upgrades;
+        if (currentUpgradesData == currentGadgetUpgradesData || currentUpgradesData == currentNewGadgetData)
+        {
+            upgrades = GenerateGadgetUpgrades();
+        } else upgrades = GenerateUpgrades();
+
         upgradeScreen.Reroll(upgrades);
         currentRerolls--;
         if (currentRerolls <= 0)

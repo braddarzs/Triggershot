@@ -14,6 +14,7 @@ public class IntelPage : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
     Vector3 defaultHoverScale;
     Tween hoverTween;
     [SerializeField] MMF_Player hoverEnterFeedback;
+    [SerializeField] MMF_Player intelUnlockFadeFeedback;
     [SerializeField] GameObject intelObject;
     private Image intelImage;
     private Button intelButton;
@@ -58,6 +59,7 @@ public class IntelPage : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
         if(!unlocked)
         {
             unlockPanel.SetActive(true);
+            intelUnlockFadeFeedback.PlayFeedbacks();
             unlockText.text = unlockDescription;
         }
         hoverEnterFeedback.PlayFeedbacks();

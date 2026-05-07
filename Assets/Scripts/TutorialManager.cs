@@ -127,7 +127,7 @@ public class TutorialManager : MonoBehaviour
         yield return new WaitForSeconds(2f);
 
         Events.UIEvents.StartDialogue?.Invoke(tutorialDialogue.GetBrainDialogueByID("Intel"));
-        yield return new WaitForSeconds(10f);
+        yield return new WaitForSeconds(12f);
         GetComponent<IntelUnlock>().UnlockIntel();
         yield return new WaitForSeconds(2f);
 

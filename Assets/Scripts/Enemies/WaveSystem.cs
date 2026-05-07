@@ -107,7 +107,7 @@ public class WaveSystem : MonoBehaviour
             StartCoroutine(SpawnBossRoutine());
         }
 
-        if(Wave == 1)
+        if(Wave == 5)
         {
             GetComponent<IntelUnlock>().UnlockIntel();
         }

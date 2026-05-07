@@ -10,20 +10,21 @@ public class EndSafe : MonoBehaviour
     [SerializeField] MMF_Player safeFeedback;
     [SerializeField] Room room;
 
-    private void OnTriggerEnter(Collider other)
+    private void OnTriggerStay(Collider other)
     {
-        if(other.gameObject.CompareTag("Player"))
+        if (other.gameObject.CompareTag("Player"))
         {
-            if(canTrigger)
+            if (canTrigger)
             {
                 briefcase.SetActive(false);
                 safeFeedback.PlayFeedbacks();
                 canTrigger = false;
-                room.OpenDoors();
+                room.FinalRoom();
                 GetComponent<IntelUnlock>().UnlockIntel();
             }
         }
     }
+
 }
 
     

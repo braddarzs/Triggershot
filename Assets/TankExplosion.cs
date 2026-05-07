@@ -6,6 +6,7 @@ public class TankExplosion : MonoBehaviour
     [SerializeField] GameObject[] verticalExplosionParts;
     [SerializeField] GameObject[] leftHorizontalExplosionParts;
     [SerializeField] GameObject[] rightHorizontalExplosionParts;
+    [SerializeField] GameObject bloodExplosion;
 
     [Header("Explosion Settings")]
     [SerializeField] float mainForce = 8f;
@@ -22,7 +23,8 @@ public class TankExplosion : MonoBehaviour
 
     private IEnumerator ExplosionRoutine()
     {
-        yield return new WaitForSeconds(.5f);
+        yield return new WaitForSeconds(1.5f);
+        Instantiate(bloodExplosion, transform.position, Quaternion.identity);
         ExplodeArray(verticalExplosionParts, Vector3.up);
         ExplodeArray(leftHorizontalExplosionParts, Vector3.left);
         ExplodeArray(rightHorizontalExplosionParts, Vector3.right);
@@ -34,7 +36,7 @@ public class TankExplosion : MonoBehaviour
         foreach (GameObject part in parts)
         {
             if (part == null) continue;
-
+            part.transform.parent = null;
             part.SetActive(true);
 
             Rigidbody rb = part.GetComponent<Rigidbody>();

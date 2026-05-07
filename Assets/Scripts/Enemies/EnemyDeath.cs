@@ -11,7 +11,7 @@ public class EnemyDeath : MonoBehaviour
     [SerializeField] MMF_Player deathFeedback;
     [SerializeField] bool canSpawnGlitch;
     [SerializeField] GameObject bloodExplosion;
-
+    [SerializeField] float deathTimer;
     public UnityEvent OnDeath;
 
     public void HandleDeath()
@@ -37,6 +37,6 @@ public class EnemyDeath : MonoBehaviour
         if(bloodExplosion != null) Instantiate(bloodExplosion, transform.position, Quaternion.identity);
         OnDeath?.Invoke();
 
-        Destroy(gameObject,10f);
+        Destroy(gameObject, 2f);
     }
 }

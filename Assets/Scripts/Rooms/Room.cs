@@ -119,11 +119,6 @@ public class Room : MonoBehaviour
         if (roomComplete) return;
         roomComplete = true;
 
-        foreach (GameObject door in doors)
-        {
-            door.GetComponent<DoorHandler>().OpenDoor();
-        }
-
         foreach (Transform go in onRoomCompleteParent)
         {
             go.gameObject.SetActive(true);
@@ -131,8 +126,13 @@ public class Room : MonoBehaviour
 
         if (finalRoom)
         {
-            StartCoroutine(FinalRoomSequence());
+            safe.GetComponent<EndSafe>().canTrigger = true;
             return;
+        }
+
+        foreach (GameObject door in doors)
+        {
+            door.GetComponent<DoorHandler>().OpenDoor();
         }
 
         if (triggerReward)
@@ -143,24 +143,24 @@ public class Room : MonoBehaviour
         
     }
 
+    public void FinalRoom()
+    {
+        StartCoroutine(FinalRoomSequence());
+    }
+
     private IEnumerator FinalRoomSequence()
     {
         MMSoundManager.Instance.MuteMusic();
-        foreach (GameObject door in doors)
-        {
-            door.GetComponent<DoorHandler>().CloseDoor();
-        }
-
+        
         Events.UIEvents.StartDialogue?.Invoke(finalRoomDialogue);
 
-        yield return new WaitForSeconds(11f);
+        yield return new WaitForSeconds(7f);
 
         Events.GameEvents.AddVolume?.Invoke(visualEffect, visualEffectPriority);
 
-        safe.GetComponent<EndSafe>().canTrigger = true;
-
         yield return new WaitForSeconds(3f);
 
+        OpenDoors();
         StartEscape();
 
         GameObject.FindGameObjectWithTag("MusicManager").GetComponent<AudioSource>().pitch = 1.1f;

@@ -37,15 +37,17 @@ public class WeaponSelect : MonoBehaviour
     {
         bg.SetActive(true);
         main.SetActive(true);
-
-        if(selectScreenSO.bestWaveId != null)
+        print(selectScreenSO);
+        if(selectScreenSO.bestWaveId != "")
         {
+            print("here");
             bestTimeCount.gameObject.SetActive(false);
             bestTimeTitle.gameObject.SetActive(false);
             bestWaveCount.text = ES3.Load(selectScreenSO.bestWaveId, 0).ToString();
         }
         else
         {
+            print("here2");
             bestWaveCount.gameObject.SetActive(false);
             bestWaveTitle.gameObject.SetActive(false);
             bestTimeCount.text = CalculateTime(ES3.Load(selectScreenSO.bestTimeId, 0f));
