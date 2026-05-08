@@ -1,11 +1,30 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class GameLoad : MonoBehaviour
 {
+    [SerializeField] Material accessibilityMaterial;
     private void Start()
     {
+        LoadAccessibility();
         LoadResolution();
         LoadFPS();
+    }
+
+    private void LoadAccessibility()
+    {
+        if (accessibilityMaterial == null) return;
+
+        float gamma = ES3.Load<float>("Gamma", 1f);
+        gamma = Mathf.Clamp(gamma, 0.5f, 2.5f);
+
+        accessibilityMaterial.SetFloat("_Gamma", gamma);
+
+        int colourblindMode = ES3.Load<int>("ColourblindMode", 0);
+        colourblindMode = Mathf.Clamp(colourblindMode, 0, 3);
+
+        accessibilityMaterial.SetFloat("_Mode", colourblindMode);
+        accessibilityMaterial.SetFloat("_Intensity", colourblindMode == 0 ? 0f : 1f);
     }
 
     private void LoadResolution()

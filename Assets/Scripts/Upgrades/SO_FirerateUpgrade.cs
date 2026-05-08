@@ -15,20 +15,5 @@ public class SO_FirerateUpgrade : SO_UpgradeData
         weaponHandler.statsHandler.ApplyBuff(weaponHandler.activeBuffs, firerateBuff);
 
 
-        GameObject globalVolume = GameObject.FindGameObjectWithTag("GlobalVolume");
-
-        if (globalVolume.TryGetComponent<Volume>(out Volume volume))
-        {
-            VolumeProfile profile = volume.profile;
-
-            if (profile.TryGet<DepthOfField>(out DepthOfField depthOfField))
-            {
-                depthOfField.active = true;
-
-                depthOfField.focusDistance.value = 11.43f;
-
-                depthOfField.aperture.value = 5.6f;
-            }
-        }
     }
 }

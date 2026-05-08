@@ -120,7 +120,7 @@ public class TutorialManager : MonoBehaviour
         yield return new WaitForSeconds(2f);
 
         Events.UIEvents.StartDialogue?.Invoke(tutorialDialogue.GetBrainDialogueByID("Pickup"));
-        yield return new WaitForSeconds(10f);
+        yield return new WaitForSeconds(13f);
         fireratePickup.SetActive(true);
         healthPickup.SetActive(true);
         yield return StartCoroutine(WaitForPickups());

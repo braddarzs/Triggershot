@@ -6,7 +6,9 @@ using UnityEngine.UI;
 public class PostProcessingManager : MonoBehaviour
 {
     [SerializeField] GameObject volumePrefab;
+    public List<Volume> volumes = new List<Volume>();
 
+    private const string EffectsKey = "EffectsEnabled";
     private void OnEnable()
     {
         Events.GameEvents.AddVolume += AddVolume;
@@ -20,18 +22,14 @@ public class PostProcessingManager : MonoBehaviour
 
     private void AddVolume(VolumeProfile volumeProfile,int priority)
     {
-        List<Volume> volumes = new List<Volume>();
-
         GameObject volumeObject = Instantiate(volumePrefab);
-        volumeObject.GetComponent<Volume>().profile = volumeProfile;
-        volumeObject.GetComponent<Volume>().priority = priority;
+        Volume volume = volumeObject.GetComponent<Volume>();
+        volume.profile = volumeProfile;
+        volume.priority = priority;
         volumeObject.transform.parent = transform;
         volumeObject.transform.position = new Vector3(0, 0, 0);
 
-        foreach (Transform child in transform)
-        {
-            volumes.Add(child.gameObject.GetComponent<Volume>());
-        }
-
+        volumes.Add(volume);
+        volume.enabled = ES3.Load<bool>(EffectsKey, true);
     }
 }
