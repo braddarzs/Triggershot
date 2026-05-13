@@ -102,12 +102,12 @@ public class WaveSystem : MonoBehaviour
 
     private void HandleWaveEvents()
     {
-        if (Wave % 1 == 0)
+        if (Wave % 3 == 0)
         {
             Events.UpgradeEvents.SpawnGadget?.Invoke();
         }
 
-        if (Wave % 1 == 0)
+        if (Wave % 5 == 0)
         {
             StartCoroutine(SpawnBossRoutine());
         }
@@ -121,7 +121,7 @@ public class WaveSystem : MonoBehaviour
     private IEnumerator SpawnBossRoutine()
     {
         float waveStrength = Mathf.Pow(wavesData.waveStrengthScaling, Wave);
-        int amountToSpawn = Wave / 1;
+        int amountToSpawn = Wave / 5;
         for(int i= 0; i < amountToSpawn; i++)
         {
             GameObject boss = SpawnEnemy(wavesData.bossPrefab, waveStrength,bossSpawns);
