@@ -24,7 +24,7 @@ public partial class GunAttackAction : Action
         EnemyGun enemyGun = GameObject.GetComponent<EnemyGun>();
         enemyGun.Shoot(playerTransform);
         attackFeedback.Value.PlayFeedbacks();
-        animator.Value.SetTrigger("Shoot");
+        if(animator != null) animator.Value.SetTrigger("Shoot");
         return Status.Success;
     }
 
