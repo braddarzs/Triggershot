@@ -14,24 +14,7 @@ public class UpgradeBackgroundIcon : MonoBehaviour
 
     private void GetRarityAnimation(SO_UpgradeData upgradeData)
     {
-        switch (upgradeData.upgradeRarity)
-        {
-            case Rarity.Common:
-                CommonAnimation();
-                break;
-
-            case Rarity.Rare:
-                RareAnimation();
-                break;
-
-            case Rarity.Legendary:
-                LegendaryAnimation();
-                break;
-
-            default:
-                CommonAnimation();
-                break;
-        }
+        LegendaryAnimation();
     }
 
     private void CommonAnimation()

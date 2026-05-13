@@ -60,10 +60,9 @@ public class UpgradePanel : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
         upgradeChosen = false;
         upgradeDescription.text = upgradeData.upgradeDescription;
         upgradeImage.sprite = upgradeData.upgradeImage;
-        upgradeBackgroundIcon.Init(upgradeData);
         MMF_Player rarityFeedback = GetRarityAnimation(upgradeData);
         rarityFeedback.PlayFeedbacks();
-
+        upgradeBackgroundIcon.Init(upgradeData);
         upgrade = upgradeData;
     }
 
