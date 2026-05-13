@@ -16,14 +16,19 @@ public class TankExplosion : MonoBehaviour
 
     [SerializeField] GameObject mainBody;
 
+    [SerializeField] float chanceToExplode;
+    [SerializeField] float timeBeforeExplode;
     public void ExplodeParts()
     {
-        StartCoroutine(ExplosionRoutine());
+        if(Random.value <= chanceToExplode)
+        {
+            StartCoroutine(ExplosionRoutine());
+        }
     }
 
     private IEnumerator ExplosionRoutine()
     {
-        yield return new WaitForSeconds(1.5f);
+        yield return new WaitForSeconds(timeBeforeExplode);
         Instantiate(bloodExplosion, transform.position, Quaternion.identity);
         ExplodeArray(verticalExplosionParts, Vector3.up);
         ExplodeArray(leftHorizontalExplosionParts, Vector3.left);
