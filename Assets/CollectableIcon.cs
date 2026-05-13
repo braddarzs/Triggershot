@@ -13,10 +13,22 @@ public class CollectableIcon : MonoBehaviour
     private Image image;
 
 
+    private void Awake()
+    {
+        image = GetComponent<Image>();
+    }
+
+    private void OnDisable()
+    {
+        Color imageColour = image.color;
+        imageColour.a = 0;
+        image.color = imageColour;
+        print(imageColour);
+    }
+
     public void CollectableReveal(string collectableId)
     {
 
-        image = GetComponent<Image>();
         string saveKey = $"{collectableId}{collectableNumber}";
         print(saveKey);
         if (ES3.Load<bool>(saveKey, false))

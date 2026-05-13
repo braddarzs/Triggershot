@@ -2,6 +2,7 @@ using MoreMountains.Feedbacks;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Playables;
+using UnityEngine.SceneManagement;
 using UnityEngine.Video;
 
 public class LevelSelect : MonoBehaviour
@@ -23,6 +24,11 @@ public class LevelSelect : MonoBehaviour
     [SerializeField] MMF_Player fadeInFeedback;
     [SerializeField] MMF_Player fadeOutFeedback;
 
+    private void OnDisable()
+    {
+        StopAllCoroutines();
+    }
+
     private void Start()
     {
         introVideo.PlayVideo();
@@ -31,11 +37,17 @@ public class LevelSelect : MonoBehaviour
 
     }
 
+    public void CloseLevelSelect()
+    {
+        StopAllCoroutines();
+        fadeImageObject.SetActive(false);
+        SceneManager.LoadScene("Menu");
+    }
+
     public void LevelSelected(string level, MMF_Player casePlayer, MMF_Player weaponSelectFeedback, SelectScreenSO selectScreenSO)
     {
         casePlayer.PlayFeedbacks();
         StartCoroutine(WeaponSelectAnimation(level,casePlayer, weaponSelectFeedback,selectScreenSO));
-
     }
 
     private IEnumerator WeaponSelectAnimation(string level, MMF_Player casePlayer, MMF_Player weaponSelectFeedback, SelectScreenSO selectScreenSO)
@@ -52,7 +64,6 @@ public class LevelSelect : MonoBehaviour
         yield return StartCoroutine(fadeOutFeedback.PlayFeedbacksCoroutine(transform.position, 1f, false));
         fadeImageObject.SetActive(false);
 
-        gameObject.SetActive(false);
     }
 
     

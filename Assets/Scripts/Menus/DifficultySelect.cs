@@ -1,6 +1,7 @@
 using MoreMountains.Feedbacks;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.Playables;
 using UnityEngine.SceneManagement;
 using UnityEngine.Video;
@@ -14,6 +15,7 @@ public class DifficultySelect : MonoBehaviour
     [Header("To Initialize")]
     [SerializeField] MenuTitle menuTitle;
     [SerializeField] GameObject main;
+    [SerializeField] WeaponSelect weaponSelect;
 
 
     [Header("Feedbacks")]
@@ -21,10 +23,39 @@ public class DifficultySelect : MonoBehaviour
     [SerializeField] MMF_Player fadeOutFeedback;
 
     private string levelToLoad;
+    public InputActionReference EscapeAction;
 
-    public void Init(string level)
+    public SelectScreenSO selectScreenData;
+    private bool canEscape = false;
+
+    private void OnEnable()
     {
+        EscapeAction.action.performed += CloseDifficultySelect;
+    }
+    private void OnDisable()
+    {
+        EscapeAction.action.performed -= CloseDifficultySelect;
+    }
+
+    public void CloseDifficultySelect(InputAction.CallbackContext ctx)
+    {
+        if (!main.activeSelf || !canEscape) return;
+        main.SetActive(false);
+        canEscape = false;
+        weaponSelect.Init(levelToLoad, selectScreenData);
+        
+    }
+    private IEnumerator EscapeTimer()
+    {
+        yield return new WaitForSeconds(2f);
+        canEscape = true;
+    }
+
+    public void Init(string level,SelectScreenSO selectScreenSO)
+    {
+        StartCoroutine(EscapeTimer());
         levelToLoad = level;
+        selectScreenData = selectScreenSO;
         main.SetActive(true);
         menuTitle.Init();
     }

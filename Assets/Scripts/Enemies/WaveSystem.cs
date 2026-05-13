@@ -21,6 +21,8 @@ public class WaveSystem : MonoBehaviour
     [SerializeField] List<Transform> enemySpawns;
     [SerializeField] List<Transform> bossSpawns;
 
+    private bool briefcaseSpawned = false;
+
     private void OnEnable()
     {
         Events.EnemyEvents.EnemyDeath += CheckForEnemies;
@@ -49,6 +51,8 @@ public class WaveSystem : MonoBehaviour
 
     private void StartNextWave(SO_UpgradeData upgradeData)
     {
+        if (!briefcaseSpawned) return;
+        briefcaseSpawned = false;
         List<GameObject> enemiesToSpawn = GenerateEnemies();
         currentWaveRoutine = StartCoroutine(WaveHandler(enemiesToSpawn));
     }
@@ -69,6 +73,7 @@ public class WaveSystem : MonoBehaviour
         enemiesAlive = true;
         Wave++;
         UpdateHighestWave();
+        briefcaseSpawned = true;
         Events.WaveEvents.WaveEnded?.Invoke(Wave);
     }
 
@@ -97,12 +102,12 @@ public class WaveSystem : MonoBehaviour
 
     private void HandleWaveEvents()
     {
-        if (Wave % 3 == 0)
+        if (Wave % 1 == 0)
         {
             Events.UpgradeEvents.SpawnGadget?.Invoke();
         }
 
-        if (Wave % 5 == 0)
+        if (Wave % 1 == 0)
         {
             StartCoroutine(SpawnBossRoutine());
         }
@@ -116,7 +121,7 @@ public class WaveSystem : MonoBehaviour
     private IEnumerator SpawnBossRoutine()
     {
         float waveStrength = Mathf.Pow(wavesData.waveStrengthScaling, Wave);
-        int amountToSpawn = Wave / 5;
+        int amountToSpawn = Wave / 1;
         for(int i= 0; i < amountToSpawn; i++)
         {
             GameObject boss = SpawnEnemy(wavesData.bossPrefab, waveStrength,bossSpawns);

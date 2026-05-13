@@ -34,6 +34,11 @@ public class EquipmentChoice : MonoBehaviour, IPointerEnterHandler, IPointerExit
         defaultHoverScale = transform.localScale;
     }
 
+    private void OnDisable()
+    {
+        EquipmentUnselected();
+    }
+
     public void OnPointerEnter(PointerEventData eventData)
     {
         if (selected) return;

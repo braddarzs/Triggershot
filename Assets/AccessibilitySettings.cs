@@ -62,9 +62,9 @@ public class AccessibilitySettings : MonoBehaviour
 
     private void LoadSettings()
     {
-        int savedColourblindMode = ES3.Load<int>(ColourblindModeKey);
-        float savedGamma = ES3.Load<float>(GammaKey);
-        bool savedEffects = ES3.Load<bool>(EffectsKey);
+        int savedColourblindMode = ES3.Load<int>(ColourblindModeKey,0);
+        float savedGamma = ES3.Load<float>(GammaKey,1f);
+        bool savedEffects = ES3.Load<bool>(EffectsKey,true);
 
         if (colourblindDropdown != null)
         {
@@ -97,7 +97,7 @@ public class AccessibilitySettings : MonoBehaviour
 
         accessibilityMaterial.SetFloat("_Intensity", mode == 0 ? 0f : 1f);
 
-        ES3.Save<float>(ColourblindModeKey, mode);
+        ES3.Save<int>(ColourblindModeKey, mode);
     }
 
     public void ApplyGamma(float gamma)

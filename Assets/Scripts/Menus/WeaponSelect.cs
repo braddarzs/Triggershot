@@ -4,16 +4,18 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 public class WeaponSelect : MonoBehaviour
 {
     private string levelToLoad = string.Empty;
-
+    private SelectScreenSO selectScreenData;
     [Header("References")]
 
     [SerializeField] GameObject bg;
     [SerializeField] GameObject main;
+    [SerializeField] GameObject levelSelectMain;
     [SerializeField] TMP_Text bestTimeCount;
     [SerializeField] TMP_Text bestTimeTitle;
     [SerializeField] TMP_Text bestWaveCount;
@@ -33,19 +35,62 @@ public class WeaponSelect : MonoBehaviour
     private bool weaponSelected = false;
     private bool gadgetSelected = false;
 
+    public InputActionReference EscapeAction;
+
+    private bool canEscape = false;
+
+    private void OnEnable()
+    {
+        EscapeAction.action.performed += CloseWeaponSelectCtx;
+    }
+    private void OnDisable()
+    {
+        EscapeAction.action.performed -= CloseWeaponSelectCtx;
+    }
+
+    private void CloseWeaponSelectCtx(InputAction.CallbackContext ctx)
+    {
+        if (!main.activeSelf || !canEscape) return;
+        CloseWeaponSelect();
+    }
+
+    public void CloseWeaponSelect()
+    {
+        canEscape = false;
+        StopAllCoroutines();
+        main.SetActive(false);
+        bg.SetActive(false);
+
+        levelSelectMain.SetActive(true);
+
+        bestTimeCount.gameObject.SetActive(true);
+        bestTimeTitle.gameObject.SetActive(true);
+        bestWaveCount.gameObject.SetActive(true);
+        bestWaveTitle.gameObject.SetActive(true);
+
+
+    }
+
+    private IEnumerator EscapeTimer()
+    {
+        yield return new WaitForSeconds(2f);
+        canEscape = true;
+    }
+
     public void Init(string level,SelectScreenSO selectScreenSO)
     {
         bg.SetActive(true);
         main.SetActive(true);
+        StartCoroutine(EscapeTimer());
         print(selectScreenSO);
-        if(selectScreenSO.bestWaveId != "")
+        if (!string.IsNullOrEmpty(selectScreenSO.bestWaveId))
         {
             print("here");
             bestTimeCount.gameObject.SetActive(false);
             bestTimeTitle.gameObject.SetActive(false);
             bestWaveCount.text = ES3.Load(selectScreenSO.bestWaveId, 0).ToString();
         }
-        else
+        else if (!string.IsNullOrEmpty(selectScreenSO.bestTimeId))
         {
             print("here2");
             bestWaveCount.gameObject.SetActive(false);
@@ -56,6 +101,7 @@ public class WeaponSelect : MonoBehaviour
         descriptionText.text = selectScreenSO.stageDescription;
 
         levelToLoad = level;
+        selectScreenData = selectScreenSO;
 
         collectablesHandler.Init(selectScreenSO);
         foreach (MMF_Player feedbacks in onStartFeedback)
@@ -107,9 +153,10 @@ public class WeaponSelect : MonoBehaviour
 
         //weaponSelectFeedback.PlayFeedbacks();
         //yield return StartCoroutine(fadeOutFeedback.PlayFeedbacksCoroutine(transform.position, 1f, false));
-        difficultySelect.Init(level);
+        difficultySelect.Init(level,selectScreenData);
         fadeImageObject.SetActive(false);
 
+        CloseWeaponSelect();
         main.SetActive(false);
     }
 
