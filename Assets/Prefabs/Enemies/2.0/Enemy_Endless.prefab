@@ -38,10 +38,10 @@ Transform:
   m_LocalScale: {x: 0.99436975, y: 0.99436975, z: 0.99436975}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 3657563859385500273}
   - {fileID: 6221338713380739738}
   - {fileID: 5034837422607744931}
   - {fileID: 4885727750926450075}
+  - {fileID: 1656948515283760295}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -180, z: 0}
 --- !u!136 &3792561540187120791
@@ -64,9 +64,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.5
-  m_Height: 2
+  m_Height: 2.535451
   m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Center: {x: -0, y: 0.26773596, z: -0}
 --- !u!114 &6550113580402861967
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -299,7 +299,7 @@ MonoBehaviour:
           m_Value0: 14264051511745182213
           m_Value1: 3027519607917770958
         Name: Animator
-        m_Value: {fileID: 7215446269014513675}
+        m_Value: {fileID: 4620276716817133277}
     - rid: 6688639780486119689
       type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -375,10 +375,10 @@ MonoBehaviour:
   randomForce: 4
   upwardForce: 6
   torqueForce: 10
-  mainBody: {fileID: 4146010266993858763}
-  chanceToExplode: 1
-  timeBeforeExplode: 1
-  keepRigAnimation: {fileID: 3517245886054362136}
+  mainBody: {fileID: 2140750555715808797}
+  chanceToExplode: 0.35
+  timeBeforeExplode: 1.5
+  keepRigAnimation: {fileID: 4996711323490356730}
 --- !u!1 &2591236662036112138
 GameObject:
   m_ObjectHideFlags: 0
@@ -747,7 +747,7 @@ MonoBehaviour:
           ButtonText: 
         Owner: {fileID: 7551290166742631371}
         DebugActive: 0
-        BoundAnimator: {fileID: 7215446269014513675}
+        BoundAnimator: {fileID: 4620276716817133277}
         ExtraBoundAnimators: []
         DeclaredDuration: 0
         UpdateTrigger: 1
@@ -1615,7 +1615,7 @@ MonoBehaviour:
           ButtonText: 
         Owner: {fileID: 8042678850046088376}
         DebugActive: 0
-        TargetShaker: {fileID: 2758948545285940684}
+        TargetShaker: {fileID: 0}
         Duration: 0.2
         ResetShakerValuesAfterShake: 1
         ResetTargetValuesAfterShake: 1
@@ -1699,7 +1699,7 @@ Transform:
   - {fileID: 59467268318993050}
   m_Father: {fileID: 6244597777927723785}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &3839599671631127962
+--- !u!1001 &1257648441738400588
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -1707,187 +1707,91 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6244597777927723785}
     m_Modifications:
-    - target: {fileID: -728448601882623632, guid: 8979b7b47eb0b3b419917787b1fd67ea, type: 3}
-      propertyPath: m_Materials.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: -728448601882623632, guid: 8979b7b47eb0b3b419917787b1fd67ea, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 5a74d3f9ef1eea04bad414941a1599ac, type: 2}
-    - target: {fileID: -728448601882623632, guid: 8979b7b47eb0b3b419917787b1fd67ea, type: 3}
-      propertyPath: 'm_Materials.Array.data[1]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 8a1d8bda2e68a4d428cb3553634f6477, type: 2}
-    - target: {fileID: -8679921383154817045, guid: 7acf471ad53f2d84c92b82a5ae981bf0, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 100a85243788fd545980ab87c742875b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 7acf471ad53f2d84c92b82a5ae981bf0, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 100a85243788fd545980ab87c742875b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -1.027
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 7acf471ad53f2d84c92b82a5ae981bf0, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 100a85243788fd545980ab87c742875b, type: 3}
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 7acf471ad53f2d84c92b82a5ae981bf0, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 100a85243788fd545980ab87c742875b, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 7acf471ad53f2d84c92b82a5ae981bf0, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 100a85243788fd545980ab87c742875b, type: 3}
       propertyPath: m_LocalRotation.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 7acf471ad53f2d84c92b82a5ae981bf0, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 100a85243788fd545980ab87c742875b, type: 3}
       propertyPath: m_LocalRotation.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 7acf471ad53f2d84c92b82a5ae981bf0, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 100a85243788fd545980ab87c742875b, type: 3}
       propertyPath: m_LocalRotation.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 7acf471ad53f2d84c92b82a5ae981bf0, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 100a85243788fd545980ab87c742875b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 7acf471ad53f2d84c92b82a5ae981bf0, type: 3}
-      propertyPath: m_Name
-      value: Melee_Nemesis_GameReady 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5866666021909216657, guid: 7acf471ad53f2d84c92b82a5ae981bf0, type: 3}
-      propertyPath: m_Controller
-      value: 
-      objectReference: {fileID: 9100000, guid: 9fe3211da3132fe4aa2835b278a712d2, type: 2}
-    - target: {fileID: 5866666021909216657, guid: 7acf471ad53f2d84c92b82a5ae981bf0, type: 3}
-      propertyPath: m_WarningMessage
-      value: "\nBinding warning: Some generic clip(s) animate transforms that are
-        already bound by a Humanoid avatar. These transforms can only be changed
-        by Humanoid clips.\n\tTransform 'root'\n\tTransform 'root'\n\tTransform 'root'\n\tFrom
-        animation clip 'mixamo.com'"
-      objectReference: {fileID: 0}
-    - target: {fileID: 5866666021909216657, guid: 7acf471ad53f2d84c92b82a5ae981bf0, type: 3}
-      propertyPath: m_ApplyRootMotion
+    - target: {fileID: -8679921383154817045, guid: 100a85243788fd545980ab87c742875b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6903524744953811694, guid: 7acf471ad53f2d84c92b82a5ae981bf0, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 100a85243788fd545980ab87c742875b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 100a85243788fd545980ab87c742875b, type: 3}
+      propertyPath: m_Name
+      value: Enemy_004_Melee_Nemesis
+      objectReference: {fileID: 0}
+    - target: {fileID: 3306213551480585510, guid: 100a85243788fd545980ab87c742875b, type: 3}
       propertyPath: m_Materials.Array.size
       value: 2
       objectReference: {fileID: 0}
-    - target: {fileID: 6903524744953811694, guid: 7acf471ad53f2d84c92b82a5ae981bf0, type: 3}
+    - target: {fileID: 3306213551480585510, guid: 100a85243788fd545980ab87c742875b, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 328f32ec8db499046b08d9c78bafac3f, type: 2}
-    - target: {fileID: 6903524744953811694, guid: 7acf471ad53f2d84c92b82a5ae981bf0, type: 3}
+      objectReference: {fileID: 2100000, guid: 702fb59ded5b7c643b2161cf79a37781, type: 2}
+    - target: {fileID: 3306213551480585510, guid: 100a85243788fd545980ab87c742875b, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 8a1d8bda2e68a4d428cb3553634f6477, type: 2}
-    - target: {fileID: 6903524744953811694, guid: 7acf471ad53f2d84c92b82a5ae981bf0, type: 3}
-      propertyPath: 'm_Materials.Array.data[2]'
+    - target: {fileID: 5866666021909216657, guid: 100a85243788fd545980ab87c742875b, type: 3}
+      propertyPath: m_Controller
       value: 
-      objectReference: {fileID: 4767323996276814079, guid: 7acf471ad53f2d84c92b82a5ae981bf0, type: 3}
+      objectReference: {fileID: 9100000, guid: 9fe3211da3132fe4aa2835b278a712d2, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7acf471ad53f2d84c92b82a5ae981bf0, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 100a85243788fd545980ab87c742875b, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2758948545285940684}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7acf471ad53f2d84c92b82a5ae981bf0, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 3517245886054362136}
-  m_SourcePrefab: {fileID: 100100000, guid: 7acf471ad53f2d84c92b82a5ae981bf0, type: 3}
---- !u!4 &3657563859385500273 stripped
+      addedObject: {fileID: 4996711323490356730}
+  m_SourcePrefab: {fileID: 100100000, guid: 100a85243788fd545980ab87c742875b, type: 3}
+--- !u!4 &1656948515283760295 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7acf471ad53f2d84c92b82a5ae981bf0, type: 3}
-  m_PrefabInstance: {fileID: 3839599671631127962}
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 100a85243788fd545980ab87c742875b, type: 3}
+  m_PrefabInstance: {fileID: 1257648441738400588}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &4146010266993858763 stripped
+--- !u!1 &2140750555715808797 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 7acf471ad53f2d84c92b82a5ae981bf0, type: 3}
-  m_PrefabInstance: {fileID: 3839599671631127962}
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 100a85243788fd545980ab87c742875b, type: 3}
+  m_PrefabInstance: {fileID: 1257648441738400588}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2758948545285940684
+--- !u!114 &4996711323490356730
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4146010266993858763}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9b821aa41cbf734458af19d8c6507e92, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ChannelMode: 0
-  Channel: 0
-  MMChannelDefinition: {fileID: 0}
-  ShakeDuration: 0.2
-  PlayOnAwake: 0
-  PermanentShake: 0
-  Interruptible: 1
-  AlwaysResetTargetValuesAfterShake: 0
-  OnlyUseShakerValues: 0
-  CooldownBetweenShakes: 0
-  Shaking: 0
-  ForwardDirection: 1
-  TimescaleMode: 0
-  Mode: 0
-  TargetTransform: {fileID: 3657563859385500273}
-  TargetRectTransform: {fileID: 0}
-  ShakeSpeed: 20
-  ShakeRange: 10
-  ShakeMainDirection: {x: 0, y: 1, z: 0}
-  RandomizeDirection: 0
-  ShakeAltDirection: {x: 0, y: 1, z: 0}
-  RandomizeDirectionOnPlay: 0
-  AddDirectionalNoise: 1
-  DirectionalNoiseStrengthMin: {x: 0.25, y: 0.25, z: 0.25}
-  DirectionalNoiseStrengthMax: {x: 0.25, y: 0.25, z: 0.25}
-  RandomnessSeed: {x: 0.72825545, y: -0.63406956, z: -0.026846198}
-  RandomizeSeedOnShake: 1
-  UseAttenuation: 1
-  AttenuationCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 0.5
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  StartShakingButton: 0
---- !u!114 &3517245886054362136
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4146010266993858763}
+  m_GameObject: {fileID: 2140750555715808797}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4ebf058c56a8cde4784aafde05737ae8, type: 3}
@@ -1895,10 +1799,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   destructionTime: 15
   yTransform: 0
---- !u!95 &7215446269014513675 stripped
+--- !u!95 &4620276716817133277 stripped
 Animator:
-  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 7acf471ad53f2d84c92b82a5ae981bf0, type: 3}
-  m_PrefabInstance: {fileID: 3839599671631127962}
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 100a85243788fd545980ab87c742875b, type: 3}
+  m_PrefabInstance: {fileID: 1257648441738400588}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &4919952784394050160
 PrefabInstance:
@@ -1914,7 +1818,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 65caa60d6ec621d4c8a6c7c5b7d9117f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -0.988
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 65caa60d6ec621d4c8a6c7c5b7d9117f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1948,6 +1852,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 65caa60d6ec621d4c8a6c7c5b7d9117f, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 65caa60d6ec621d4c8a6c7c5b7d9117f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 702fb59ded5b7c643b2161cf79a37781, type: 2}
+    - target: {fileID: -7511558181221131132, guid: 65caa60d6ec621d4c8a6c7c5b7d9117f, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 50a5c2c573c7970458301ad76d2e023d, type: 2}
+    - target: {fileID: -7511558181221131132, guid: 65caa60d6ec621d4c8a6c7c5b7d9117f, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 1997341550405891645, guid: 65caa60d6ec621d4c8a6c7c5b7d9117f, type: 3}
     - target: {fileID: 919132149155446097, guid: 65caa60d6ec621d4c8a6c7c5b7d9117f, type: 3}
       propertyPath: m_Name
       value: GIBBED_Melee_Nemesis
