@@ -189,6 +189,7 @@ MonoBehaviour:
   mainBody: {fileID: 4146010266993858763}
   chanceToExplode: 0.35
   timeBeforeExplode: 0.3
+  keepRigAnimation: {fileID: 252168804899254213}
 --- !u!195 &8086297000252882739
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -1748,7 +1749,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8979b7b47eb0b3b419917787b1fd67ea, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 252168804899254213}
   m_SourcePrefab: {fileID: 100100000, guid: 8979b7b47eb0b3b419917787b1fd67ea, type: 3}
 --- !u!4 &3657563859385500273 stripped
 Transform:
@@ -1760,6 +1764,20 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 8979b7b47eb0b3b419917787b1fd67ea, type: 3}
   m_PrefabInstance: {fileID: 3839599671631127962}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &252168804899254213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4146010266993858763}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ebf058c56a8cde4784aafde05737ae8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  destructionTime: 15
+  yTransform: 0
 --- !u!95 &7215446269014513675 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 8979b7b47eb0b3b419917787b1fd67ea, type: 3}

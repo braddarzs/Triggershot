@@ -18,11 +18,16 @@ public class TankExplosion : MonoBehaviour
 
     [SerializeField] float chanceToExplode;
     [SerializeField] float timeBeforeExplode;
+    [SerializeField] KeepRigAnimation keepRigAnimation;
     public void ExplodeParts()
     {
         if(Random.value <= chanceToExplode)
         {
             StartCoroutine(ExplosionRoutine());
+        }
+        else
+        {
+            if(keepRigAnimation != null) keepRigAnimation.UnparentRig();
         }
     }
 

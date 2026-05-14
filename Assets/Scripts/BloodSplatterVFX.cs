@@ -4,6 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.UIElements;
 
 public class BloodParticleCollision : MonoBehaviour
 {
@@ -63,7 +64,17 @@ public class BloodParticleCollision : MonoBehaviour
 
     private IEnumerator ReleaseDelay(GameObject decal)
     {
-        yield return new WaitForSeconds(100f);
+        yield return new WaitForSeconds(15f);
+        DecalProjector projector = decal.GetComponent<DecalProjector>();
+        Vector3 endSize = new Vector3(0, 0, 0.05f);
+
+        DOTween.To(
+            () => projector.size,
+            x => projector.size = x,
+            endSize,
+            5f
+        ).SetEase(Ease.OutQuad);
+        yield return new WaitForSeconds(5f);
         bloodPool.Release(decal);
     }
 

@@ -287,6 +287,22 @@ MonoBehaviour:
   deathFeedback: {fileID: 465730147675379460}
   canSpawnGlitch: 1
   bloodExplosion: {fileID: 1539386918760708690, guid: 50ac0930188c9c0459c0bf88839dee8f, type: 3}
+  deathTimer: 0
+  OnDeath:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5393470289917080043}
+        m_TargetAssemblyTypeName: KeepRigAnimation, Assembly-CSharp
+        m_MethodName: UnparentRig
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &6407857869654302879
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2273,6 +2289,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d99b5be38fd36c24aa0323e2fbf0c473, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5931564763376169592}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d99b5be38fd36c24aa0323e2fbf0c473, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5393470289917080043}
   m_SourcePrefab: {fileID: 100100000, guid: d99b5be38fd36c24aa0323e2fbf0c473, type: 3}
 --- !u!95 &1108325011749741478 stripped
 Animator:
@@ -2358,6 +2377,20 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   StartShakingButton: 0
+--- !u!114 &5393470289917080043
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5965707932439651174}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ebf058c56a8cde4784aafde05737ae8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  destructionTime: 15
+  yTransform: 0
 --- !u!4 &6449615831402543580 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d99b5be38fd36c24aa0323e2fbf0c473, type: 3}
