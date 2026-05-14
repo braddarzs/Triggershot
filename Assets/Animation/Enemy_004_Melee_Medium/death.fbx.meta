@@ -288,19 +288,19 @@ ModelImporter:
     skeleton:
     - name: Enemy_004_Melee_Nemesis(Clone)
       parentName: 
-      position: {x: 0, y: 0, z: 0}
-      rotation: {x: 0, y: 0, z: 0, w: 1}
-      scale: {x: 1, y: 1, z: 1}
-    - name: Melee_Nemesis_GameReady
-      parentName: Enemy_004_Melee_Nemesis(Clone)
-      position: {x: -0, y: -124.48861, z: 0.5106694}
+      position: {x: -0, y: 0, z: 0}
       rotation: {x: 0, y: -0, z: -0, w: 1}
       scale: {x: 0.01, y: 0.01, z: 0.01}
+    - name: Melee_Nemesis_GameReady
+      parentName: Enemy_004_Melee_Nemesis(Clone)
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:Hips
       parentName: Enemy_004_Melee_Nemesis(Clone)
-      position: {x: 0.000043576038, y: 1.3636438, z: -0.001524943}
+      position: {x: 0.004357604, y: 136.36438, z: -0.15249431}
       rotation: {x: 0.0000002660533, y: 0.00000676954, z: -0.00020898499, w: 1}
-      scale: {x: 1, y: 1, z: 1}
+      scale: {x: 100, y: 100, z: 100}
     - name: mixamorig:Spine
       parentName: mixamorig:Hips
       position: {x: -0, y: 0.14572287, z: -0.010788679}
@@ -319,7 +319,7 @@ ModelImporter:
     - name: mixamorig:LeftShoulder
       parentName: mixamorig:Spine2
       position: {x: -0.11137385, y: 0.19290042, z: -0.0022964508}
-      rotation: {x: 0.5198667, y: -0.47780082, z: 0.52612257, w: 0.47396207}
+      rotation: {x: 0.5198667, y: -0.4778008, z: 0.52612257, w: 0.47396207}
       scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:LeftArm
       parentName: mixamorig:LeftShoulder
@@ -329,7 +329,7 @@ ModelImporter:
     - name: mixamorig:LeftForeArm
       parentName: mixamorig:LeftArm
       position: {x: -1.110223e-16, y: 0.3944233, z: 0}
-      rotation: {x: -0.0000003431898, y: 0.0011289105, z: 0.00000018887737, w: 0.9999994}
+      rotation: {x: -0.00000034318978, y: 0.0011289105, z: 0.00000018887737, w: 0.9999994}
       scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:LeftHand
       parentName: mixamorig:LeftForeArm
@@ -344,12 +344,12 @@ ModelImporter:
     - name: mixamorig:Head
       parentName: mixamorig:Neck
       position: {x: -0, y: 0.089378834, z: 0.019257762}
-      rotation: {x: 0, y: 0, z: 6.0026207e-30, w: 1}
+      rotation: {x: 6.3837825e-18, y: 0, z: -0, w: 1}
       scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:HeadTop_End
       parentName: mixamorig:Head
       position: {x: -0, y: 0.29412746, z: 0.06337334}
-      rotation: {x: 0, y: -0, z: -0, w: 1}
+      rotation: {x: 6.3837825e-18, y: 0, z: -0, w: 1}
       scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:RightShoulder
       parentName: mixamorig:Spine2
@@ -359,12 +359,12 @@ ModelImporter:
     - name: mixamorig:RightArm
       parentName: mixamorig:RightShoulder
       position: {x: -0, y: 0.23369208, z: 0}
-      rotation: {x: -0.04651215, y: 0.22116259, z: -0.008458437, w: 0.97409046}
+      rotation: {x: -0.04651215, y: 0.2211626, z: -0.0084584365, w: 0.97409046}
       scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:RightForeArm
       parentName: mixamorig:RightArm
       position: {x: -0, y: 0.3948172, z: 0}
-      rotation: {x: -0.0000004054402, y: -0.0020248815, z: 0.0000002546618, w: 0.999998}
+      rotation: {x: -0.00000040544023, y: -0.0020248815, z: 0.0000002546618, w: 0.999998}
       scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:RightHand
       parentName: mixamorig:RightForeArm
@@ -374,17 +374,17 @@ ModelImporter:
     - name: mixamorig:LeftUpLeg
       parentName: mixamorig:Hips
       position: {x: -0.15714943, y: -0.08120239, z: 0.00011976063}
-      rotation: {x: 0.00030024227, y: 0.058533087, z: 0.99824876, w: 0.008558659}
+      rotation: {x: 0.00030024, y: 0.05853309, z: 0.99824876, w: 0.00855862}
       scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:LeftLeg
       parentName: mixamorig:LeftUpLeg
       position: {x: -2.7755576e-17, y: 0.5754814, z: 0}
-      rotation: {x: -0.1553206, y: -0.0008387205, z: 0.018407336, w: 0.9876923}
+      rotation: {x: -0.1553206, y: -0.00083872053, z: 0.018407336, w: 0.9876923}
       scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:LeftFoot
       parentName: mixamorig:LeftLeg
       position: {x: -0, y: 0.5293351, z: -2.7755576e-17}
-      rotation: {x: 0.5926282, y: 0.05983125, z: -0.07891214, w: 0.79936534}
+      rotation: {x: 0.5926282, y: 0.05983125, z: -0.07891213, w: 0.79936534}
       scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:LeftToeBase
       parentName: mixamorig:LeftFoot
@@ -399,22 +399,22 @@ ModelImporter:
     - name: mixamorig:RightUpLeg
       parentName: mixamorig:Hips
       position: {x: 0.15714943, y: -0.08120239, z: 0.0005161017}
-      rotation: {x: -0.00044222517, y: 0.05354034, z: 0.9985255, w: -0.008951512}
+      rotation: {x: -0.00044222636, y: 0.053540345, z: 0.9985255, w: -0.0089515345}
       scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:RightLeg
       parentName: mixamorig:RightUpLeg
       position: {x: -0, y: 0.57562554, z: -2.7755576e-17}
-      rotation: {x: -0.14565411, y: 0.0006788889, z: -0.018402288, w: 0.9891642}
+      rotation: {x: -0.1456541, y: 0.000678889, z: -0.018402288, w: 0.9891642}
       scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:RightFoot
       parentName: mixamorig:RightLeg
       position: {x: 2.7755576e-17, y: 0.52737033, z: -5.551115e-17}
-      rotation: {x: 0.5879012, y: -0.06048354, z: 0.07897104, w: 0.8027936}
+      rotation: {x: 0.58790123, y: -0.060483534, z: 0.07897104, w: 0.80279356}
       scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:RightToeBase
       parentName: mixamorig:RightFoot
       position: {x: -0, y: 0.3548421, z: -2.7755576e-17}
-      rotation: {x: 0.25013745, y: 0.083821245, z: -0.021742376, w: 0.96433014}
+      rotation: {x: 0.25013745, y: 0.08382124, z: -0.021742374, w: 0.96433014}
       scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:RightToe_End
       parentName: mixamorig:RightToeBase
@@ -431,7 +431,7 @@ ModelImporter:
     globalScale: 1
     rootMotionBoneName: 
     hasTranslationDoF: 0
-    hasExtraRoot: 1
+    hasExtraRoot: 0
     skeletonHasParents: 1
   lastHumanDescriptionAvatarSource: {fileID: 9000000, guid: 100a85243788fd545980ab87c742875b, type: 3}
   autoGenerateAvatarMappingIfUnspecified: 1
