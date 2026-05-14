@@ -376,7 +376,7 @@ MonoBehaviour:
   upwardForce: 6
   torqueForce: 10
   mainBody: {fileID: 2140750555715808797}
-  chanceToExplode: 0.35
+  chanceToExplode: 0
   timeBeforeExplode: 1.5
   keepRigAnimation: {fileID: 4996711323490356730}
 --- !u!1 &2591236662036112138
@@ -1713,7 +1713,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 100a85243788fd545980ab87c742875b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.027
+      value: 0.24
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 100a85243788fd545980ab87c742875b, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1767,6 +1767,10 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: 9fe3211da3132fe4aa2835b278a712d2, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 100a85243788fd545980ab87c742875b, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

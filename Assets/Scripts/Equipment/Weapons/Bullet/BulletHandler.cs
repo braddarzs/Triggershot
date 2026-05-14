@@ -23,6 +23,7 @@ public class BulletHandler : MonoBehaviour
     public GameObject bulletPrefab;
     [SerializeField] SO_WeaponEventsChannel weaponEventsChannel;
     [SerializeField] MMF_Player damageNumbersFeedback;
+    [SerializeField] MMF_Player onHitFeedback;
     private BulletPool bulletPool;
     private BloodPool bloodPool;
 
@@ -146,7 +147,6 @@ public class BulletHandler : MonoBehaviour
 
     public void HandleCollision(GameObject bullet, GameObject objectCollided, Vector3 hitPoint, Vector3 normal)
     {
-
         BulletCondition bulletCondition = bullet.GetComponent<BulletCondition>();
 
         if (bulletCondition.targetsHit.Contains(objectCollided)) return;
@@ -172,6 +172,7 @@ public class BulletHandler : MonoBehaviour
             damageNumbersFeedback?.PlayFeedbacks(hitPoint, finalDamage);
             objectHealth.ChangeHealth(-finalDamage, hitPoint);
         }
+        else onHitFeedback?.PlayFeedbacks(hitPoint);
 
         bool destroyBullet = true;
 
