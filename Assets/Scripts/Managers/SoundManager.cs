@@ -26,6 +26,7 @@ public class SoundManager : MonoBehaviour
 
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        print("Playing music");
         GameObject.FindGameObjectWithTag("MusicManager").GetComponent<MMF_Player>().PlayFeedbacks();
     }
 }

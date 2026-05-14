@@ -15,6 +15,7 @@ public class Grenade : MonoBehaviour
     [SerializeField] LayerMask hitMask;
     [SerializeField] SO_WeaponEventsChannel weaponEventsChannel;
     [SerializeField] MMF_Player damageNumbersFeedback;
+    [SerializeField] MMF_Player explosionFeedback;
     public void Init(int damage, float range, float fuse,int bounces)
     {
         this.damage = damage;
@@ -52,6 +53,7 @@ public class Grenade : MonoBehaviour
         }
         grenadeVisual.SetActive(false);
         ParticleManager.SpawnParticles(explosionParticles, null, transform.position, Quaternion.LookRotation(Vector3.zero), range, false, 4f);
+        explosionFeedback.PlayFeedbacks();
         bounces--;
         if(bounces <= 0) Destroy(gameObject);
     }

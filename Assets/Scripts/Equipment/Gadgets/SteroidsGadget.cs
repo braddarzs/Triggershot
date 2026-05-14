@@ -1,3 +1,4 @@
+using MoreMountains.Feedbacks;
 using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;
@@ -11,11 +12,11 @@ public class SteroidsGadget : Gadget
 
     public List<SO_PlayerBuff> steroidsPlayerBuffs = new List<SO_PlayerBuff>();
     public List<SO_WeaponBuff> steroidsWeaponBuffs = new List<SO_WeaponBuff>();
-
+    [SerializeField] MMF_Player steroidsFeedback;
     public override void Ability()
     {
         if (onCooldown) return;
-
+        steroidsFeedback.PlayFeedbacks();
         GameObject player = GameObject.FindGameObjectWithTag("Player");
 
         if (player.TryGetComponent<PlayerStatsHandler>(out PlayerStatsHandler playerStatsHandler))
