@@ -156702,13 +156702,17 @@ PrefabInstance:
     - target: {fileID: 3128148472529782828, guid: ee24e09e502ce4d41957f8778df13cd3, type: 3}
       propertyPath: managedReferences[6622775544228086586].RecycleAudioSource
       value: 
-      objectReference: {fileID: 4860864817020261870}
+      objectReference: {fileID: 0}
     - target: {fileID: 3128148472529782828, guid: ee24e09e502ce4d41957f8778df13cd3, type: 3}
       propertyPath: managedReferences[6622775847550451994].RandomMultiplier.x
       value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 3128148472529782828, guid: ee24e09e502ce4d41957f8778df13cd3, type: 3}
       propertyPath: managedReferences[6622775847550451994].RandomMultiplier.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3128148472529782828, guid: ee24e09e502ce4d41957f8778df13cd3, type: 3}
+      propertyPath: managedReferences[6622775544228086586].Timing.InitialDelay
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3128148472529782828, guid: ee24e09e502ce4d41957f8778df13cd3, type: 3}
@@ -156923,6 +156927,10 @@ PrefabInstance:
       propertyPath: m_TagString
       value: GameManager
       objectReference: {fileID: 0}
+    - target: {fileID: 5950670672882030458, guid: ee24e09e502ce4d41957f8778df13cd3, type: 3}
+      propertyPath: AutomaticallyUnparentOnAwake
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6148802801865472554, guid: ee24e09e502ce4d41957f8778df13cd3, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -156942,12 +156950,17 @@ PrefabInstance:
     m_RemovedComponents:
     - {fileID: 7762031864681488138, guid: ee24e09e502ce4d41957f8778df13cd3, type: 3}
     - {fileID: 8874412925066681835, guid: ee24e09e502ce4d41957f8778df13cd3, type: 3}
+    - {fileID: 3846529922995863010, guid: ee24e09e502ce4d41957f8778df13cd3, type: 3}
+    - {fileID: 2641653053064526969, guid: ee24e09e502ce4d41957f8778df13cd3, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 6014462025255426129, guid: ee24e09e502ce4d41957f8778df13cd3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4860864817020261870}
+    - targetCorrespondingSourceObject: {fileID: 6014462025255426129, guid: ee24e09e502ce4d41957f8778df13cd3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4860864817020261871}
     - targetCorrespondingSourceObject: {fileID: 5399427311105706570, guid: ee24e09e502ce4d41957f8778df13cd3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1162246586}
@@ -157060,6 +157073,19 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &4860864817020261871
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1579513804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 169420bbe47ca5d4294ed90fa7b1d742, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  musicFeedback: {fileID: 4860864817020261868}
 --- !u!4 &4939131477847506520
 Transform:
   m_ObjectHideFlags: 0
@@ -158422,6 +158448,22 @@ PrefabInstance:
       propertyPath: health
       value: 100
       objectReference: {fileID: 0}
+    - target: {fileID: 7562760497930023105, guid: dd94c86a8d0204a43850b143cc06d6f5, type: 3}
+      propertyPath: managedReferences[3318408752895623362].Space
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7562760497930023105, guid: dd94c86a8d0204a43850b143cc06d6f5, type: 3}
+      propertyPath: managedReferences[3318408752895623321].RotationSpace
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7562760497930023105, guid: dd94c86a8d0204a43850b143cc06d6f5, type: 3}
+      propertyPath: managedReferences[3318408752895623321].AnimateRotationTarget
+      value: 
+      objectReference: {fileID: 6980165377861859101}
+    - target: {fileID: 7562760497930023105, guid: dd94c86a8d0204a43850b143cc06d6f5, type: 3}
+      propertyPath: managedReferences[3318408752895623362].AnimatePositionTarget
+      value: 
+      objectReference: {fileID: 1771780244}
     - target: {fileID: 9034328239228869291, guid: dd94c86a8d0204a43850b143cc06d6f5, type: 3}
       propertyPath: managedReferences[6622775478433874197].TargetFlash
       value: 
@@ -158478,6 +158520,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6da43522623d4704e979466dc7650b65, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!4 &6980165377861859101 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8147894360265244115, guid: dd94c86a8d0204a43850b143cc06d6f5, type: 3}
+  m_PrefabInstance: {fileID: 6980165377861859098}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &6980165377861859148
 MonoBehaviour:
   m_ObjectHideFlags: 0

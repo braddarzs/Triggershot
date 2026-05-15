@@ -11,7 +11,6 @@ public class GameOver : MonoBehaviour
         Cursor.visible = true;
 
         Events.GameEvents.GamePaused?.Invoke();
-        Events.SoundEvents.AdjustMusic?.Invoke(null, 0.5f);
     }
 
     public void Restart()

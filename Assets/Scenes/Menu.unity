@@ -4101,7 +4101,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7346253816435970521, guid: 795b38ca656cea846af1d5a0965436dd, type: 3}
   m_PrefabInstance: {fileID: 7835259502598124088}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 2143165341}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6da43522623d4704e979466dc7650b65, type: 3}
@@ -13619,6 +13619,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 8862124871206498025, guid: 1ba2aaea2c0b924418e3791e4cf67f4c, type: 3}
+    - {fileID: 7724799795818295154, guid: 1ba2aaea2c0b924418e3791e4cf67f4c, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -15214,6 +15215,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2139656893}
   m_CullTransparentMesh: 1
+--- !u!1 &2143165341 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2156628021417247140, guid: 795b38ca656cea846af1d5a0965436dd, type: 3}
+  m_PrefabInstance: {fileID: 7835259502598124088}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2143165343
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2143165341}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 169420bbe47ca5d4294ed90fa7b1d742, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  musicFeedback: {fileID: 504319172}
 --- !u!1 &12197861130790852
 GameObject:
   m_ObjectHideFlags: 0
@@ -21585,7 +21604,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2156628021417247140, guid: 795b38ca656cea846af1d5a0965436dd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2143165343}
   m_SourcePrefab: {fileID: 100100000, guid: 795b38ca656cea846af1d5a0965436dd, type: 3}
 --- !u!114 &7897881776113426187
 MonoBehaviour:
