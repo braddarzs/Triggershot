@@ -299,7 +299,7 @@ MonoBehaviour:
           m_Value0: 14264051511745182213
           m_Value1: 3027519607917770958
         Name: Animator
-        m_Value: {fileID: 0}
+        m_Value: {fileID: 8042557982433097710}
     - rid: 6688639780486119689
       type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -375,10 +375,10 @@ MonoBehaviour:
   randomForce: 4
   upwardForce: 6
   torqueForce: 10
-  mainBody: {fileID: 0}
+  mainBody: {fileID: 3618391232702953262}
   chanceToExplode: 0.35
-  timeBeforeExplode: 1.5
-  keepRigAnimation: {fileID: 0}
+  timeBeforeExplode: 0.75
+  keepRigAnimation: {fileID: 119744734138735976}
 --- !u!1 &2591236662036112138
 GameObject:
   m_ObjectHideFlags: 0
@@ -747,7 +747,7 @@ MonoBehaviour:
           ButtonText: 
         Owner: {fileID: 7551290166742631371}
         DebugActive: 0
-        BoundAnimator: {fileID: 0}
+        BoundAnimator: {fileID: 8042557982433097710}
         ExtraBoundAnimators: []
         DeclaredDuration: 0
         UpdateTrigger: 1
@@ -1713,7 +1713,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: e187d963d911803449855681abad10dc, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -0.978
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: e187d963d911803449855681abad10dc, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1770,11 +1770,38 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e187d963d911803449855681abad10dc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 119744734138735976}
   m_SourcePrefab: {fileID: 100100000, guid: e187d963d911803449855681abad10dc, type: 3}
+--- !u!1 &3618391232702953262 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: e187d963d911803449855681abad10dc, type: 3}
+  m_PrefabInstance: {fileID: 4536939527224724095}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &119744734138735976
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3618391232702953262}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ebf058c56a8cde4784aafde05737ae8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  destructionTime: 15
+  yTransform: 0
 --- !u!4 &4142409006068395412 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: e187d963d911803449855681abad10dc, type: 3}
+  m_PrefabInstance: {fileID: 4536939527224724095}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &8042557982433097710 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: e187d963d911803449855681abad10dc, type: 3}
   m_PrefabInstance: {fileID: 4536939527224724095}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &4919952784394050160
