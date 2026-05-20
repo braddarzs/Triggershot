@@ -17,6 +17,27 @@ public class DevPanel : MonoBehaviour
         openAction.action.performed -= (ctx) => Open();
     }
 
+    public void UnlockAll()
+    {
+        ES3.Save<bool>("Intel_Collectable_2", true);
+        ES3.Save<bool>("Intel_Mall", true);
+        ES3.Save<bool>("Intel_Endless", true);
+        ES3.Save<bool>("Intel_Collectable_3", true);
+        ES3.Save<bool>("Intel_Collectable_4", true);
+        ES3.Save<bool>("Intel_Tutorial", true);
+    }
+
+    public void WipeData()
+    {
+        string[] keys = ES3.GetKeys();
+
+        foreach (string key in keys)
+        {
+            ES3.DeleteKey(key);
+        }
+    }
+
+
     private bool godmodeState = true;
     public void Godmode()
     {
