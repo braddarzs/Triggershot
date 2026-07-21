@@ -51,8 +51,6 @@ The project started as a 2 week game jam following the prompt "Psychedelia". All
 
 ## Key Systems
 
-Replace the bracketed descriptions below with one or two concrete technical details. Specifics make this section especially valuable to employers.
-
 - **First-person controller** — Fast paced movement with a dynamic camera, movement options such as sliding,dashing and wall-jumping.
 - **Combat and weapons** — Generic weapon class that allowed for many different types of weapons through ScriptableObjects. Object pooling for the bullets to solve performance issues.
 - **Upgrade and Ability System** — Extensive upgrade system that uses RNG, and a stats system with permenant and temporary buffs. Abilities that can be unlocked during gameplay through the upgrade system.
@@ -77,8 +75,6 @@ The project made me realise my interest in roles where programming and game desi
 Most importantly, it reinforced my passion for game development, as I enjoyed the process from start to finish and I believe a technically solid game was produced as an end result.trig
 
 ## Links
-
-<!-- Add links below when available. A 30-60 second gameplay video is particularly useful for recruiters. -->
 
 - **Triggershot Trailer video:** [Youtube Link](https://www.youtube.com/watch?v=WZT401jT8ho)
 - **Triggershot Itch.io page:** [Itch.io Link](https://belthegore.itch.io/Triggershot)
