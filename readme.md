@@ -7,7 +7,7 @@
 
 ## Overview
 
-**TriggerShot** is a 3D first-person shooter created as part of my third-year university studies. I was the project's **sole programmer**, taking responsibility for the technical implementation from prototype through to the final build. I also contributed extensively to the game's design, helping shape its mechanics and player experience.
+**TriggerShot** is a 3D first-person shooter created as part of my third-year university studies. I was the project's **sole programmer**, taking responsibility for the codebase from the rapid prototype phase through to the final build. I also contributed extensively to the game's design, helping shape its mechanics and player experience.
 
 The project started as a 2 week game jam following the prompt "Psychedelia". All builds including the initial build can be found on the Itch page.
 
@@ -72,16 +72,13 @@ The project made me realise my interest in roles where programming and game desi
 
 Most importantly, it reinforced my passion for game development, as I enjoyed the process from start to finish and I believe a technically solid game was produced as an end result.trig
 
-## Media and Playable Build
+## Links
 
 <!-- Add links below when available. A 30-60 second gameplay video is particularly useful for recruiters. -->
 
-- **Trailer video:** youtube.com/watch?v=WZT401jT8ho&time_continue=0&source_ve_path=MjM4NTE&embeds_referring_euri=https%3A%2F%2Fbelthegore.itch.io%2Ftriggershot
-- **Itch.io page:** https://belthegore.itch.io/triggershot
-
-## Personal Info
-]
-- **Links:** [Github](https://github.com/braddarzs) [Itch](https://braddarzs.itch.io/)
+- **Triggershot Trailer video:** [Youtube Link](https://www.youtube.com/watch?v=WZT401jT8ho)
+- **Triggershot Itch.io page:** [Itch.io Link](https://belthegore.itch.io/triggershot)
+- **Personal Itch.io page** [Itch.io Link](https://braddarzs.itch.io/)
 
 ---
 
