@@ -3,7 +3,7 @@
 
 > A 3D first-person shooter developed as a third-year university project, with sole responsibility for programming and a major contribution to game design.
 
-<!-- Add a strong gameplay GIF or trailer thumbnail here. -->
+![TriggerShot gameplay 1](docs/images/first.gif)
 
 ## Overview
 
@@ -36,6 +36,8 @@ The project started as a 2 week game jam following the prompt "Psychedelia". All
 - **Cross-disciplinary collaboration** — communicating technical constraints clearly and integrating work produced by other team members.
 - **Delivery focus** — prioritising the features and polish that would have the greatest impact on the finished game, effectively staying within scope.
 
+![TriggerShot gameplay 1](docs/images/second.gif)
+
 ## Technical Details
 
 | Area | Details |
@@ -57,6 +59,8 @@ Replace the bracketed descriptions below with one or two concrete technical deta
 - **Enemies and encounters** — Enemies that used AI navigation to chase the player in a 3D enivronment with elevation. Multiple enemy types with different attributes and abilities.
 - **Game state and progression** — Multiple gamemmodes with vastly different objectives and permenant unlocks.
 - **Player feedback and interface** — Fleshed out tutorial, multiple accessibility settings and an extensive UI.
+
+![TriggerShot gameplay 1](docs/images/third.gif)
 
 ## Development Approach
 
