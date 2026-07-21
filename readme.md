@@ -1,13 +1,13 @@
 
-# TriggerShot
+# Triggershot
 
 > A 3D first-person shooter developed as a third-year university project, with sole responsibility for programming and a major contribution to game design.
 
-![TriggerShot gameplay 1](docs/images/first.gif)
+![Triggershot gameplay 1](docs/images/first.gif)
 
 ## Overview
 
-**TriggerShot** is a 3D first-person shooter created as part of my third-year university studies. I was the project's **sole programmer**, taking responsibility for the codebase from the rapid prototype phase through to the final build. I also contributed extensively to the game's design, helping shape its mechanics and player experience.
+**Triggershot** is a 3D first-person shooter created as part of my third-year university studies. I was the project's **sole programmer**, taking responsibility for the codebase from the rapid prototype phase through to the final build. I also contributed extensively to the game's design, helping shape its mechanics and player experience.
 
 The project started as a 2 week game jam following the prompt "Psychedelia". All builds including the initial build can be found on the Itch page.
 
@@ -36,7 +36,7 @@ The project started as a 2 week game jam following the prompt "Psychedelia". All
 - **Cross-disciplinary collaboration** — communicating technical constraints clearly and integrating work produced by other team members.
 - **Delivery focus** — prioritising the features and polish that would have the greatest impact on the finished game, effectively staying within scope.
 
-![TriggerShot gameplay 1](docs/images/second.gif)
+![Triggershot gameplay 1](docs/images/second.gif)
 
 ## Technical Details
 
@@ -60,7 +60,7 @@ Replace the bracketed descriptions below with one or two concrete technical deta
 - **Game state and progression** — Multiple gamemmodes with vastly different objectives and permenant unlocks.
 - **Player feedback and interface** — Fleshed out tutorial, multiple accessibility settings and an extensive UI.
 
-![TriggerShot gameplay 1](docs/images/third.gif)
+![Triggershot gameplay 1](docs/images/third.gif)
 
 ## Development Approach
 
@@ -70,7 +70,7 @@ As the sole programmer, I had to make careful scope decisions and guide my team 
 
 ## Reflection
 
-TriggerShot gave me practical experience of achieving a complete game implementation under production constraints. It strengthened my ability to plan systems, communicate trade-offs, debug issues quickly and make decisions that helped both the codebase and the player experience.
+Triggershot gave me practical experience of achieving a complete game implementation under production constraints. It strengthened my ability to plan systems, communicate trade-offs, debug issues quickly and make decisions that helped both the codebase and the player experience.
 
 The project made me realise my interest in roles where programming and game design overlap. I enjoy building the underlying systems, but I am equally motivated by how those systems combine to create engaging play.
 
@@ -81,7 +81,7 @@ Most importantly, it reinforced my passion for game development, as I enjoyed th
 <!-- Add links below when available. A 30-60 second gameplay video is particularly useful for recruiters. -->
 
 - **Triggershot Trailer video:** [Youtube Link](https://www.youtube.com/watch?v=WZT401jT8ho)
-- **Triggershot Itch.io page:** [Itch.io Link](https://belthegore.itch.io/triggershot)
+- **Triggershot Itch.io page:** [Itch.io Link](https://belthegore.itch.io/Triggershot)
 - **Personal Itch.io page** [Itch.io Link](https://braddarzs.itch.io/)
 
 ---
